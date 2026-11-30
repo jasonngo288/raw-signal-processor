@@ -15,7 +15,7 @@ raw-bench — CIRAWFilter spike CLI
                    film border after development (RAW: auto develop, optional stock; image: used as developed)
   raw-bench render <raw> [--mode appleDefault|explicit|sceneLinear|auto] [--look NAME|path.cube]
                    [--intensity 0..1] [--format heic10|png16|jpeg] [--scale 0..1] [--out FILE]
-                   [--adaptive-grain-alpha A] [--adaptive-grain-map 128|192|256]
+                   [--adaptive-grain-alpha A] [--adaptive-grain-map 128|192|256] [--grain-sigma50 S]
   raw-bench compare <raw> [--mode ...] [--look ...] [--long-edge N] [--native]   metrics + ΔE00 vs appleDefault; --native adds
                    edge overshoot / HF ratio / flat texture on native-pixel crops (centre 1024² + 4 tiles)
   raw-bench bench <dir>... --out <dir> [--manifest corpus.json] [--long-edge N] [--full] [--crops] [--native [--native-stock NAME|none]]
@@ -75,6 +75,12 @@ func variant(from a: Args) throws -> Variant {
     s.look = a.options["look"]
     s.stock = a.options["stock"]
     if let i = a.options["intensity"], let f = Float(i) { s.lookIntensity = f }
+    if let sigmaText = a.options["grain-sigma50"] {
+        guard let sigma = Double(sigmaText), sigma.isFinite, (0...16).contains(sigma) else {
+            throw RawCoreError.invalidSettings("--grain-sigma50 needs a finite number in 0...16")
+        }
+        s.rawBenchGrainSigma50Override = sigma
+    }
     let adaptiveAlpha = a.options["adaptive-grain-alpha"].flatMap(Float.init)
     if a.options["adaptive-grain-alpha"] != nil && adaptiveAlpha == nil {
         throw RawCoreError.invalidSettings("--adaptive-grain-alpha needs a finite number")
@@ -90,7 +96,7 @@ func variant(from a: Args) throws -> Variant {
     } else if let alpha = adaptiveAlpha {
         s.adaptiveGrainPrototype = AdaptiveGrainPrototype(alpha: alpha)
     }
-    try s.adaptiveGrainPrototype?.validate()
+    try s.validate()
     // Roll position for per-frame effects (light leak): --roll-id ID --frame N --frames COUNT
     s.cameraReference = a.options["camera-reference"]   // camera HEIC of the same press (cameraMatch)
     s.rollID = a.options["roll-id"]
@@ -632,6 +638,9 @@ func run() throws -> Int32 {
             try mage.validate()
             guard mage.isEnabled else { throw RawCoreError.invalidSettings("--adaptive-grain-alpha must be > 0 when supplied") }
             log(String(format: "MAGE Candidate A: alpha %.3f, map %d px", mage.alpha, mage.mapLongEdge))
+        }
+        if let sigma = v.settings.rawBenchGrainSigma50Override {
+            log(String(format: "RawBench stage-2 grain sigma50 override: %.2f", sigma))
         }
         let format = Renderer.Format(rawValue: a.options["format"] ?? "heic10") ?? .heic10
         let t = Date()

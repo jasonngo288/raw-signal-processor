@@ -109,6 +109,11 @@ public struct RenderSettings: Codable, Equatable, Sendable {
     /// RSP grain field on the cropped output master. It is deliberately not a stock parameter or product default.
     public var adaptiveGrainPrototype: AdaptiveGrainPrototype?
 
+    /// RawBench-only density experiment. Requires a resolved stock/look and replaces only that stock's stage-2
+    /// `GrainProfile.sigma50`; cell size, density curve, chroma, seed and every non-grain finish setting stay intact.
+    /// nil is the production/default path and is pixel-identical to the existing renderer.
+    public var rawBenchGrainSigma50Override: Double?
+
     /// Pipeline v2 stage 1 (MoodRoll PIPELINE_V2_CONTRACT): which exposure model sets the scene exposure.
     /// - `legacy` (nil = legacy, the default): the 0.3.1 chain, unchanged pixels: caller `exposure` (the stock bias) →
     ///   `headroom` split of `decodeHeadroomEV` → `cameraMatch` HEIC exposure offset, shadow boost and tone curve.
@@ -165,6 +170,17 @@ public struct RenderSettings: Codable, Equatable, Sendable {
         if !(0...1).contains(lookIntensity) { throw RawCoreError.invalidSettings("lookIntensity must be in 0...1") }
         try outputCrop?.validate()
         try adaptiveGrainPrototype?.validate()
+        if let sigma = rawBenchGrainSigma50Override {
+            guard sigma.isFinite, (0...16).contains(sigma) else {
+                throw RawCoreError.invalidSettings("rawBenchGrainSigma50Override must be finite and in 0...16")
+            }
+            guard stock != nil, finish == nil else {
+                throw RawCoreError.invalidSettings("rawBenchGrainSigma50Override requires a supported stock/look and no explicit finish")
+            }
+            guard let resolved = try resolvedStock(), resolved.finish.resolvedGrain != nil else {
+                throw RawCoreError.invalidSettings("rawBenchGrainSigma50Override requires a stock/look with a GrainProfile")
+            }
+        }
         try sceneNormalizer?.validate()
         if mode == .appleDefault && hasOverrides {
             throw RawCoreError.invalidSettings("appleDefault mode must not carry parameter overrides; use explicit")
@@ -188,6 +204,20 @@ public struct RenderSettings: Codable, Equatable, Sendable {
             throw RawCoreError.invalidSettings("unknown stock \(n); known: \(FilmStock.all.map(\.name).joined(separator: ", "))")
         }
         return s
+    }
+
+    /// Stage-2 finish after applying the RawBench-only sigma experiment. This is intentionally the only place that
+    /// can create the override, so every caller retains the stock's cellPx, curve, chroma and seed.
+    func resolvedStage2Finish() throws -> FilmFinish? {
+        let stock = try resolvedStock()
+        var stage2 = finish ?? stock?.finish
+        guard let sigma = rawBenchGrainSigma50Override else { return stage2 }
+        guard stock != nil, finish == nil, var profile = stage2?.resolvedGrain else {
+            throw RawCoreError.invalidSettings("rawBenchGrainSigma50Override requires a supported stock/look with a GrainProfile")
+        }
+        profile.sigma50 = sigma
+        stage2?.grain = profile
+        return stage2
     }
 
     /// True if any decode parameter is overridden.

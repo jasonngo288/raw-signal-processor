@@ -959,7 +959,10 @@ public final class Developer: @unchecked Sendable {
                 }
             }
         }
-        let finish = st.finish ?? stock?.finish
+        let finish = try st.resolvedStage2Finish()
+        if let sigma = st.rawBenchGrainSigma50Override {
+            out.recipe.decisions.append(String(format: "[RawBench] stage-2 grain sigma50 override %.2f; stock cell/curve/chroma/seed retained", sigma))
+        }
         var finishCtx = base.pluginContext
         finishCtx.personMask = base.personMask   // lightLeak holds the leak back on people (spec: x personFactor)
         finishCtx.lookBase = beforeLook            // qualityGuard compares the finished frame with the frame before the look

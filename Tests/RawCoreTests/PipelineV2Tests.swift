@@ -238,6 +238,29 @@ final class PipelineV2Tests: XCTestCase {
         XCTAssertEqual(after.recipe.settings.adaptiveGrainPrototype, disabled.adaptiveGrainPrototype)
     }
 
+    /// RawBench-only grain experiments may change density, never the selected stock's grain geometry or colour policy.
+    func testRawBenchGrainSigma50OverridePreservesResolvedStockProfile() throws {
+        var defaultSettings = RenderSettings.explicit
+        defaultSettings.stock = "warm400"
+        XCTAssertEqual(try defaultSettings.resolvedStage2Finish(), try defaultSettings.resolvedStock()?.finish,
+                       "absent RawBench override preserves the stock finish exactly")
+
+        var settings = RenderSettings.explicit
+        settings.stock = "warm400"
+        settings.rawBenchGrainSigma50Override = 1.50
+
+        let baseline = try XCTUnwrap(try settings.resolvedStock()?.finish.resolvedGrain)
+        let overridden = try XCTUnwrap(try settings.resolvedStage2Finish()?.resolvedGrain)
+        XCTAssertEqual(overridden.cellPx, baseline.cellPx)
+        XCTAssertEqual(overridden.curve, baseline.curve)
+        XCTAssertEqual(overridden.chroma, baseline.chroma)
+        XCTAssertEqual(overridden.sigma50, 1.50)
+
+        var noStock = RenderSettings.explicit
+        noStock.rawBenchGrainSigma50Override = 1.50
+        XCTAssertThrowsError(try noStock.validate())
+    }
+
     /// With the standard plugins: vignette runs before the crop, qualityGuard after (on the cropped base).
     func testPluginSplitAroundTheCrop() throws {
         XCTAssertFalse(VignettePlugin().runsAfterCrop)
