@@ -219,6 +219,25 @@ final class PipelineV2Tests: XCTestCase {
         XCTAssertEqual(cropped.recipe.settings.outputCrop, crop)
     }
 
+    /// Candidate A is an explicit lab transport only. A nil configuration and the disabled
+    /// (`alpha == 0`) configuration must remain exactly on the existing Developer path.
+    func testAdaptiveGrainTransportKeepsDisabledDeveloperRenderIdentical() throws {
+        let url = try appleDNG()
+        let dev = Developer(plugins: .none)
+        let scale = try dev.decoder.scaleFactor(url: url, longEdge: 384)
+        var baseline = RenderSettings.explicit
+        baseline.stock = "warm400"
+        let before = try dev.develop(url: url, settings: baseline, auto: false, scaleFactor: scale)
+
+        var disabled = baseline
+        disabled.adaptiveGrainPrototype = AdaptiveGrainPrototype(mapLongEdge: 192, alpha: 0)
+        let after = try dev.develop(url: url, settings: disabled, auto: false, scaleFactor: scale)
+
+        XCTAssertEqual(try pixels(before), try pixels(after))
+        XCTAssertNil(before.recipe.settings.adaptiveGrainPrototype)
+        XCTAssertEqual(after.recipe.settings.adaptiveGrainPrototype, disabled.adaptiveGrainPrototype)
+    }
+
     /// With the standard plugins: vignette runs before the crop, qualityGuard after (on the cropped base).
     func testPluginSplitAroundTheCrop() throws {
         XCTAssertFalse(VignettePlugin().runsAfterCrop)

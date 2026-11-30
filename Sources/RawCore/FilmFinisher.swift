@@ -8,7 +8,8 @@ public enum FilmFinisher {
     static let luma = ColorMath.p3LuminanceWeights
 
     /// Halation, then grain (the only grain site of the legacy, no-crop path). Grain cell is fixed in output px.
-    public static func apply(_ image: CIImage, _ f: FilmFinish) -> CIImage {
+    public static func apply(_ image: CIImage, _ f: FilmFinish,
+                             adaptiveGrain: AdaptiveGrainPrototype? = nil) -> CIImage {
         let profile = f.resolvedGrain
         guard profile != nil || f.halationAmount > 0 else { return image }
         let ext = image.extent
@@ -16,7 +17,7 @@ public enum FilmFinisher {
         var out = image
         if f.halationAmount > 0 { out = halation(out, f, short: short) }
         // Vignette is the `vignette` plugin (Plugins.swift), not part of the core finish.
-        if let profile { out = grain(out, profile: profile, seed: f.grainSeed) }
+        if let profile { out = applyGrain(out, profile: profile, seed: f.grainSeed, adaptiveGrain: adaptiveGrain) }
         return out.cropped(to: ext)
     }
 
@@ -28,9 +29,10 @@ public enum FilmFinisher {
     }
 
     /// Grain only, from the finish's profile (pipeline v2 stage 4: called once on the cropped master).
-    public static func applyGrain(_ image: CIImage, _ f: FilmFinish) -> CIImage {
+    public static func applyGrain(_ image: CIImage, _ f: FilmFinish,
+                                  adaptiveGrain: AdaptiveGrainPrototype? = nil) -> CIImage {
         guard let profile = f.resolvedGrain else { return image }
-        return applyGrain(image, profile: profile, seed: f.grainSeed)
+        return applyGrain(image, profile: profile, seed: f.grainSeed, adaptiveGrain: adaptiveGrain)
     }
 
     /// THE grain implementation (stage 4, order B). Everything that grains (v2, legacy finish, film samples, legacy engine

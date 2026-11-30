@@ -1001,17 +1001,23 @@ public final class Developer: @unchecked Sendable {
             if !grain, let finish, finish.resolvedGrain != nil {
                 out.recipe.decisions.append("film finish\(stockTag): grain skipped (guard preview, measured only; seed \(finish.grainSeed))")
             } else if let finish, let g = finish.resolvedGrain {
-                image = FilmFinisher.applyGrain(image, finish)
+                image = FilmFinisher.applyGrain(image, finish, adaptiveGrain: st.adaptiveGrainPrototype)
                 out.recipe.decisions.append(String(format: "film finish%@: grain once on the cropped master, after the guard, cell %.2f px, sigma50 %.2f, chroma %.2f (seed %u)",
                                                    stockTag, g.cellPx, g.sigma50, g.chroma, finish.grainSeed))
+                if let mage = st.adaptiveGrainPrototype, mage.isEnabled {
+                    out.recipe.decisions.append(String(format: "[MAGE Candidate A] grain amplitude map %d px, alpha %.3f (G_final = G_RSP × M)", mage.mapLongEdge, mage.alpha))
+                }
             }
         } else {
             if let finish, finish.resolvedGrain != nil || finish.halationAmount > 0 {
-                image = FilmFinisher.apply(image, finish)
+                image = FilmFinisher.apply(image, finish, adaptiveGrain: st.adaptiveGrainPrototype)
                 let g = finish.resolvedGrain
                 out.recipe.decisions.append(String(format: "film finish%@: grain cell %.2f px, sigma50 %.2f, chroma %.2f (seed %u), halation %.2f (Y>%.2f, r %.2f%%)",
                                                    stock.map { " (\($0.name))" } ?? "", g?.cellPx ?? 0, g?.sigma50 ?? 0, g?.chroma ?? 0, finish.grainSeed,
                                                    finish.halationAmount, finish.halationThreshold, finish.halationRadius))
+                if let mage = st.adaptiveGrainPrototype, mage.isEnabled, g != nil {
+                    out.recipe.decisions.append(String(format: "[MAGE Candidate A] grain amplitude map %d px, alpha %.3f (G_final = G_RSP × M)", mage.mapLongEdge, mage.alpha))
+                }
             }
             try afterFinish(base.active)
         }

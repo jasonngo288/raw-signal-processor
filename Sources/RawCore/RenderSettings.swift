@@ -105,6 +105,10 @@ public struct RenderSettings: Codable, Equatable, Sendable {
     /// The output starts at origin 0,0. nil = no crop: the 0.3.1 finish order and pixels, unchanged.
     public var outputCrop: OutputCrop?
 
+    /// Isolated MAGE Candidate A experiment. When present with a positive alpha, this modulates only the completed
+    /// RSP grain field on the cropped output master. It is deliberately not a stock parameter or product default.
+    public var adaptiveGrainPrototype: AdaptiveGrainPrototype?
+
     /// Pipeline v2 stage 1 (MoodRoll PIPELINE_V2_CONTRACT): which exposure model sets the scene exposure.
     /// - `legacy` (nil = legacy, the default): the 0.3.1 chain, unchanged pixels: caller `exposure` (the stock bias) →
     ///   `headroom` split of `decodeHeadroomEV` → `cameraMatch` HEIC exposure offset, shadow boost and tone curve.
@@ -160,6 +164,7 @@ public struct RenderSettings: Codable, Equatable, Sendable {
         }
         if !(0...1).contains(lookIntensity) { throw RawCoreError.invalidSettings("lookIntensity must be in 0...1") }
         try outputCrop?.validate()
+        try adaptiveGrainPrototype?.validate()
         try sceneNormalizer?.validate()
         if mode == .appleDefault && hasOverrides {
             throw RawCoreError.invalidSettings("appleDefault mode must not carry parameter overrides; use explicit")

@@ -2,7 +2,7 @@ import Foundation
 
 /// Isolated Candidate A experiment. This is deliberately not part of `GrainProfile` or any stock configuration.
 /// It attenuates the completed RSP grain field in smooth display-shadow regions; callers opt in explicitly.
-public struct AdaptiveGrainPrototype: Equatable, Sendable {
+public struct AdaptiveGrainPrototype: Codable, Equatable, Sendable {
     /// Candidate A's experiment set. The default is a baseline, not a production architectural constant.
     public static let allowedMapLongEdges: Set<Int> = [128, 192, 256]
     public static let baselineMapLongEdge = 192

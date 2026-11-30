@@ -15,6 +15,7 @@ raw-bench — CIRAWFilter spike CLI
                    film border after development (RAW: auto develop, optional stock; image: used as developed)
   raw-bench render <raw> [--mode appleDefault|explicit|sceneLinear|auto] [--look NAME|path.cube]
                    [--intensity 0..1] [--format heic10|png16|jpeg] [--scale 0..1] [--out FILE]
+                   [--adaptive-grain-alpha A] [--adaptive-grain-map 128|192|256]
   raw-bench compare <raw> [--mode ...] [--look ...] [--long-edge N] [--native]   metrics + ΔE00 vs appleDefault; --native adds
                    edge overshoot / HF ratio / flat texture on native-pixel crops (centre 1024² + 4 tiles)
   raw-bench bench <dir>... --out <dir> [--manifest corpus.json] [--long-edge N] [--full] [--crops] [--native [--native-stock NAME|none]]
@@ -66,7 +67,7 @@ struct Variant {
     var auto: Bool
 }
 
-func variant(from a: Args) -> Variant {
+func variant(from a: Args) throws -> Variant {
     let modeName = a.options["mode"] ?? "appleDefault"
     let auto = modeName == "auto"
     var s = RenderSettings(mode: auto ? .explicit : (RenderSettings.Mode(rawValue: modeName) ?? .appleDefault))
@@ -74,6 +75,22 @@ func variant(from a: Args) -> Variant {
     s.look = a.options["look"]
     s.stock = a.options["stock"]
     if let i = a.options["intensity"], let f = Float(i) { s.lookIntensity = f }
+    let adaptiveAlpha = a.options["adaptive-grain-alpha"].flatMap(Float.init)
+    if a.options["adaptive-grain-alpha"] != nil && adaptiveAlpha == nil {
+        throw RawCoreError.invalidSettings("--adaptive-grain-alpha needs a finite number")
+    }
+    if let mapText = a.options["adaptive-grain-map"] {
+        guard let alpha = adaptiveAlpha, alpha > 0 else {
+            throw RawCoreError.invalidSettings("--adaptive-grain-map requires --adaptive-grain-alpha A with A > 0")
+        }
+        guard let map = Int(mapText), AdaptiveGrainPrototype.allowedMapLongEdges.contains(map) else {
+            throw RawCoreError.invalidSettings("--adaptive-grain-map must be 128, 192, or 256")
+        }
+        s.adaptiveGrainPrototype = AdaptiveGrainPrototype(mapLongEdge: map, alpha: alpha)
+    } else if let alpha = adaptiveAlpha {
+        s.adaptiveGrainPrototype = AdaptiveGrainPrototype(alpha: alpha)
+    }
+    try s.adaptiveGrainPrototype?.validate()
     // Roll position for per-frame effects (light leak): --roll-id ID --frame N --frames COUNT
     s.cameraReference = a.options["camera-reference"]   // camera HEIC of the same press (cameraMatch)
     s.rollID = a.options["roll-id"]
@@ -610,7 +627,12 @@ func run() throws -> Int32 {
     case "render":
         guard let p = rest.first else { print(usage); return 2 }
         let url = URL(fileURLWithPath: p)
-        let v = variant(from: a)
+        let v = try variant(from: a)
+        if let mage = v.settings.adaptiveGrainPrototype {
+            try mage.validate()
+            guard mage.isEnabled else { throw RawCoreError.invalidSettings("--adaptive-grain-alpha must be > 0 when supplied") }
+            log(String(format: "MAGE Candidate A: alpha %.3f, map %d px", mage.alpha, mage.mapLongEdge))
+        }
         let format = Renderer.Format(rawValue: a.options["format"] ?? "heic10") ?? .heic10
         let t = Date()
         let o = try dev.develop(url: url, settings: v.settings, auto: v.auto, scaleFactor: a.options["scale"].flatMap(Float.init) ?? 1)
@@ -618,13 +640,16 @@ func run() throws -> Int32 {
         let outPath = a.options["out"] ?? url.deletingPathExtension().lastPathComponent + "__\(v.name).\(ext)"
         try renderer.export(o.image, format: format, recipe: o.recipe).write(to: URL(fileURLWithPath: outPath))
         try o.recipe.prettyJSON().write(toFile: outPath + ".recipe.json", atomically: true, encoding: .utf8)
+        if let mage = o.recipe.settings.adaptiveGrainPrototype {
+            log(String(format: "recipe MAGE Candidate A: alpha %.3f, map %d px", mage.alpha, mage.mapLongEdge))
+        }
         log(String(format: "wrote %@ (%.2fs)", outPath, Date().timeIntervalSince(t)))
     case "compare":
         guard let p = rest.first else { print(usage); return 2 }
         let url = URL(fileURLWithPath: p)
         let scale = try decoder.scaleFactor(url: url, longEdge: a.options["long-edge"].flatMap(Int.init) ?? 1024)
         let ref = try dev.develop(url: url, settings: .appleDefault, auto: false, scaleFactor: scale)
-        let v = variant(from: a)
+        let v = try variant(from: a)
         let cand = try dev.develop(url: url, settings: v.settings, auto: v.auto, scaleFactor: scale)
         let w = min(Int(ref.image.extent.integral.width), Int(cand.image.extent.integral.width))
         let h = min(Int(ref.image.extent.integral.height), Int(cand.image.extent.integral.height))
