@@ -47,7 +47,7 @@ final class LookV2Tests: XCTestCase {
         XCTAssertEqual(FilmStock.named("softPortrait2")?.finish, FilmStock.named("softPortrait")?.finish)
         let vib = Dictionary(uniqueKeysWithValues: FilmLooks2026.looks.map { ($0.name, $0.spec.vibrance) })
         XCTAssertEqual(vib["goldenDay2"], 0.10); XCTAssertEqual(vib["coolFade2"], 0); XCTAssertEqual(vib["softPortrait2"], 0.10)
-        XCTAssertTrue(FilmLooks2026.looks.filter { !Self.v2.contains($0.name) }.allSatisfy { $0.spec.vibrance == 0 }, "vibrance only inside the v2 looks (L21)")
+        XCTAssertTrue(FilmLooks2026.looks.filter { !Self.v2.contains($0.name) && !FilmLooksTests.experimentalLooks.contains($0.name) }.allSatisfy { $0.spec.vibrance == 0 }, "vibrance only inside the v2 looks (L21); experimental looks skipped, DD 65 R1/R2")
     }
 
     func testFingerprintsAndPixels() throws {
