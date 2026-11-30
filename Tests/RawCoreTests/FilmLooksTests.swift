@@ -7,7 +7,7 @@ final class FilmLooksTests: XCTestCase {
     let trademarks = ["kodak", "kodachrome", "portra", "ektar", "ektacolor", "fuji", "fujifilm", "superia", "velvia", "provia",
                       "ilford", "polaroid", "cinestill", "chrome64", "trix", "agfa", "vsco", "dazz"]
 
-    /// The 21 listed looks, the trial candidates (none since T2) and the retired looks: every LUT check below runs on all of them.
+    /// The listed looks, the trial candidates (none since T2) and the retired looks: every LUT check below runs on all of them.
     var allLooks: [(name: String, summary: String, spec: LookSpec, intensity: Float, finish: FilmFinish, minSkin: Float?)] {
         FilmLooks2026.looks + FilmLooks2026.trialLooks + FilmLooks2026.retiredLooks
     }
@@ -17,7 +17,7 @@ final class FilmLooksTests: XCTestCase {
     }
 
     func testGeneratedLooksGenericNames() throws {
-        XCTAssertEqual(FilmLooks2026.names.count, 29)   // +1 coolNegative400 (0.8.4-rc2); +1 coolDaylightSlide (0.8.3); +3 refine4 looks (0.6.2: pastelCool2, mapleRed2, sunFade2) +2 (citrus2, daybreak2); 10 + the 8 trial looks promoted by T2 (2026-11-12) + 3 v2 looks (0.3.0); cinemaNegative retired 2026-11-10
+        XCTAssertEqual(FilmLooks2026.names.count, 31)   // + x3001-classic and cobaltStreet400 (Phase 1 candidate previews, 2026-11-30).
         for n in FilmLooks2026.names { XCTAssertNotNil(FilmStock.named(n), n) }
         for l in allLooks {
             let words = (l.name + " " + l.summary).lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
@@ -247,6 +247,34 @@ final class FilmLooksTests: XCTestCase {
             let a = OKLab.lch(encodedP3: s), b = OKLab.lch(encodedP3: lut.apply(s))
             var dh = abs(b.z - a.z); if dh > 180 { dh = 360 - dh }
             XCTAssertLessThanOrEqual(dh, 8, "\(ColorChecker.names[i]) hue moved \(dh) deg")
+        }
+    }
+
+    /// Phase-1 candidates are published RSP look ids so the app catalog can resolve them later, but the app's own
+    /// film-stocks.json intentionally remains the authority for roll visibility and is not changed by this test.
+    func testX3001ClassicAndCobaltStreet400CandidateProfilesResolve() throws {
+        let candidates: [(id: String, grain: (Double, Double, Double), halation: (Float, Float, Float), vignette: Float)] = [
+            ("x3001-classic", (3.2, 1.6, 0.22), (0.12, 0.78, 0.75), 0.06),
+            ("cobaltStreet400", (3.0, 1.25, 0.12), (0.06, 0.78, 0.60), 0.03),
+        ]
+        for candidate in candidates {
+            XCTAssertTrue(FilmLooks2026.names.contains(candidate.id), candidate.id)
+            XCTAssertNotNil(SupportedLooks.named(candidate.id), candidate.id)
+            let listed = try XCTUnwrap(FilmStock.named(candidate.id), candidate.id)
+            XCTAssertFalse(listed.summary.localizedCaseInsensitiveContains("fujifilm"), candidate.id)
+            XCTAssertFalse(listed.summary.localizedCaseInsensitiveContains("x100"), candidate.id)
+            XCTAssertNoThrow(try listed.finish.validate(), candidate.id)
+            let grain = try XCTUnwrap(listed.finish.resolvedGrain, candidate.id)
+            XCTAssertEqual(grain.cellPx, candidate.grain.0, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(grain.sigma50, candidate.grain.1, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(grain.chroma, candidate.grain.2, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(listed.finish.halationAmount, candidate.halation.0, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(listed.finish.halationThreshold, candidate.halation.1, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(listed.finish.halationRadius, candidate.halation.2, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(listed.finish.vignette, candidate.vignette, accuracy: 1e-6, candidate.id)
+            let resolved = try FilmStock.resolve(look: candidate.id, arguments: LookArguments(stockId: "rr-preview", intensity: 1.0))
+            XCTAssertEqual(resolved.name, candidate.id, candidate.id)
+            XCTAssertEqual(resolved.finish, listed.finish, candidate.id)
         }
     }
 

@@ -72,8 +72,12 @@ func variant(from a: Args) throws -> Variant {
     let auto = modeName == "auto"
     var s = RenderSettings(mode: auto ? .explicit : (RenderSettings.Mode(rawValue: modeName) ?? .appleDefault))
     s.decoderVersion = a.options["decoder"]
-    s.look = a.options["look"]
     s.stock = a.options["stock"]
+    if let lookName = a.options["look"], FilmStock.named(lookName) != nil {
+        s.stock = lookName
+    } else {
+        s.look = a.options["look"]
+    }
     if let i = a.options["intensity"], let f = Float(i) { s.lookIntensity = f }
     if let sigmaText = a.options["grain-sigma50"] {
         guard let sigma = Double(sigmaText), sigma.isFinite, (0...16).contains(sigma) else {
