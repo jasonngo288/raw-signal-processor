@@ -35,9 +35,14 @@ public enum FilmFinisher {
 
     /// THE grain implementation (stage 4, order B). Everything that grains (v2, legacy finish, film samples, legacy engine
     /// once wired) calls this; nothing else adds grain. Call it once per output, on the full-resolution master.
-    public static func applyGrain(_ image: CIImage, profile: GrainProfile, seed: UInt32) -> CIImage {
+    public static func applyGrain(_ image: CIImage, profile: GrainProfile, seed: UInt32,
+                                  adaptiveGrain: AdaptiveGrainPrototype? = nil) -> CIImage {
         guard profile.sigma50 > 0 else { return image }
-        return grain(image, profile: profile, seed: seed).cropped(to: image.extent)
+        // Candidate A is isolated and opt-in: nil, alpha 0, and invalid prototype settings preserve the current path.
+        let configuration = adaptiveGrain.flatMap { config in
+            (try? config.validate()) != nil && config.isEnabled ? config : nil
+        }
+        return grain(image, profile: profile, seed: seed, adaptiveGrain: configuration).cropped(to: image.extent)
     }
 
     /// Whole-pixel rect of a normalized top-left `OutputCrop` inside `ext` (Core Image origin is bottom-left).
@@ -170,7 +175,64 @@ public enum FilmFinisher {
     /// so grain never shifts exposure. The cell (`cellPx`) and the blur are in output px, so the grain does not depend on
     /// the image size. Chroma: three independent channel fields made zero-sum (R+G+B = 0), amplitude per channel
     /// `chroma` x the luma amplitude, same cell and curve.
-    static func grain(_ img: CIImage, profile p: GrainProfile, seed: UInt32) -> CIImage {
+    /// Display-luma shadow/detail confidence mask for Candidate A. The result is neutral and bounded in
+    /// `[1 - alpha, 1]`: 1 preserves baseline grain, while `1 - alpha` is the strongest allowed attenuation.
+    /// This accepts the linear working image and performs the same display encoding used by the grain field.
+    static func adaptiveGrainAmplitudeMap(_ image: CIImage, configuration: AdaptiveGrainPrototype) -> CIImage {
+        let ext = image.extent
+        guard ext.width > 0, ext.height > 0, (try? configuration.validate()) != nil, configuration.isEnabled else {
+            return CIImage(color: CIColor(red: 1, green: 1, blue: 1, alpha: 1)).cropped(to: ext)
+        }
+        let encoded = image.applyingFilter("CIColorClamp", parameters: [
+            "inputMinComponents": CIVector(x: 0, y: 0, z: 0, w: 0), "inputMaxComponents": CIVector(x: 64, y: 64, z: 64, w: 1),
+        ]).applyingFilter("CILinearToSRGBToneCurve")
+        return adaptiveGrainAmplitudeMap(encoded: encoded, sourceExtent: ext, configuration: configuration)
+    }
+
+    /// Candidate A map in the output-master coordinate system. `encoded` is the exact display-referred image used below
+    /// for RSP's luma weight, so M never depends on ISO, semantics, or a separate rendering path.
+    private static func adaptiveGrainAmplitudeMap(encoded: CIImage, sourceExtent ext: CGRect,
+                                                  configuration: AdaptiveGrainPrototype) -> CIImage {
+        let long = max(ext.width, ext.height)
+        let scale = CGFloat(configuration.mapLongEdge) / long
+        let smallWidth = max(2, Int((ext.width * scale).rounded()))
+        let smallHeight = max(2, Int((ext.height * scale).rounded()))
+        let smallExtent = CGRect(x: 0, y: 0, width: smallWidth, height: smallHeight)
+        let origin = encoded.transformed(by: CGAffineTransform(translationX: -ext.minX, y: -ext.minY))
+        let small = (CIFilter(name: "CILanczosScaleTransform", parameters: [
+            kCIInputImageKey: origin.clampedToExtent(), kCIInputScaleKey: scale, kCIInputAspectRatioKey: 1,
+        ])?.outputImage ?? origin).cropped(to: smallExtent)
+
+        // D(Y): display-luma shadow gate. C(Y): local-contrast confidence. Flat shadows attenuate; textured shadows keep grain.
+        let luma = lumaRamp(small, gain: 1, bias: 0)
+        let shadow = lumaRamp(luma, gain: -1 / 0.32, bias: 1)
+        let localMean = luma.clampedToExtent().applyingGaussianBlur(sigma: 1).cropped(to: smallExtent)
+        let localContrast = (CIFilter(name: "CIColorAbsoluteDifference", parameters: [
+            kCIInputImageKey: luma, "inputImage2": localMean,
+        ])?.outputImage ?? luma).cropped(to: smallExtent)
+        let confidence = lumaRamp(localContrast, gain: 16, bias: 0)
+        let inverseConfidence = lumaRamp(confidence, gain: -1, bias: 1)
+        let penalty = shadow.applyingFilter("CIMultiplyCompositing", parameters: [
+            kCIInputBackgroundImageKey: inverseConfidence,
+        ]).settingAlphaOne(in: smallExtent)
+        let bounded = lumaRamp(penalty, gain: -CGFloat(configuration.alpha), bias: 1,
+                               min: CGFloat(1 - configuration.alpha))
+            .clampedToExtent().applyingGaussianBlur(sigma: 1.25).cropped(to: smallExtent)
+
+        let scaleY = ext.height / CGFloat(smallHeight)
+        let scaleX = ext.width / CGFloat(smallWidth)
+        let up = CIFilter(name: "CIBicubicScaleTransform", parameters: [
+            kCIInputImageKey: bounded, kCIInputScaleKey: scaleY, "inputAspectRatio": scaleX / scaleY,
+            "inputB": 1.0, "inputC": 0.0,
+        ])?.outputImage ?? bounded
+        // Bicubic reconstruction can ring beyond the small-map bounds; clamp again in master coordinates.
+        return lumaRamp(up.transformed(by: CGAffineTransform(translationX: ext.minX, y: ext.minY))
+                             .cropped(to: ext), gain: 1, bias: 0, min: CGFloat(1 - configuration.alpha))
+            .settingAlphaOne(in: ext)
+    }
+
+    static func grain(_ img: CIImage, profile p: GrainProfile, seed: UInt32,
+                      adaptiveGrain: AdaptiveGrainPrototype? = nil) -> CIImage {
         let ext = img.extent
         let cell = max(0.35, p.cellPx)
         // CIRandomGenerator gives four independent uniform channels, alpha included. Core Image's colour filters divide the
@@ -230,7 +292,15 @@ public enum FilmFinisher {
             "inputCubeDimension": Self.weightCubeSize, "inputCubeData": weightCube(p),
         ])
         let grained = noise.applyingFilter("CIMultiplyCompositing", parameters: [kCIInputBackgroundImageKey: weight]).settingAlphaOne(in: ext)
-        let sum = grained.applyingFilter("CIAdditionCompositing", parameters: [kCIInputBackgroundImageKey: enc]).settingAlphaOne(in: ext)
+        // Candidate A changes only spatial amplitude after the complete RSP field (seed, luma curve, chroma policy) exists.
+        let finalGrain: CIImage
+        if let adaptiveGrain {
+            let amplitude = adaptiveGrainAmplitudeMap(encoded: enc, sourceExtent: ext, configuration: adaptiveGrain)
+            finalGrain = grained.applyingFilter("CIMultiplyCompositing", parameters: [kCIInputBackgroundImageKey: amplitude]).settingAlphaOne(in: ext)
+        } else {
+            finalGrain = grained
+        }
+        let sum = finalGrain.applyingFilter("CIAdditionCompositing", parameters: [kCIInputBackgroundImageKey: enc]).settingAlphaOne(in: ext)
         return sum.applyingFilter("CIColorClamp", parameters: [
             "inputMinComponents": CIVector(x: 0, y: 0, z: 0, w: 0), "inputMaxComponents": CIVector(x: 64, y: 64, z: 64, w: 1),
         ]).applyingFilter("CISRGBToneCurveToLinear").cropped(to: ext)

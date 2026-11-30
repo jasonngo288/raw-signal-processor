@@ -144,6 +144,67 @@ final class FilmFinisherTests: XCTestCase {
         XCTAssertLessThan(bright, mid * 0.6, "highlights carry about half the grain of the mids (s(0.93) ~ 0.3 vs 1)")
     }
 
+    func testAdaptiveGrainDisabledIsPixelIdenticalToBaseline() throws {
+        let image = flat(320, 240, 0.06)
+        let profile = GrainProfile(cellPx: 2.75, sigma50: 2, chroma: 0.3)
+        let baseline = try renderer.linearImage(FilmFinisher.applyGrain(image, profile: profile, seed: 17))
+        let disabled = try renderer.linearImage(FilmFinisher.applyGrain(
+            image, profile: profile, seed: 17,
+            adaptiveGrain: AdaptiveGrainPrototype(mapLongEdge: 192, alpha: 0)
+        ))
+        XCTAssertEqual(disabled.pixels, baseline.pixels)
+    }
+
+    func testAdaptiveGrainIsDeterministicForSameSourceSeedAndConfiguration() throws {
+        let image = flat(320, 240, 0.06)
+        let profile = GrainProfile(cellPx: 2.75, sigma50: 2, chroma: 0.3)
+        let config = AdaptiveGrainPrototype(mapLongEdge: 192, alpha: 0.5)
+        let a = try renderer.linearImage(FilmFinisher.applyGrain(image, profile: profile, seed: 17, adaptiveGrain: config))
+        let b = try renderer.linearImage(FilmFinisher.applyGrain(image, profile: profile, seed: 17, adaptiveGrain: config))
+        XCTAssertEqual(a.pixels, b.pixels)
+    }
+
+    func testAdaptiveGrainMapIsBoundedAndColorNeutral() throws {
+        let image = flat(320, 240, 0.03)
+        let map = try renderer.linearImage(FilmFinisher.adaptiveGrainAmplitudeMap(
+            image, configuration: AdaptiveGrainPrototype(mapLongEdge: 192, alpha: 0.5)
+        ))
+        for i in 0..<map.pixelCount {
+            // M is multiplied into RSP's display-encoded grain field, so inspect it in that same domain.
+            let r = Float(ColorMath.encodeTransfer(Double(map.pixels[i * 3])))
+            XCTAssertGreaterThanOrEqual(r, 0.5 - 1e-4)
+            XCTAssertLessThanOrEqual(r, 1 + 1e-4)
+            XCTAssertEqual(r, Float(ColorMath.encodeTransfer(Double(map.pixels[i * 3 + 1]))), accuracy: 1e-5)
+            XCTAssertEqual(r, Float(ColorMath.encodeTransfer(Double(map.pixels[i * 3 + 2]))), accuracy: 1e-5)
+        }
+    }
+
+    func testAdaptiveGrainAttenuatesSmoothDarkPatchButPreservesMidtoneAndHighlight() throws {
+        let profile = GrainProfile(cellPx: 2.75, sigma50: 2)
+        let config = AdaptiveGrainPrototype(mapLongEdge: 192, alpha: 0.5)
+        func noiseRMS(_ value: CGFloat, _ adaptive: AdaptiveGrainPrototype?) throws -> Double {
+            let out = try renderer.linearImage(FilmFinisher.applyGrain(flat(160, 160, value), profile: profile, seed: 17, adaptiveGrain: adaptive))
+            return rms(encodedCodes(out))
+        }
+        let darkBaseline = try noiseRMS(0.03, nil)
+        let darkAdaptive = try noiseRMS(0.03, config)
+        XCTAssertLessThan(darkAdaptive, darkBaseline * 0.85, "smooth shadows must receive a measurable attenuation")
+        let midBaseline = try noiseRMS(0.214, nil)
+        let midAdaptive = try noiseRMS(0.214, config)
+        XCTAssertEqual(midAdaptive / midBaseline, 1, accuracy: 0.08)
+        let highBaseline = try noiseRMS(0.85, nil)
+        let highAdaptive = try noiseRMS(0.85, config)
+        XCTAssertEqual(highAdaptive / highBaseline, 1, accuracy: 0.08)
+    }
+
+    func testAdaptiveGrainAcceptsOnlyTheExperimentMapSizes() throws {
+        for edge in [128, 192, 256] {
+            XCTAssertNoThrow(try AdaptiveGrainPrototype(mapLongEdge: edge, alpha: 0.35).validate())
+        }
+        XCTAssertThrowsError(try AdaptiveGrainPrototype(mapLongEdge: 160, alpha: 0.35).validate())
+        XCTAssertThrowsError(try AdaptiveGrainPrototype(mapLongEdge: 192, alpha: 1.01).validate())
+    }
+
     func testHalationGlowsRedAroundBrightAreas() throws {
         let lamp = CIImage(color: CIColor(red: 1, green: 1, blue: 1, colorSpace: Renderer.linearP3)!)
             .cropped(to: CGRect(x: 180, y: 130, width: 40, height: 40))
