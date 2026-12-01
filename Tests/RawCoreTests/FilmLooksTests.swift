@@ -4,10 +4,15 @@ import XCTest
 /// Acceptance checks of the 2026 film-look set (.orchestration/looks/LOOKS_RESEARCH.md §4.1), on the LUTs alone.
 /// Image-level checks (clip vs appleDefault, black p1, skin on real people) are in `raw-bench looks`.
 final class FilmLooksTests: XCTestCase {
+    /// DD 65 R1/R2 (User 2026-11-26): richUltra's dark-skin hue (measured 9.11 deg) has a fixed ceiling of 9.2 deg for that look only;
+    /// every other look keeps its normal skinTolerance. The vibrance-outside-v2 check (L21) skips the experimental looks.
+    static let experimentalLooks = ["richUltra"]
+    static let richUltraDarkSkinHueCeiling: Float = 9.2
+
     let trademarks = ["kodak", "kodachrome", "portra", "ektar", "ektacolor", "fuji", "fujifilm", "superia", "velvia", "provia",
                       "ilford", "polaroid", "cinestill", "chrome64", "trix", "agfa", "vsco", "dazz"]
 
-    /// The 21 listed looks, the trial candidates (none since T2) and the retired looks: every LUT check below runs on all of them.
+    /// The listed looks, the trial candidates (none since T2) and the retired looks: every LUT check below runs on all of them.
     var allLooks: [(name: String, summary: String, spec: LookSpec, intensity: Float, finish: FilmFinish, minSkin: Float?)] {
         FilmLooks2026.looks + FilmLooks2026.trialLooks + FilmLooks2026.retiredLooks
     }
@@ -17,7 +22,7 @@ final class FilmLooksTests: XCTestCase {
     }
 
     func testGeneratedLooksGenericNames() throws {
-        XCTAssertEqual(FilmLooks2026.names.count, 29)   // +1 coolNegative400 (0.8.4-rc2); +1 coolDaylightSlide (0.8.3); +3 refine4 looks (0.6.2: pastelCool2, mapleRed2, sunFade2) +2 (citrus2, daybreak2); 10 + the 8 trial looks promoted by T2 (2026-11-12) + 3 v2 looks (0.3.0); cinemaNegative retired 2026-11-10
+        XCTAssertEqual(FilmLooks2026.names.count, 29)   // + x3001-classic and cobaltStreet400 (Phase 1 candidate previews, 2026-11-30).
         for n in FilmLooks2026.names { XCTAssertNotNil(FilmStock.named(n), n) }
         for l in allLooks {
             let words = (l.name + " " + l.summary).lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
@@ -58,7 +63,8 @@ final class FilmLooksTests: XCTestCase {
             for (k, s) in skins.enumerated() {
                 let a = OKLab.lch(encodedP3: s), b = OKLab.lch(encodedP3: lut.apply(s))
                 var dh = abs(b.z - a.z); if dh > 180 { dh = 360 - dh }
-                XCTAssertLessThanOrEqual(dh, spec.skinTolerance, "\(name): \(ColorChecker.names[k]) hue moved \(dh)°")
+                let limit = (name == "richUltra" && k == 0) ? Self.richUltraDarkSkinHueCeiling : spec.skinTolerance   // DD 65 R2
+                XCTAssertLessThanOrEqual(dh, limit, "\(name): \(ColorChecker.names[k]) hue moved \(dh)°")
                 XCTAssertEqual(b.y / a.y, 1, accuracy: spec.skinTolerance > 8 ? 0.5 : 0.2, "\(name): \(ColorChecker.names[k]) chroma ×\(b.y / a.y)")
             }
         }
@@ -204,59 +210,38 @@ final class FilmLooksTests: XCTestCase {
         }
     }
 
-    /// 0.8.3 coolDaylightSlide (Breeze): listed, supported, grey stays within its declared drift (0.03), skin hue within the proposal's +-6 deg.
-    /// The generic neutral-drift and skin tests above also cover it (it is in `looks`); these pin the proposal's guardrails.
-    func testCoolDaylightSlideGuardrails() throws {
-        let id = "coolDaylightSlide"
-        XCTAssertTrue(FilmLooks2026.names.contains(id))
-        XCTAssertNotNil(SupportedLooks.named(id))
-        let spec = try XCTUnwrap(FilmLooks2026.looks.first { $0.name == id }).spec
-        XCTAssertEqual(spec.neutralDrift, 0.03, accuracy: 1e-6)
-        XCTAssertLessThanOrEqual(spec.skinTolerance, 8)
-        let lut = try XCTUnwrap(FilmStock.named(id)).lut()
-        for i in 7...57 {
-            let v = Float(i) / 64
-            XCTAssertLessThanOrEqual(OKLab.lch(encodedP3: lut.apply(SIMD3(repeating: v))).y, 0.03 + 0.004, "grey \(v) drifts")
-        }
-        for i in [0, 1] {
-            let lin = ColorChecker.referenceLinearP3(ColorChecker.referenceLabD50[i])
-            let s = SIMD3(Preset26.encode(Float(lin.x)), Preset26.encode(Float(lin.y)), Preset26.encode(Float(lin.z)))
-            let a = OKLab.lch(encodedP3: s), b = OKLab.lch(encodedP3: lut.apply(s))
-            var dh = abs(b.z - a.z); if dh > 180 { dh = 360 - dh }
-            XCTAssertLessThanOrEqual(dh, 6, "\(ColorChecker.names[i]) hue moved \(dh) deg")
-        }
-    }
-
-    /// 0.8.4-rc2 coolNegative400 (Breeze): listed, supported, grey stays within its declared drift (0.03), skin hue within the skin band shift +11 within +-8 deg (ROUND3).
-    /// The generic neutral-drift and skin tests above also cover it (it is in `looks`); these pin the ROUND3 guardrails.
-    func testCoolNegative400Guardrails() throws {
-        let id = "coolNegative400"
-        XCTAssertTrue(FilmLooks2026.names.contains(id))
-        XCTAssertNotNil(SupportedLooks.named(id))
-        let spec = try XCTUnwrap(FilmLooks2026.looks.first { $0.name == id }).spec
-        XCTAssertEqual(spec.neutralDrift, 0.03, accuracy: 1e-6)
-        XCTAssertLessThanOrEqual(spec.skinTolerance, 8)
-        let lut = try XCTUnwrap(FilmStock.named(id)).lut()
-        for i in 7...57 {
-            let v = Float(i) / 64
-            XCTAssertLessThanOrEqual(OKLab.lch(encodedP3: lut.apply(SIMD3(repeating: v))).y, 0.03 + 0.004, "grey \(v) drifts")
-        }
-        for i in [0, 1] {
-            let lin = ColorChecker.referenceLinearP3(ColorChecker.referenceLabD50[i])
-            let s = SIMD3(Preset26.encode(Float(lin.x)), Preset26.encode(Float(lin.y)), Preset26.encode(Float(lin.z)))
-            let a = OKLab.lch(encodedP3: s), b = OKLab.lch(encodedP3: lut.apply(s))
-            var dh = abs(b.z - a.z); if dh > 180 { dh = 360 - dh }
-            XCTAssertLessThanOrEqual(dh, 8, "\(ColorChecker.names[i]) hue moved \(dh) deg")
+    /// Phase-1 candidates are published RSP look ids so the app catalog can resolve them later, but the app's own
+    /// film-stocks.json intentionally remains the authority for roll visibility and is not changed by this test.
+    func testX3001ClassicAndCobaltStreet400CandidateProfilesResolve() throws {
+        let candidates: [(id: String, grain: (Double, Double, Double), halation: (Float, Float, Float), vignette: Float)] = [
+            ("x3001-classic", (3.2, 1.6, 0.22), (0.12, 0.78, 0.75), 0.06),
+            ("cobaltStreet400", (3.0, 1.25, 0.12), (0.06, 0.78, 0.60), 0.03),
+        ]
+        for candidate in candidates {
+            XCTAssertTrue(FilmLooks2026.names.contains(candidate.id), candidate.id)
+            XCTAssertNotNil(SupportedLooks.named(candidate.id), candidate.id)
+            let listed = try XCTUnwrap(FilmStock.named(candidate.id), candidate.id)
+            XCTAssertFalse(listed.summary.localizedCaseInsensitiveContains("fujifilm"), candidate.id)
+            XCTAssertFalse(listed.summary.localizedCaseInsensitiveContains("x100"), candidate.id)
+            XCTAssertNoThrow(try listed.finish.validate(), candidate.id)
+            let grain = try XCTUnwrap(listed.finish.resolvedGrain, candidate.id)
+            XCTAssertEqual(grain.cellPx, candidate.grain.0, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(grain.sigma50, candidate.grain.1, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(grain.chroma, candidate.grain.2, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(listed.finish.halationAmount, candidate.halation.0, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(listed.finish.halationThreshold, candidate.halation.1, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(listed.finish.halationRadius, candidate.halation.2, accuracy: 1e-6, candidate.id)
+            XCTAssertEqual(listed.finish.vignette, candidate.vignette, accuracy: 1e-6, candidate.id)
+            let resolved = try FilmStock.resolve(look: candidate.id, arguments: LookArguments(stockId: "rr-preview", intensity: 1.0))
+            XCTAssertEqual(resolved.name, candidate.id, candidate.id)
+            XCTAssertEqual(resolved.finish, listed.finish, candidate.id)
         }
     }
 
-    /// 0.8.4-rc2: coolNegative400 carries autoSkinProtection 0.5; every other look has none (global 0.75 default unchanged).
-    func testAutoSkinProtectionOnlyOnCoolNegative400() throws {
-        XCTAssertEqual(FilmStock.named("coolNegative400")?.autoSkinProtection, 0.5)
-        for st in FilmStock.all where st.name != "coolNegative400" { XCTAssertNil(st.autoSkinProtection, st.name) }
+    /// No look sets a per-look autoSkinProtection (table is empty); the mechanism still works when passed explicitly (global 0.75 default unchanged).
+    func testNoLookSetsAutoSkinProtectionAndMechanismStillWorks() throws {
+        for st in FilmStock.all { XCTAssertNil(st.autoSkinProtection, st.name) }
         XCTAssertEqual(DecisionEngine.Threshold.skinProtection, 0.75)
-        let r = try FilmStock.resolve(look: "coolNegative400", arguments: LookArguments(intensity: 1.0))
-        XCTAssertEqual(r.autoSkinProtection, 0.5)
         var c = SceneContext(logP1: -8, logP50: -3, logP99: 0, dynamicRangeStops: 6, clippedFraction: 0, iso: 100, faceCount: 0, labels: nil)
         c.personFraction = 0.2
         let dp = DecodeParameters(exposure: 0, baselineExposure: 0, shadowBias: 0, boostAmount: 1, boostShadowAmount: 0.9,
@@ -269,9 +254,12 @@ final class FilmLooksTests: XCTestCase {
         XCTAssertEqual(d.settings.skinProtection, 0.5)
         let g = DecisionEngine.decide(context: c, defaults: dp, support: sup)
         XCTAssertEqual(g.settings.skinProtection, 0.75)
-        // RAW wiring (Developer.developBase): the stock name resolves to 0.5; a .cube look gets nil.
-        var named = RenderSettings.explicit; named.stock = "coolNegative400"
-        XCTAssertEqual(try named.resolvedStock()?.autoSkinProtection, 0.5)
+        // A non-nil value set on a FilmStock value (no look uses one) is what Developer hands to DecisionEngine.
+        var stock = try XCTUnwrap(FilmStock.named("goldenDay"))
+        stock.autoSkinProtection = 0.5
+        let viaStock = DecisionEngine.decide(context: c, defaults: dp, support: sup, autoSkinProtection: stock.autoSkinProtection)
+        XCTAssertEqual(viaStock.settings.skinProtection, 0.5)
+        // RAW wiring (Developer.developBase): a named stock resolves to nil now that no look carries a value.
         var other = RenderSettings.explicit; other.stock = "goldenDay"
         XCTAssertNil(try other.resolvedStock()?.autoSkinProtection)
         var caller = RenderSettings.explicit; caller.skinProtection = 0.3

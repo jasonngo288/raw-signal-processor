@@ -425,34 +425,32 @@ public enum FilmLooks2026 {
          0.85,
          FilmFinish(grainAmount: 0.24, grainSize: 0.055, vignette: 0.0),
          nil),
-        // coolDaylightSlide (0.8.3, 2026-11-27): cool daylight slide for Breeze (BREEZE_COOL_SLIDE_PROPOSAL.md section 3), parameters verbatim.
-        // Grain here is the engine default finish; the catalog render block carries the Breeze grain/halation/vignette.
-        ("coolDaylightSlide", "cool daylight slide: neutral-to-cool whites, true deep blacks, firm contrast and shoulder, dense cyan-blue sky, restrained warm colours, natural skin",
-         spec { $0.temperatureK = 5100; $0.tint = 1; $0.black = 0.0; $0.contrast = 1.24; $0.pivot = 0.50; $0.shoulder = 0.92; $0.white = 0.985
-             $0.saturation = 1.12; $0.highlightDesat = 0.25; $0.shadowDesat = 0.05; $0.density = 0.08; $0.skyHold = 0.9; $0.neutralDrift = 0.03
-             $0.shadowTint = SIMD2(-0.006, -0.014); $0.highlightTint = SIMD2(0.002, 0.002)
-             $0.bands = [.init(25, width: 30, shift: -3, chroma: 1.0, lightness: -0.03), .init(52, width: 28, shift: 2, chroma: 1.02, lightness: 0.03),
-                         .init(100, width: 40, shift: 4, chroma: 0.85), .init(140, width: 45, shift: 6, chroma: 1.0, lightness: -0.04),
-                         .init(205, width: 35, shift: 0, chroma: 1.2, lightness: -0.05), .init(250, width: 40, shift: -6, chroma: 1.3, lightness: -0.10)] },
-         1.0, FilmFinish(grainAmount: 0.4, grainSize: 0.07), nil),
-        // coolNegative400 (0.8.4-rc2, 2026-11-28): Breeze cool negative 400 (beta-stocks/superia/ROUND3.md section 4), parameters verbatim.
-        // Grain/halation/vignette live in the catalog render block; the engine default finish below is only the fallback.
-        // Automatic skin protection 0.5 for this look: see `autoSkinProtection`.
-        ("coolNegative400", "cool negative 400: cool teal-leaning whites, lifted shadows, olive-teal greens, saturated cool blues, restrained warm skin",
-         spec { $0.temperatureK = 5330; $0.tint = -2.0; $0.black = 0.05; $0.contrast = 1.16; $0.pivot = 0.50; $0.shoulder = 0.90; $0.white = 0.985
-             $0.saturation = 1.22; $0.highlightDesat = 0.30; $0.shadowDesat = 0.0; $0.density = 0.07; $0.skyHold = 0.85; $0.vibrance = 0.06; $0.neutralDrift = 0.03
-             $0.skinTolerance = 8
-             $0.shadowTint = SIMD2(-0.030, -0.016); $0.highlightTint = SIMD2(0.000, 0.000)
-             $0.bands = [.init(24, width: 20, shift: -10, chroma: 1.10, lightness: -0.04), .init(52, width: 28, shift: 11, chroma: 1.00, lightness: 0.01),
-                         .init(78, width: 22, shift: 10, chroma: 0.72, lightness: -0.05), .init(100, width: 25, shift: 10, chroma: 0.78),
-                         .init(142, width: 45, shift: 12, chroma: 1.35, lightness: -0.07), .init(205, width: 30, shift: -2, chroma: 1.30, lightness: -0.03),
-                         .init(245, width: 38, shift: -9, chroma: 1.30, lightness: -0.06), .init(325, width: 40, shift: 0, chroma: 0.70)] },
-         1.0, FilmFinish(grainAmount: 0.4, grainSize: 0.07), nil),
+        // Phase-1 candidate: values from the approved x3001 export, with original MoodRoll-only copy.
+        ("x3001-classic", "warm everyday negative: honey-toned highlights, held skies, emerald foliage, fine grain",
+         spec { $0.temperatureK = 5600; $0.tint = -2; $0.black = 0.03; $0.contrast = 1.02; $0.pivot = 0.50; $0.shoulder = 0.90; $0.white = 0.99
+             $0.saturation = 1.05; $0.vibrance = 0.10; $0.vibranceSkin = 0.50; $0.highlightDesat = 0.25; $0.shadowDesat = 0.02; $0.density = 0.04
+             $0.skyHold = 0.90; $0.neutralDrift = 0.03; $0.skinTolerance = 8
+             $0.shadowTint = SIMD2(-0.010, 0.005); $0.highlightTint = SIMD2(0.003, 0.008)
+             $0.bands = [.init(25, width: 30, shift: -5, chroma: 1.05), .init(45, width: 20, shift: -4, chroma: 1.02),
+                         .init(70, width: 28, shift: 1, chroma: 1.10), .init(105, width: 38, shift: 8, chroma: 1.15),
+                         .init(140, width: 48, shift: 12, chroma: 1.25, lightness: -0.02), .init(250, width: 35, shift: -3, chroma: 1.0)] },
+         1.0, FilmFinish(halationAmount: 0.12, halationThreshold: 0.78, halationRadius: 0.75, vignette: 0.06,
+                          grain: GrainProfile(cellPx: 3.2, sigma50: 1.6, chroma: 0.22)), nil),
+        // Phase-1 candidate: colour-negative city stock. Its coolness is confined to blue/cyan and foliage hue bands;
+        // neutrals stay neutral and no global green/cyan cast or reversal treatment is introduced.
+        ("cobaltStreet400", "cool urban colour negative: silver-clean whites, dense blue-cyan skies, restrained foliage and fine grain",
+         spec { $0.temperatureK = 5200; $0.tint = 0; $0.black = 0.02; $0.contrast = 1.08; $0.pivot = 0.52; $0.shoulder = 0.88; $0.white = 0.99
+             $0.saturation = 0.96; $0.highlightDesat = 0.16; $0.density = 0.035; $0.skyHold = 0.90; $0.neutralDrift = 0.02; $0.skinTolerance = 8
+             $0.bands = [.init(25, width: 28, chroma: 0.96, lightness: -0.02), .init(52, width: 26, chroma: 0.98, lightness: 0.01),
+                         .init(95, width: 32, shift: 2, chroma: 0.90), .init(140, width: 42, shift: 6, chroma: 0.90, lightness: -0.02),
+                         .init(205, width: 36, shift: -2, chroma: 1.16, lightness: -0.04), .init(250, width: 40, shift: -4, chroma: 1.25, lightness: -0.07)] },
+         1.0, FilmFinish(halationAmount: 0.06, halationThreshold: 0.78, halationRadius: 0.60, vignette: 0.03,
+                          grain: GrainProfile(cellPx: 3.0, sigma50: 1.25, chroma: 0.12)), nil),
     ]
 
     /// Per-look automatic skin-protection strength (replaces `DecisionEngine.Threshold.skinProtection` for that look only;
     /// the gates and `minSkin` semantics are unchanged). Looks not listed use the global default.
-    static let autoSkinProtection: [String: Float] = ["coolNegative400": 0.5]
+    static let autoSkinProtection: [String: Float] = [:]
 
     public static var names: [String] { looks.map(\.name) }
 
