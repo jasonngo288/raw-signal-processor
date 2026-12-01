@@ -42,7 +42,8 @@ public struct SceneContext: Codable, Equatable, Sendable {
     public var personMaskDiag: PersonMaskDiagnostics? = nil
     /// Union of Vision attention-saliency boxes, normalised [x, y, w, h] (origin bottom-left).
     public var saliencyBox: [Double]? = nil
-    /// 64-bin histogram (GPU, CIAreaHistogram) of display-encoded luminance of the 512 px Apple render;
+    /// 64-bin histogram (GPU, CIAreaHistogram) of display-encoded luminance of the 1024 px Apple render
+    /// (`CameraMatchPlugin.histogramLongEdge`; on a HEIC-only frame, the HEIC at 1024 px);
     /// encoded luminance ≈ log-like spacing of tones. Sums to 1.
     public var lumaHistogram: [Double]? = nil
     /// Correlated colour temperature / tint the camera's white balance chose (CIRAWFilter neutral defaults).
@@ -58,6 +59,28 @@ public struct SceneContext: Codable, Equatable, Sendable {
     public var skyFraction: Double? = nil
     /// Why the mask is what it is: the label that opened the gate and the heuristic coverage, or why it stayed empty.
     public var skyGate: String? = nil
+
+    // MARK: Schema 10 (CALA M2-03). RECORD ONLY: DecisionEngine, ScenePrediction and the skin hold read none of these.
+    // All optional, so a schema 9 analysis decodes with nil. No geometry and no text from Vision is stored here.
+    /// Face request outcome: "ok" (>= 1 face), "empty" (0 faces), "failed" (the request threw); nil = not run (or analysis older than schema 10).
+    public var faceStatus: String? = nil
+    /// "<domain> <code>" of the error the face request threw (no message text, no paths); only with `faceStatus == "failed"`.
+    public var faceError: String? = nil
+    /// `VNFaceObservation.confidence` of EVERY face, ordered by normalised box area descending (tie: Vision result index ascending).
+    /// No box or position is stored. `faceCount` is the true number of faces, so `faceConfidences.count == faceCount`.
+    public var faceConfidences: [Double]? = nil
+    /// Sky label gate (`SkyMask.Gate`): "open", "closed" or "unavailable"; nil = plugin off at analysis (or analysis older than schema 10).
+    public var skyGateState: String? = nil
+    /// Vision label id and confidence that opened the gate; only with `skyGateState == "open"`. `skyGate` text is never parsed.
+    public var skyGateLabel: String? = nil
+    public var skyGateConfidence: Double? = nil
+    /// Mask-weighted log2 luminance quantiles of the sky pixels (stops; unclamped linear luminance, same Y as `logP*`; 0 = diffuse white,
+    /// above 0 = brighter than white). On a HEIC-only frame the input is display-referred, so these are <= 0. Set only when the sky mask is ok.
+    public var skyLogP05: Double? = nil
+    public var skyLogP50: Double? = nil
+    public var skyLogP95: Double? = nil
+    /// Mask-weighted share of sky pixels with any channel >= `clipLevel` (unclamped). Set only when the sky mask is ok.
+    public var skyClipShare: Double? = nil
 
     /// Clipped by Apple's tone curve but present in the RAW (from the appleDefault decode measure; unchanged meaning).
     public var recoverableClippedFraction: Double? {
@@ -333,11 +356,72 @@ public enum SkyMask {
 
     public static func gate(labels: [String: Double]?) -> Gate {
         guard let labels else { return .unavailable(reason: "no classification (Vision unavailable)") }
-        if let hit = labels.filter({ gateLabels.contains($0.key) && $0.value >= labelConfidence }).max(by: { $0.value < $1.value }) {
+        if let hit = labels.filter({ gateLabels.contains($0.key) && $0.value >= labelConfidence })
+            .max(by: { $0.value != $1.value ? $0.value < $1.value : $0.key > $1.key }) {   // tie: smallest label id (Dictionary order is not stable)
             return .open(label: hit.key, confidence: hit.value)
         }
         let top = labels.sorted { $0.value > $1.value }.prefix(3).map { String(format: "%@ %.2f", $0.key, $0.value) }.joined(separator: ", ")
         return .closed(reason: String(format: "no sky / landscape label >= %.2f (top: %@)", labelConfidence, top.isEmpty ? "none" : top))
+    }
+
+    /// Record the label gate in the context (schema 10 typed fields). One place for the RAW and the HEIC-only analysis.
+    public static func record(gate: Gate, in c: inout SceneContext) {
+        switch gate {
+        case .unavailable: c.skyGateState = "unavailable"
+        case .closed: c.skyGateState = "closed"
+        case .open(let label, let conf): c.skyGateState = "open"; c.skyGateLabel = label; c.skyGateConfidence = conf
+        }
+    }
+
+    /// Record the in-mask sky statistics (schema 10) when the mask is ok (coverage >= `minCoverage`). One place for both analysis paths.
+    public static func record(stats r: Result, sceneLinear img: LinearImage, in c: inout SceneContext) {
+        guard r.coverage >= minCoverage, let s = stats(mask: r, sceneLinear: img) else { return }
+        c.skyLogP05 = s.logP05; c.skyLogP50 = s.logP50; c.skyLogP95 = s.logP95; c.skyClipShare = s.clipShare
+    }
+
+    public struct Stats: Equatable, Sendable {
+        public var logP05: Double, logP50: Double, logP95: Double, clipShare: Double
+    }
+    /// Histogram of the in-mask quantiles: bin width 1/16 stop, -17...+9 stops (416 bins); values above +9 pile into the last bin.
+    static let statsBinWidth = 1.0 / 16, statsLowStop = -17.0, statsBins = 416
+
+    /// Mask-weighted statistics of the sky on the UNCLAMPED scene-linear image the mask was computed from (same grid, no resampling).
+    /// x = log2(Y), Y = `ColorMath.luminance` with negatives clamped to 0 and a 1e-5 floor (as `SceneContext.measure`); weights = mask.
+    /// Weighted quantile from a weighted histogram with linear interpolation inside the bin; accumulation in pixel order (deterministic).
+    /// `clipShare` = weighted share with max(R,G,B) >= `SceneContext.clipLevel`. nil when the weights sum to 0 or the sizes differ.
+    public static func stats(mask r: Result, sceneLinear img: LinearImage) -> Stats? {
+        let n = r.width * r.height
+        guard n > 0, r.mask.count == n, img.width == r.width, img.height == r.height, r.coverage.isFinite else { return nil }
+        var hist = [Double](repeating: 0, count: statsBins)
+        var total = 0.0, clipped = 0.0
+        for i in 0..<n {
+            let w = Double(r.mask[i])
+            guard w.isFinite, w > 0 else { continue }                  // NaN / Inf / <= 0 weight: not counted
+            let red = img.pixels[i * 3], green = img.pixels[i * 3 + 1], blue = img.pixels[i * 3 + 2]
+            if red.isNaN || green.isNaN || blue.isNaN { continue }     // NaN channel: dropped (no weight, no total, no clip)
+            let y = ColorMath.luminance(r: max(red, 0), g: max(green, 0), b: max(blue, 0))   // -Inf -> 0; +Inf stays +Inf
+            let x = log2(Double(max(y, 1e-5)))                         // floor 1e-5; +Inf -> +Inf (never NaN here)
+            // Clamp in Double BEFORE Int(): Int(+Inf) / Int(NaN) would trap. +Inf lands in the last bin.
+            let pos = ((x - statsLowStop) / statsBinWidth).rounded(.down)
+            let bin = pos.isNaN ? 0 : Int(min(max(pos, 0), Double(statsBins - 1)))
+            hist[bin] += w
+            total += w
+            if max(red, green, blue) >= Float(SceneContext.clipLevel) { clipped += w }
+        }
+        guard total > 0, total.isFinite else { return nil }
+        func quantile(_ p: Double) -> Double {
+            let target = p * total
+            var cum = 0.0, lastUsed = 0
+            for b in 0..<statsBins where hist[b] > 0 {
+                lastUsed = b
+                if cum + hist[b] >= target {
+                    return statsLowStop + (Double(b) + (target - cum) / hist[b]) * statsBinWidth
+                }
+                cum += hist[b]
+            }
+            return statsLowStop + Double(lastUsed + 1) * statsBinWidth   // rounding left the target above the sum: top of the last used bin
+        }
+        return Stats(logP05: quantile(0.05), logP50: quantile(0.50), logP95: quantile(0.95), clipShare: clipped / total)
     }
 
     public struct Result: Sendable {

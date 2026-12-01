@@ -39,7 +39,7 @@ public final class Developer: @unchecked Sendable {
     /// unless `staleReason` says it no longer fits the render.
     public struct Analysis: Codable, @unchecked Sendable {
         /// Bumped when what an analysis measures changes; an older stored analysis is re-made.
-        public static let currentSchema = 9   // 9: person mask is Vision .balanced, else .fast when balanced has no pixel >= 128 (personMaskDiag.source fastFallback + both levels' stats; both empty = no person, no mask file); 8: person mask is Vision .balanced only (no .fast fallback; an empty balanced mask = no person, no mask file); 7: person mask falls back to Vision .fast when .balanced is empty (personMaskDiag.source + both levels' stats); 6: personMaskDiag (Vision person mask status + measurements), person mask read as linear coverage; 5: displayClippedFraction on the camera HEIC (old value -> appleDecodeClippedFraction), ev100 + fNumber; 4: sky mask
+        public static let currentSchema = 10   // 10: typed face (faceStatus, faceError, faceConfidences), sky gate (skyGateState, skyGateLabel, skyGateConfidence) and in-mask sky stats (skyLogP05/50/95, skyClipShare); 9: person mask is Vision .balanced, else .fast when balanced has no pixel >= 128 (personMaskDiag.source fastFallback + both levels' stats; both empty = no person, no mask file); 8: person mask is Vision .balanced only (no .fast fallback; an empty balanced mask = no person, no mask file); 7: person mask falls back to Vision .fast when .balanced is empty (personMaskDiag.source + both levels' stats); 6: personMaskDiag (Vision person mask status + measurements), person mask read as linear coverage; 5: displayClippedFraction on the camera HEIC (old value -> appleDecodeClippedFraction), ev100 + fNumber; 4: sky mask
         public static let fileName = "analysis.json"
         public static let maskFileName = "person-mask.png"
         public static let skyMaskFileName = "sky-mask.png"
@@ -221,7 +221,9 @@ public final class Developer: @unchecked Sendable {
         var sky: CIImage?
         if plugins.defaultEnabled.contains("skyMask") {
             c.skyMaskVersion = SkyMask.version
-            switch SkyMask.gate(labels: c.labels) {
+            let gate = SkyMask.gate(labels: c.labels)
+            SkyMask.record(gate: gate, in: &c)
+            switch gate {
             case .unavailable(let why):
                 c.skyFraction = nil; c.skyGate = "unavailable: " + why
             case .closed(let why):
@@ -229,6 +231,7 @@ public final class Developer: @unchecked Sendable {
             case .open(let label, let conf):
                 let r = SkyMask.compute(sceneLinear: sceneLin)
                 c.skyFraction = r.coverage
+                timed("skyStats") { SkyMask.record(stats: r, sceneLinear: sceneLin, in: &c) }
                 if r.coverage >= SkyMask.minCoverage {
                     sky = renderer.maskImage(r.mask, width: r.width, height: r.height)
                     c.skyGate = String(format: "label %@ %.2f, heuristic coverage %.1f%%", label, conf, r.coverage * 100)
@@ -1056,7 +1059,7 @@ extension Developer {
         }
     }
 
-    // MARK: CALA M2-02 validity (M2_01 spec section 4, schema 9 column). Pure; read the stored analysis only, never render settings.
+    // MARK: CALA M2-02/M2-03 validity (M2_01 spec section 4: schema 10 column, falling back to the schema 9 column when the typed fields are nil). Pure; read the stored analysis only, never render settings.
     // Nothing in DecisionEngine, ScenePrediction or the skin hold calls these (L1).
 
     typealias FV = LookAdaptationTrace.FeatureValidity
@@ -1064,6 +1067,16 @@ extension Developer {
     /// Face: `faceCount` nil = unavailable("unknown") (a failed request cannot be told from not run, schema 9), 0 = empty, > 0 = ok. No confidence stored.
     static func faceValidity(_ ctx: SceneContext?) -> FV {
         guard let ctx else { return FV(.unavailable, reason: .noAnalysis) }
+        if let status = ctx.faceStatus {   // schema 10 column
+            switch status {
+            case "failed": return FV(.failed)                  // code in `faceError`, not repeated in the trace
+            case "empty": return FV(.empty)
+            case "ok":
+                guard let n = ctx.faceCount, n >= 1, let conf = ctx.faceConfidences, conf.count == n else { return FV(.unavailable, reason: .inconsistent) }
+                return FV(.ok, confidence: conf.max())          // feature confidence = max over faces (M2_01 3.9); the all-1.0 rule 4.5 is M2-06's
+            default: return FV(.unavailable, reason: .inconsistent)
+            }
+        }
         guard let n = ctx.faceCount else { return FV(.unavailable, reason: .unknown) }
         return n <= 0 ? FV(.empty) : FV(.ok)
     }
@@ -1073,9 +1086,30 @@ extension Developer {
     static func skyValidity(_ ctx: SceneContext?, maskPresent: Bool) -> FV {
         guard let ctx else { return FV(.unavailable, reason: .noAnalysis) }
         guard ctx.skyMaskVersion != nil else { return FV(.unavailable, reason: .pluginOffAtAnalysis) }
+        if let state = ctx.skyGateState {   // schema 10 column
+            switch state {
+            case "unavailable": return FV(.unavailable, reason: .gateUnavailable)
+            case "closed": return FV(.empty)
+            case "open":
+                guard let f = ctx.skyFraction else { return FV(.unavailable, reason: .inconsistent) }   // an open gate always yields a coverage
+                if f < SkyMask.minCoverage { return FV(.empty) }
+                return maskPresent ? FV(.ok, confidence: ctx.skyGateConfidence) : FV(.unavailable, reason: .inconsistent)
+            default: return FV(.unavailable, reason: .inconsistent)
+            }
+        }
         guard let f = ctx.skyFraction else { return FV(.unavailable, reason: .gateUnavailable) }
         if f < SkyMask.minCoverage { return FV(.empty) }
         return maskPresent ? FV(.ok) : FV(.unavailable, reason: .inconsistent)
+    }
+
+    /// Sky in-mask stats (F12). Follows `skyValidity`; ok needs all four fields. Schema 9 data (no `skyGateState`) has no such fields:
+    /// unavailable("notMeasured"). Not a field of `ContextValidity` (the released trace v2 is unchanged); for tests and M2-06.
+    static func skyStatsValidity(_ ctx: SceneContext?, maskPresent: Bool) -> FV {
+        let sky = skyValidity(ctx, maskPresent: maskPresent)
+        guard sky.state == .ok, let c = ctx else { return FV(sky.state, reason: sky.reason) }
+        guard c.skyGateState != nil else { return FV(.unavailable, reason: .notMeasured) }
+        let all = c.skyLogP05 != nil && c.skyLogP50 != nil && c.skyLogP95 != nil && c.skyClipShare != nil
+        return all ? FV(.ok) : FV(.unavailable, reason: .inconsistent)
     }
 
     /// Measured features (F3, F4, F7, night, CCT/tint). `heicOnly`: display-referred, so sensor clip, the two Apple-decode clips and night are
@@ -1254,6 +1288,21 @@ public enum VisionAnalyzer {
         return enrich(&ctx, image: image, timings: &none)
     }
 
+    /// Schema 10 face fields from the face request outcome (the seam the tests use). `faces` = one (normalised box area, Vision confidence)
+    /// per result in Vision's order; nil = the request threw (`failure`). Order stored: area descending, equal area by Vision index ascending.
+    /// Changes no existing field (`faceCount`, `largestFaceArea` are set by the caller). Error: domain + code only.
+    static func recordFaces(_ ctx: inout SceneContext, faces: [(area: Double, confidence: Double)]?, failure: Error? = nil) {
+        guard let faces else {
+            ctx.faceStatus = "failed"
+            ctx.faceError = failure.map { e in let n = e as NSError; return "\(n.domain) \(n.code)" }
+            return
+        }
+        ctx.faceStatus = faces.isEmpty ? "empty" : "ok"
+        ctx.faceConfidences = faces.enumerated()
+            .sorted { $0.element.area != $1.element.area ? $0.element.area > $1.element.area : $0.offset < $1.offset }
+            .map { $0.element.confidence }
+    }
+
     @discardableResult
     static func enrich(_ ctx: inout SceneContext, image: CGImage, timings: inout [String: Double]?) -> CIImage? {
         let handler = VNImageRequestHandler(cgImage: image, options: [:])
@@ -1270,10 +1319,19 @@ public enum VisionAnalyzer {
             return r
         }
         ctx.faceCount = nil; ctx.largestFaceArea = nil; ctx.labels = nil; ctx.saliencyBox = nil
-        if timed("visionFaces", { (try? handler.perform([faces])) != nil }) {
+        ctx.faceStatus = nil; ctx.faceError = nil; ctx.faceConfidences = nil
+        var faceFailure: Error?
+        if timed("visionFaces", { () -> Bool in
+            do { try handler.perform([faces]); return true } catch { faceFailure = error; return false }
+        }) {
             let rects = faces.results ?? []
             ctx.faceCount = rects.count
             ctx.largestFaceArea = rects.map { Double($0.boundingBox.width * $0.boundingBox.height) }.max() ?? 0
+            timed("faceFields") {
+                recordFaces(&ctx, faces: rects.map { (area: Double($0.boundingBox.width * $0.boundingBox.height), confidence: Double($0.confidence)) })
+            }
+        } else {
+            timed("faceFields") { recordFaces(&ctx, faces: nil, failure: faceFailure) }
         }
         if timed("visionClassify", { (try? handler.perform([classify])) != nil }) {
             var labels: [String: Double] = [:]

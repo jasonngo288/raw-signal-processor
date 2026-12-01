@@ -252,6 +252,16 @@ extension Developer {
     /// `decoderVersion == heicDecoderVersion`, so a RAW render never reuses it and vice versa.
     public func analyze(heic url: URL) throws -> Analysis {
         let t0 = Date()
+        var timings: [String: Double]?
+        #if DEBUG
+        timings = [:]
+        #endif
+        func timed<T>(_ key: String, _ body: () throws -> T) rethrows -> T {
+            #if DEBUG
+            let t = Date(); defer { timings?[key] = Date().timeIntervalSince(t) }
+            #endif
+            return try body()
+        }
         let small = try stage0H(url: url, scaleFactor: 1, invertTone: false)
         let s512 = CameraMatchPlugin.small(small.image, longEdge: 512)
         let sceneLin = try renderer.linearImage(s512)
@@ -270,7 +280,7 @@ extension Developer {
         var mask: CIImage?
         #if canImport(Vision)
         if let cg = renderer.cgImage(s1024) {
-            mask = VisionAnalyzer.enrich(&c, image: cg)
+            mask = VisionAnalyzer.enrich(&c, image: cg, timings: &timings)
             if let mask { c.personFraction = renderer.areaMean(mask) }
         } else {
             c.personMaskDiag = .init(status: .noCGImage)
@@ -279,7 +289,9 @@ extension Developer {
         var sky: CIImage?
         if plugins.defaultEnabled.contains("skyMask") {
             c.skyMaskVersion = SkyMask.version
-            switch SkyMask.gate(labels: c.labels) {
+            let gate = SkyMask.gate(labels: c.labels)
+            SkyMask.record(gate: gate, in: &c)
+            switch gate {
             case .unavailable(let why):
                 c.skyFraction = nil; c.skyGate = "unavailable: " + why
             case .closed(let why):
@@ -287,6 +299,7 @@ extension Developer {
             case .open(let label, let conf):
                 let r = SkyMask.compute(sceneLinear: sceneLin)
                 c.skyFraction = r.coverage
+                timed("skyStats") { SkyMask.record(stats: r, sceneLinear: sceneLin, in: &c) }
                 if r.coverage >= SkyMask.minCoverage {
                     sky = renderer.maskImage(r.mask, width: r.width, height: r.height)
                     c.skyGate = String(format: "label %@ %.2f, heuristic coverage %.1f%%", label, conf, r.coverage * 100)
@@ -296,10 +309,12 @@ extension Developer {
             }
         }
         let bytes = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? NSNumber)?.int64Value
-        return Analysis(context: c, defaults: Self.heicZeroParameters, support: Self.heicNoSupport,
-                        seconds: Date().timeIntervalSince(t0), decoderVersion: Self.heicDecoderVersion,
-                        plugins: plugins.defaultEnabled.filter { Self.heicPluginIDs.contains($0) },
-                        sourceFile: url.lastPathComponent, sourceBytes: bytes, personMask: mask, skyMask: sky)
+        var made = Analysis(context: c, defaults: Self.heicZeroParameters, support: Self.heicNoSupport,
+                            seconds: Date().timeIntervalSince(t0), decoderVersion: Self.heicDecoderVersion,
+                            plugins: plugins.defaultEnabled.filter { Self.heicPluginIDs.contains($0) },
+                            sourceFile: url.lastPathComponent, sourceBytes: bytes, personMask: mask, skyMask: sky)
+        made.timings = timings
+        return made
     }
 
     // MARK: Develop
