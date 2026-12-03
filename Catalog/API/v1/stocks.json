@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 33,
+  "catalogRevision": 34,
   "locales": [
     "en",
     "vi"
@@ -601,6 +601,43 @@
         "top": "#A9C9DC",
         "mid": "#5F91B4",
         "bottom": "#315875",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "m301-400",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "M301 400",
+        "vi": "M301 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 13,
+      "code": "M301",
+      "characterLine": {
+        "en": "Deep greens, soft silver highlights",
+        "vi": "Xanh emerald sâu, highlight bạc dịu"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "medium",
+        "contrast": "low",
+        "grain": "pronounced",
+        "skin": "good",
+        "characteristics": [
+          "emeraldGreens",
+          "cyanGreenShadows",
+          "softHighlights",
+          "filmGrain"
+        ]
+      },
+      "palette": {
+        "top": "#C8D5CF",
+        "mid": "#537D68",
+        "bottom": "#244C40",
         "ink": "D"
       }
     }
