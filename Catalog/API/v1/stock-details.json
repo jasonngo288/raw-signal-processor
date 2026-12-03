@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 33,
+  "catalogRevision": 34,
   "stocks": {
     "rr-sao-mai-200": {
       "id": "rr-sao-mai-200",
@@ -1816,6 +1816,151 @@
         "sunlit-street",
         "sea-sunset",
         "cafe-window"
+      ]
+    },
+    "m301-400": {
+      "id": "m301-400",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "M301 400",
+        "vi": "M301 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 13,
+      "code": "M301",
+      "characterLine": {
+        "en": "Deep greens, soft silver highlights",
+        "vi": "Xanh emerald sâu, highlight bạc dịu"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "medium",
+        "contrast": "low",
+        "grain": "pronounced",
+        "skin": "good",
+        "characteristics": [
+          "emeraldGreens",
+          "cyanGreenShadows",
+          "softHighlights",
+          "filmGrain"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "A quiet, green-rich colour negative",
+          "vi": "Chất âm bản dịu với sắc xanh giàu chiều sâu"
+        },
+        "whenToUse": {
+          "en": [
+            "You want dense, natural foliage without neon greens",
+            "Soft daylight or overcast scenes with layered greens"
+          ],
+          "vi": [
+            "Khi muốn màu lá xanh sâu, tự nhiên, không rực neon",
+            "Ánh sáng ban ngày dịu hoặc trời nhiều mây, cảnh có nhiều lớp xanh"
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Forest and garden scenes",
+            "City walks with greenery",
+            "Travel and documentary frames"
+          ],
+          "vi": [
+            "Rừng cây và khu vườn",
+            "Dạo phố có nhiều mảng xanh",
+            "Du lịch và ảnh đời thường"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Soft daylight",
+            "Overcast",
+            "Open shade"
+          ],
+          "vi": [
+            "Ánh sáng ban ngày dịu",
+            "Trời nhiều mây",
+            "Bóng râm ngoài trời"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Emerald foliage and restrained cyan-green shadows sit under pale, softly rolled highlights, with visible but controlled ISO 400 grain.",
+          "vi": "Sắc lá emerald và bóng cyan-green tiết chế nằm dưới vùng sáng bạc dịu, kết hợp hạt ISO 400 rõ nhưng được kiểm soát."
+        },
+        "expectedResult": {
+          "en": [
+            "Deep emerald and olive-leaning foliage",
+            "Pale silver-cyan highlights",
+            "Soft contrast with organic visible grain"
+          ],
+          "vi": [
+            "Lá emerald sâu hơi ngả olive",
+            "Vùng sáng bạc pha cyan nhẹ",
+            "Tương phản dịu cùng hạt film hữu cơ dễ nhận thấy"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You need punchy saturated skies",
+            "Very warm tungsten interiors"
+          ],
+          "vi": [
+            "Khi cần bầu trời xanh rực và tương phản mạnh",
+            "Không gian trong nhà có ánh đèn tungsten rất vàng"
+          ]
+        },
+        "usageTip": {
+          "en": "Expose carefully in bright skies; preserve highlight detail and let the greens carry the frame.",
+          "vi": "Chú ý giữ chi tiết vùng trời sáng; để các lớp xanh tạo chiều sâu cho khung hình."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 75,
+          "travel": 90,
+          "portrait": 55,
+          "party": 35,
+          "night": 25,
+          "still_life": 65
+        },
+        "lighting": {
+          "bright_sunlight": 65,
+          "soft_daylight": 90,
+          "golden_hour": 45,
+          "overcast": 95,
+          "window_light": 65,
+          "indoor_warm": 30,
+          "low_light": 40
+        },
+        "mood": {
+          "warm": 20,
+          "soft": 85,
+          "vivid": 35,
+          "natural": 90,
+          "cinematic": 65,
+          "experimental": 40
+        },
+        "character": {
+          "warm": 15,
+          "cool": 75,
+          "neutral": 75
+        }
+      },
+      "palette": {
+        "top": "#C8D5CF",
+        "mid": "#537D68",
+        "bottom": "#244C40",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "green-street",
+        "sunlit-street",
+        "plant-window",
+        "soft-window"
       ]
     }
   }
