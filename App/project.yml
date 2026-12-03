@@ -16,6 +16,7 @@ targets:
     type: framework
     platform: iOS
     sources: [../Sources/RawCore]
+    resources: [../Sources/RawCore/Resources/FilmCatalog/looks.json]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.rawfilm.RawCore

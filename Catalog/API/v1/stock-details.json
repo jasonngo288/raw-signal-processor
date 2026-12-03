@@ -1,0 +1,1822 @@
+{
+  "schemaVersion": 1,
+  "catalogRevision": 33,
+  "stocks": {
+    "rr-sao-mai-200": {
+      "id": "rr-sao-mai-200",
+      "revision": 12,
+      "status": "available",
+      "name": {
+        "en": "Daybreak 200",
+        "vi": "RR Sao Mai 200"
+      },
+      "iso": 200,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 0,
+      "code": "DYB",
+      "characterLine": {
+        "en": "Easy everyday",
+        "vi": "Dễ dùng hằng ngày"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "good",
+        "characteristics": []
+      },
+      "editorial": {
+        "tagline": {
+          "en": "The easy everyday roll",
+          "vi": "Cuộn film linh hoạt cho mọi ngày"
+        },
+        "whenToUse": {
+          "en": [
+            "You want one roll for the whole day",
+            "Your plans are mixed and the light keeps changing"
+          ],
+          "vi": [
+            "Bạn muốn dùng một cuộn film suốt cả ngày",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Friends and family",
+            "Cafes and city walks",
+            "Casual travel snaps"
+          ],
+          "vi": [
+            "Friends and family",
+            "Cafes and city walks",
+            "Casual travel snaps"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Soft daylight",
+            "Golden hour"
+          ],
+          "vi": [
+            "Soft daylight",
+            "Golden hour"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Gentle warmth with balanced color and contrast keeps skin, food and streets looking pleasant without a strong style.",
+          "vi": "Sắc ấm nhẹ cùng màu sắc và độ tương phản cân bằng giúp da, món ăn và đường phố trông dễ chịu mà không bị áp đặt phong cách."
+        },
+        "expectedResult": {
+          "en": [
+            "Warm, friendly color",
+            "Medium grain you can see but not fight",
+            "Natural-looking greens"
+          ],
+          "vi": [
+            "Warm, friendly color",
+            "Medium grain you can see but not fight",
+            "Natural-looking greens"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You want a dramatic or moody look",
+            "The scene is very dark"
+          ],
+          "vi": [
+            "You want a dramatic or moody look",
+            "The scene is very dark"
+          ]
+        },
+        "usageTip": {
+          "en": "Shoot it as your default and switch only when the light or mood changes.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 90,
+          "travel": 70,
+          "portrait": 60,
+          "party": 50,
+          "night": 20,
+          "still_life": 50
+        },
+        "lighting": {
+          "bright_sunlight": 70,
+          "soft_daylight": 85,
+          "golden_hour": 75,
+          "overcast": 70,
+          "window_light": 70,
+          "indoor_warm": 55,
+          "low_light": 25
+        },
+        "mood": {
+          "warm": 80,
+          "soft": 55,
+          "vivid": 45,
+          "natural": 70,
+          "cinematic": 35,
+          "experimental": 25
+        },
+        "character": {
+          "warm": 85,
+          "cool": 20,
+          "neutral": 55
+        }
+      },
+      "palette": {
+        "top": "#F7DC8E",
+        "mid": "#F0C45F",
+        "bottom": "#DCA741",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "soft-window",
+        "green-street",
+        "cafe-window",
+        "sunlit-street"
+      ]
+    },
+    "rr-mat-200": {
+      "id": "rr-mat-200",
+      "revision": 6,
+      "status": "available",
+      "name": {
+        "en": "Mint 200",
+        "vi": "RR Mát 200"
+      },
+      "iso": 200,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 1,
+      "code": "MNT",
+      "characterLine": {
+        "en": "Fresh green-cool",
+        "vi": "Xanh mát, tông lạnh"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": [
+          "greenTint"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Fresh, cool and leafy",
+          "vi": "Tươi mát, dịu và đậm sắc xanh"
+        },
+        "whenToUse": {
+          "en": [
+            "You want a fresh, calm palette",
+            "The scene is full of greenery or concrete"
+          ],
+          "vi": [
+            "Bạn muốn bảng màu tươi mát, thư thái",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Greenery and parks",
+            "Street scenes",
+            "Travel on cloudy days"
+          ],
+          "vi": [
+            "Greenery and parks",
+            "Street scenes",
+            "Travel on cloudy days"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Overcast",
+            "Soft daylight"
+          ],
+          "vi": [
+            "Overcast",
+            "Soft daylight"
+          ]
+        },
+        "whyItWorks": {
+          "en": "A cool base with a light green cast brings out foliage and gives city scenes a clean, airy feel.",
+          "vi": "Nền màu lạnh với sắc xanh nhẹ làm nổi bật tán lá và giúp cảnh đô thị có cảm giác trong trẻo, thoáng đãng."
+        },
+        "expectedResult": {
+          "en": [
+            "Cool, fresh color",
+            "Light green tint in shadows and midtones",
+            "Calm, even contrast"
+          ],
+          "vi": [
+            "Cool, fresh color",
+            "Light green tint in shadows and midtones",
+            "Calm, even contrast"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "Skin tones need to look warm",
+            "Warm indoor lamps"
+          ],
+          "vi": [
+            "Skin tones need to look warm",
+            "Warm indoor lamps"
+          ]
+        },
+        "usageTip": {
+          "en": "Pair it with overcast days; it can look cold on skin in shade.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 75,
+          "travel": 85,
+          "portrait": 40,
+          "party": 25,
+          "night": 45,
+          "still_life": 60
+        },
+        "lighting": {
+          "bright_sunlight": 75,
+          "soft_daylight": 80,
+          "golden_hour": 40,
+          "overcast": 90,
+          "window_light": 65,
+          "indoor_warm": 20,
+          "low_light": 30
+        },
+        "mood": {
+          "warm": 20,
+          "soft": 55,
+          "vivid": 45,
+          "natural": 80,
+          "cinematic": 40,
+          "experimental": 50
+        },
+        "character": {
+          "warm": 15,
+          "cool": 90,
+          "neutral": 45
+        }
+      },
+      "palette": {
+        "top": "#CBE8D5",
+        "mid": "#A5D3B7",
+        "bottom": "#7EB799",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "green-street",
+        "sunlit-street",
+        "plant-window",
+        "cafe-window"
+      ]
+    },
+    "rr-gio-400": {
+      "id": "rr-gio-400",
+      "revision": 10,
+      "status": "available",
+      "name": {
+        "en": "Breeze 400",
+        "vi": "RR Gió 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 2,
+      "code": "BRZ",
+      "characterLine": {
+        "en": "Crisp cool blue",
+        "vi": "Xanh lạnh, rõ nét"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "high",
+        "contrast": "medium",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": [
+          "vintageFade"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Breezy color with visible grain",
+          "vi": "Màu thoáng mát cùng hạt film rõ"
+        },
+        "whenToUse": {
+          "en": [
+            "You want cool, lively color",
+            "You like a gritty street feel"
+          ],
+          "vi": [
+            "Bạn muốn màu lạnh và giàu năng lượng",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Street photography",
+            "Travel and city days",
+            "Lifestyle frames"
+          ],
+          "vi": [
+            "Street photography",
+            "Travel and city days",
+            "Lifestyle frames"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Bright sunlight",
+            "Overcast"
+          ],
+          "vi": [
+            "Bright sunlight",
+            "Overcast"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Cool, richer color with pronounced grain gives everyday scenes an energetic, slightly faded edge.",
+          "vi": "Màu lạnh đậm hơn kết hợp hạt film rõ tạo năng lượng cho những khoảnh khắc đời thường, với chút phai màu tinh tế."
+        },
+        "expectedResult": {
+          "en": [
+            "Cool blues and greens with punch",
+            "Clearly visible grain",
+            "A soft faded finish"
+          ],
+          "vi": [
+            "Cool blues and greens with punch",
+            "Clearly visible grain",
+            "A soft faded finish"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You want smooth, clean skin",
+            "Warm cozy interiors"
+          ],
+          "vi": [
+            "You want smooth, clean skin",
+            "Warm cozy interiors"
+          ]
+        },
+        "usageTip": {
+          "en": "Look for sky, water and shade; the cool palette shines there.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 75,
+          "travel": 85,
+          "portrait": 35,
+          "party": 45,
+          "night": 55,
+          "still_life": 40
+        },
+        "lighting": {
+          "bright_sunlight": 80,
+          "soft_daylight": 70,
+          "golden_hour": 35,
+          "overcast": 85,
+          "window_light": 55,
+          "indoor_warm": 25,
+          "low_light": 40
+        },
+        "mood": {
+          "warm": 15,
+          "soft": 35,
+          "vivid": 80,
+          "natural": 55,
+          "cinematic": 55,
+          "experimental": 60
+        },
+        "character": {
+          "warm": 10,
+          "cool": 90,
+          "neutral": 35
+        }
+      },
+      "palette": {
+        "top": "#A4D0EA",
+        "mid": "#6FB2DA",
+        "bottom": "#4B90C0",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "green-street",
+        "sunlit-street",
+        "cafe-window",
+        "graduation"
+      ]
+    },
+    "rr-nang-100": {
+      "id": "rr-nang-100",
+      "revision": 8,
+      "status": "available",
+      "name": {
+        "en": "Citrus 100",
+        "vi": "RR Nắng 100"
+      },
+      "iso": 100,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 3,
+      "code": "CTR",
+      "characterLine": {
+        "en": "Bright clean whites",
+        "vi": "Trắng sáng, màu trong"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "cleanWhites",
+          "goldenHighlights"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Sunny days, clean and rich",
+          "vi": "Ngày nắng rực rỡ, màu trong và sâu"
+        },
+        "whenToUse": {
+          "en": [
+            "The sun is high and you want bright color",
+            "You are on holiday"
+          ],
+          "vi": [
+            "Nắng cao và bạn muốn màu sắc tươi sáng",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Landscapes",
+            "Beach days",
+            "Travel in sunshine"
+          ],
+          "vi": [
+            "Landscapes",
+            "Beach days",
+            "Travel in sunshine"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Bright sunlight",
+            "Golden hour"
+          ],
+          "vi": [
+            "Bright sunlight",
+            "Golden hour"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Rich color, clean whites and light grain suit strong light and wide, open scenes.",
+          "vi": "Màu sắc đậm, vùng trắng trong và hạt film mịn phù hợp với ánh sáng mạnh cùng khung cảnh rộng mở."
+        },
+        "expectedResult": {
+          "en": [
+            "Bright, saturated color",
+            "Clean whites",
+            "Light grain and deep blacks"
+          ],
+          "vi": [
+            "Bright, saturated color",
+            "Clean whites",
+            "Light grain and deep blacks"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "Indoors or after sunset",
+            "You want a muted look"
+          ],
+          "vi": [
+            "Indoors or after sunset",
+            "You want a muted look"
+          ]
+        },
+        "usageTip": {
+          "en": "Use it only in good light; it is a slow stock.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 60,
+          "travel": 95,
+          "portrait": 45,
+          "party": 25,
+          "night": 10,
+          "still_life": 45
+        },
+        "lighting": {
+          "bright_sunlight": 98,
+          "soft_daylight": 60,
+          "golden_hour": 70,
+          "overcast": 25,
+          "window_light": 40,
+          "indoor_warm": 20,
+          "low_light": 5
+        },
+        "mood": {
+          "warm": 75,
+          "soft": 25,
+          "vivid": 80,
+          "natural": 55,
+          "cinematic": 30,
+          "experimental": 30
+        },
+        "character": {
+          "warm": 80,
+          "cool": 10,
+          "neutral": 40
+        }
+      },
+      "palette": {
+        "top": "#E2EC7A",
+        "mid": "#C6D845",
+        "bottom": "#A0B729",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "sunlit-street",
+        "sea-sunset",
+        "red-leaves",
+        "green-street"
+      ]
+    },
+    "rr-vang-200": {
+      "id": "rr-vang-200",
+      "revision": 9,
+      "status": "available",
+      "name": {
+        "en": "Marigold 200",
+        "vi": "RR Vàng 200"
+      },
+      "iso": 200,
+      "tungsten": false,
+      "group": "warm",
+      "order": 4,
+      "code": "MRG",
+      "characterLine": {
+        "en": "Rich sunlit",
+        "vi": "Ấm nắng, màu đậm"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "good",
+        "characteristics": [
+          "goldenHighlights"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Golden summer color",
+          "vi": "Sắc vàng mùa hè"
+        },
+        "whenToUse": {
+          "en": [
+            "The sun is out and you want rich warmth",
+            "You are heading to the beach or on a trip"
+          ],
+          "vi": [
+            "Trời nắng và bạn muốn màu ấm đậm",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Beach and summer days",
+            "Cafes and family outings",
+            "Travel in sunshine"
+          ],
+          "vi": [
+            "Beach and summer days",
+            "Cafes and family outings",
+            "Travel in sunshine"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Bright sunlight",
+            "Golden hour"
+          ],
+          "vi": [
+            "Bright sunlight",
+            "Golden hour"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Rich, golden-warm color with golden highlights makes sunny scenes feel glowing while keeping skin flattering.",
+          "vi": "Màu vàng ấm phong phú cùng vùng sáng ánh mật ong khiến cảnh nắng có cảm giác rực rỡ mà vẫn tôn da."
+        },
+        "expectedResult": {
+          "en": [
+            "Golden highlights",
+            "Rich, warm color",
+            "Visible grain, clean detail"
+          ],
+          "vi": [
+            "Golden highlights",
+            "Rich, warm color",
+            "Visible grain, clean detail"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You want cool or neutral color",
+            "Dim rooms"
+          ],
+          "vi": [
+            "You want cool or neutral color",
+            "Dim rooms"
+          ]
+        },
+        "usageTip": {
+          "en": "Shoot with the sun low or behind your subject for the full glow.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 80,
+          "travel": 92,
+          "portrait": 60,
+          "party": 50,
+          "night": 20,
+          "still_life": 50
+        },
+        "lighting": {
+          "bright_sunlight": 95,
+          "soft_daylight": 70,
+          "golden_hour": 95,
+          "overcast": 45,
+          "window_light": 60,
+          "indoor_warm": 45,
+          "low_light": 15
+        },
+        "mood": {
+          "warm": 90,
+          "soft": 50,
+          "vivid": 70,
+          "natural": 45,
+          "cinematic": 35,
+          "experimental": 35
+        },
+        "character": {
+          "warm": 95,
+          "cool": 5,
+          "neutral": 35
+        }
+      },
+      "palette": {
+        "top": "#F5B04A",
+        "mid": "#E4922A",
+        "bottom": "#BC7114",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "sunny-portrait",
+        "golden-beach",
+        "coffee-table",
+        "graduation"
+      ]
+    },
+    "rr-lang-kinh-400": {
+      "id": "rr-lang-kinh-400",
+      "revision": 6,
+      "status": "available",
+      "name": {
+        "en": "Walnut 400",
+        "vi": "RR Lăng Kính 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "warm",
+      "order": 6,
+      "code": "WLN",
+      "characterLine": {
+        "en": "Vintage, grainier",
+        "vi": "Hoài cổ, hạt rõ"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": [
+          "vintageFade"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Vintage warmth after dark",
+          "vi": "Sắc ấm hoài cổ khi chiều xuống"
+        },
+        "whenToUse": {
+          "en": [
+            "Light is dropping but you want a vintage look",
+            "You are shooting candid street moments"
+          ],
+          "vi": [
+            "Ánh sáng yếu dần nhưng bạn muốn chất ảnh hoài cổ",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Street and candid",
+            "Dusk walks",
+            "Moody everyday scenes"
+          ],
+          "vi": [
+            "Street and candid",
+            "Dusk walks",
+            "Moody everyday scenes"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Low light",
+            "Warm indoor light"
+          ],
+          "vi": [
+            "Low light",
+            "Warm indoor light"
+          ]
+        },
+        "whyItWorks": {
+          "en": "The faster version of the warm vintage look keeps its color and adds grain for dusk and evenings.",
+          "vi": "Phiên bản ISO cao của chất màu hoài cổ ấm giữ được màu sắc và tăng hạt film, phù hợp cho lúc chạng vạng và buổi tối."
+        },
+        "expectedResult": {
+          "en": [
+            "Warm vintage color",
+            "More visible grain",
+            "A moody dusk feel"
+          ],
+          "vi": [
+            "Warm vintage color",
+            "More visible grain",
+            "A moody dusk feel"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You want fine, clean detail",
+            "Flat midday sun"
+          ],
+          "vi": [
+            "You want fine, clean detail",
+            "Flat midday sun"
+          ]
+        },
+        "usageTip": {
+          "en": "Start at dusk when the sky still has color.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 70,
+          "travel": 60,
+          "portrait": 45,
+          "party": 70,
+          "night": 75,
+          "still_life": 40
+        },
+        "lighting": {
+          "bright_sunlight": 45,
+          "soft_daylight": 55,
+          "golden_hour": 75,
+          "overcast": 60,
+          "window_light": 50,
+          "indoor_warm": 75,
+          "low_light": 70
+        },
+        "mood": {
+          "warm": 80,
+          "soft": 35,
+          "vivid": 50,
+          "natural": 35,
+          "cinematic": 75,
+          "experimental": 75
+        },
+        "character": {
+          "warm": 85,
+          "cool": 10,
+          "neutral": 35
+        }
+      },
+      "palette": {
+        "top": "#8F6A50",
+        "mid": "#6E4C37",
+        "bottom": "#4C3324",
+        "ink": "W"
+      },
+      "sampleScenes": [
+        "lantern-snow",
+        "night-interior",
+        "flash-night"
+      ]
+    },
+    "rr-la-phong-100": {
+      "id": "rr-la-phong-100",
+      "revision": 9,
+      "status": "available",
+      "name": {
+        "en": "Maple 100",
+        "vi": "RR Lá Phong 100"
+      },
+      "iso": 100,
+      "tungsten": false,
+      "group": "retro",
+      "order": 7,
+      "code": "MPL",
+      "characterLine": {
+        "en": "Deep crimson, teal",
+        "vi": "Đỏ thẫm, xanh teal"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "medium",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "lightLeak",
+          "vividReds",
+          "tealShadows"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Crimson reds and a touch of leak",
+          "vi": "Đỏ crimson và chút loang sáng"
+        },
+        "whenToUse": {
+          "en": [
+            "You want an artistic, unexpected look",
+            "Red or autumn colors are in the scene"
+          ],
+          "vi": [
+            "Bạn muốn phong cách nghệ thuật khác lạ",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Landscapes and foliage",
+            "Flowers",
+            "Artistic frames"
+          ],
+          "vi": [
+            "Landscapes and foliage",
+            "Flowers",
+            "Artistic frames"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Bright sunlight",
+            "Golden hour"
+          ],
+          "vi": [
+            "Bright sunlight",
+            "Golden hour"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Deep crimson reds against cyan blues, plus a light leak, make each frame feel hand-made.",
+          "vi": "Sắc đỏ crimson sâu đối lập xanh cyan, kết hợp vệt sáng loang nhẹ khiến mỗi khung hình có cảm giác được tráng thủ công."
+        },
+        "expectedResult": {
+          "en": [
+            "Deep reds",
+            "Cyan-teal blues and shadows",
+            "Occasional warm light leaks"
+          ],
+          "vi": [
+            "Deep reds",
+            "Cyan-teal blues and shadows",
+            "Occasional warm light leaks"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You need predictable color",
+            "Faces are the main subject"
+          ],
+          "vi": [
+            "You need predictable color",
+            "Faces are the main subject"
+          ]
+        },
+        "usageTip": {
+          "en": "Light leaks vary by frame; take a few extra shots of favorite scenes.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 45,
+          "travel": 75,
+          "portrait": 35,
+          "party": 25,
+          "night": 40,
+          "still_life": 80
+        },
+        "lighting": {
+          "bright_sunlight": 80,
+          "soft_daylight": 60,
+          "golden_hour": 75,
+          "overcast": 50,
+          "window_light": 55,
+          "indoor_warm": 25,
+          "low_light": 10
+        },
+        "mood": {
+          "warm": 60,
+          "soft": 35,
+          "vivid": 65,
+          "natural": 25,
+          "cinematic": 70,
+          "experimental": 95
+        },
+        "character": {
+          "warm": 75,
+          "cool": 35,
+          "neutral": 15
+        }
+      },
+      "palette": {
+        "top": "#8F2736",
+        "mid": "#701A2A",
+        "bottom": "#4D101C",
+        "ink": "W"
+      },
+      "sampleScenes": []
+    },
+    "rr-hoai-co-200": {
+      "id": "rr-hoai-co-200",
+      "revision": 7,
+      "status": "available",
+      "name": {
+        "en": "Attic 200",
+        "vi": "RR Hoài Cổ 200"
+      },
+      "iso": 200,
+      "tungsten": false,
+      "group": "retro",
+      "order": 8,
+      "code": "ATC",
+      "characterLine": {
+        "en": "Dusty warm",
+        "vi": "Ấm bụi, hoài niệm"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "medium",
+        "contrast": "low",
+        "grain": "medium",
+        "skin": "good",
+        "characteristics": [
+          "vintageFade"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Everyday nostalgia",
+          "vi": "Nét hoài niệm trong khoảnh khắc thường ngày"
+        },
+        "whenToUse": {
+          "en": [
+            "You want a vintage feel for ordinary days",
+            "You are making a photo dump"
+          ],
+          "vi": [
+            "Bạn muốn cảm giác vintage cho những ngày bình thường",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Everyday moments",
+            "Street scenes",
+            "Photo dumps"
+          ],
+          "vi": [
+            "Everyday moments",
+            "Street scenes",
+            "Photo dumps"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Soft daylight",
+            "Overcast"
+          ],
+          "vi": [
+            "Soft daylight",
+            "Overcast"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Warm, sun-faded color with medium grain gives ordinary scenes a worn-in, remembered look.",
+          "vi": "Màu ấm phai nắng cùng hạt film vừa phải khiến những cảnh đời thường có cảm giác cũ kỹ, thân thuộc như ký ức."
+        },
+        "expectedResult": {
+          "en": [
+            "Warm, faded color",
+            "Medium grain",
+            "A relaxed vintage mood"
+          ],
+          "vi": [
+            "Warm, faded color",
+            "Medium grain",
+            "A relaxed vintage mood"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You need clean, accurate color",
+            "Very dark scenes"
+          ],
+          "vi": [
+            "You need clean, accurate color",
+            "Very dark scenes"
+          ]
+        },
+        "usageTip": {
+          "en": "Mix it with a cleaner stock across a trip for variety.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 85,
+          "travel": 60,
+          "portrait": 45,
+          "party": 50,
+          "night": 40,
+          "still_life": 70
+        },
+        "lighting": {
+          "bright_sunlight": 65,
+          "soft_daylight": 80,
+          "golden_hour": 70,
+          "overcast": 75,
+          "window_light": 75,
+          "indoor_warm": 60,
+          "low_light": 25
+        },
+        "mood": {
+          "warm": 90,
+          "soft": 65,
+          "vivid": 45,
+          "natural": 45,
+          "cinematic": 50,
+          "experimental": 65
+        },
+        "character": {
+          "warm": 90,
+          "cool": 10,
+          "neutral": 35
+        }
+      },
+      "palette": {
+        "top": "#BDA07A",
+        "mid": "#9F8160",
+        "bottom": "#7B5F42",
+        "ink": "W"
+      },
+      "sampleScenes": [
+        "sunlit-street",
+        "soft-window",
+        "plant-window",
+        "green-street"
+      ]
+    },
+    "rr-da-mem-160": {
+      "id": "rr-da-mem-160",
+      "revision": 6,
+      "status": "available",
+      "name": {
+        "en": "Blush 160",
+        "vi": "RR Da Mềm 160"
+      },
+      "iso": 160,
+      "tungsten": false,
+      "group": "people",
+      "order": 9,
+      "code": "BLS",
+      "characterLine": {
+        "en": "Soft pastel skin",
+        "vi": "Da pastel mềm"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "low",
+        "contrast": "low",
+        "grain": "fine",
+        "skin": "good",
+        "characteristics": [
+          "pastel"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Soft pastel skin tones",
+          "vi": "Tông da pastel mềm mại"
+        },
+        "whenToUse": {
+          "en": [
+            "People are the subject",
+            "You want a gentle, airy look"
+          ],
+          "vi": [
+            "Con người là chủ thể chính",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Portraits",
+            "Couples and weddings",
+            "Soft lifestyle scenes"
+          ],
+          "vi": [
+            "Portraits",
+            "Couples and weddings",
+            "Soft lifestyle scenes"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Soft daylight",
+            "Window light"
+          ],
+          "vi": [
+            "Soft daylight",
+            "Window light"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Pastel color and low contrast smooth skin and keep highlights gentle, with light grain for a clean finish.",
+          "vi": "Màu pastel và độ tương phản thấp làm dịu tông da, giữ vùng sáng mềm mại; hạt film mịn tạo bề mặt sạch."
+        },
+        "expectedResult": {
+          "en": [
+            "Pastel, warm color",
+            "Smooth, flattering skin",
+            "Soft contrast"
+          ],
+          "vi": [
+            "Pastel, warm color",
+            "Smooth, flattering skin",
+            "Soft contrast"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You want bold, punchy color",
+            "Dim rooms"
+          ],
+          "vi": [
+            "You want bold, punchy color",
+            "Dim rooms"
+          ]
+        },
+        "usageTip": {
+          "en": "Shoot in even, open light and slightly overexpose by eye.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 60,
+          "travel": 45,
+          "portrait": 98,
+          "party": 35,
+          "night": 15,
+          "still_life": 65
+        },
+        "lighting": {
+          "bright_sunlight": 50,
+          "soft_daylight": 98,
+          "golden_hour": 75,
+          "overcast": 85,
+          "window_light": 90,
+          "indoor_warm": 45,
+          "low_light": 15
+        },
+        "mood": {
+          "warm": 85,
+          "soft": 98,
+          "vivid": 20,
+          "natural": 60,
+          "cinematic": 30,
+          "experimental": 25
+        },
+        "character": {
+          "warm": 80,
+          "cool": 15,
+          "neutral": 60
+        }
+      },
+      "palette": {
+        "top": "#F8CEC6",
+        "mid": "#F0AEA5",
+        "bottom": "#E08F87",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "soft-window",
+        "sunny-portrait",
+        "cafe-window",
+        "graduation"
+      ]
+    },
+    "rr-sao-hom-400": {
+      "id": "rr-sao-hom-400",
+      "revision": 5,
+      "status": "available",
+      "name": {
+        "en": "Twilight 400",
+        "vi": "RR Sao Hôm 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "night",
+      "order": 10,
+      "code": "TWL",
+      "characterLine": {
+        "en": "Hard flash snapshot",
+        "vi": "Ảnh flash snapshot"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "editorial": {
+        "tagline": {
+          "en": "On-camera flash, no apologies",
+          "vi": "Flash trực diện, cá tính không che giấu"
+        },
+        "whenToUse": {
+          "en": [
+            "You want a candid, flash-lit party look",
+            "Light is low and you are using flash"
+          ],
+          "vi": [
+            "Bạn muốn chất ảnh tiệc tùng với flash trực diện",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Parties and nights out",
+            "Candid friends",
+            "Street at night"
+          ],
+          "vi": [
+            "Parties and nights out",
+            "Candid friends",
+            "Street at night"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Low light",
+            "Warm indoor light"
+          ],
+          "vi": [
+            "Low light",
+            "Warm indoor light"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Hard contrast, bright clipped whites and a cool-green cast mimic a compact camera with its flash on, so night frames feel spontaneous.",
+          "vi": "Tương phản mạnh, vùng trắng sáng và sắc xanh lạnh mô phỏng máy ảnh compact bật flash, khiến ảnh đêm có cảm giác ngẫu hứng."
+        },
+        "expectedResult": {
+          "en": [
+            "Hard contrast and bright whites",
+            "Cool-green cast with saturated color",
+            "Dark edges where the flash falls off"
+          ],
+          "vi": [
+            "Hard contrast and bright whites",
+            "Cool-green cast with saturated color",
+            "Dark edges where the flash falls off"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You want soft, flattering skin",
+            "Calm daylight scenes"
+          ],
+          "vi": [
+            "You want soft, flattering skin",
+            "Calm daylight scenes"
+          ]
+        },
+        "usageTip": {
+          "en": "Turn the flash on and shoot close; the falloff at the edges is part of the look.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 55,
+          "travel": 40,
+          "portrait": 45,
+          "party": 95,
+          "night": 85,
+          "still_life": 20
+        },
+        "lighting": {
+          "bright_sunlight": 35,
+          "soft_daylight": 35,
+          "golden_hour": 30,
+          "overcast": 40,
+          "window_light": 40,
+          "indoor_warm": 70,
+          "low_light": 85
+        },
+        "mood": {
+          "warm": 20,
+          "soft": 10,
+          "vivid": 70,
+          "natural": 20,
+          "cinematic": 40,
+          "experimental": 85
+        },
+        "character": {
+          "warm": 20,
+          "cool": 65,
+          "neutral": 20
+        }
+      },
+      "palette": {
+        "top": "#7783BE",
+        "mid": "#525F9F",
+        "bottom": "#373F7A",
+        "ink": "W"
+      },
+      "sampleScenes": [
+        "flash-night",
+        "neon-street",
+        "night-interior",
+        "lantern-snow"
+      ]
+    },
+    "rr-den-vang-800t": {
+      "id": "rr-den-vang-800t",
+      "revision": 6,
+      "status": "available",
+      "name": {
+        "en": "Lamplight 800T",
+        "vi": "RR Đèn Vàng 800T"
+      },
+      "iso": 800,
+      "tungsten": true,
+      "group": "night",
+      "order": 11,
+      "code": "LMP",
+      "characterLine": {
+        "en": "Glow, teal shadows",
+        "vi": "Ánh đèn vàng, bóng teal"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "pronounced",
+        "skin": "weak",
+        "characteristics": [
+          "halation",
+          "tealShadows",
+          "tungstenBalance"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Warm lamplight and night glow",
+          "vi": "Ánh đèn ấm và quầng sáng ban đêm"
+        },
+        "whenToUse": {
+          "en": [
+            "You shoot by warm lamplight, candles or city lights at night",
+            "You want a cinematic night look; it turns cool or blue in daylight"
+          ],
+          "vi": [
+            "Bạn chụp dưới đèn vàng, nến hoặc đèn thành phố vào ban đêm",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Lamplit rooms and city nights",
+            "Concerts",
+            "Cinematic street scenes"
+          ],
+          "vi": [
+            "Lamplit rooms and city nights",
+            "Concerts",
+            "Cinematic street scenes"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Warm lamplight",
+            "Night and low light"
+          ],
+          "vi": [
+            "Warm lamplight",
+            "Night and low light"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Made for warm lamplight and night, it glows around bright lights and turns shadows teal. In daylight and office light it turns cool or blue.",
+          "vi": "Được thiết kế cho ánh đèn ấm và ban đêm: tạo quầng sáng quanh nguồn sáng mạnh, đồng thời chuyển vùng tối sang teal."
+        },
+        "expectedResult": {
+          "en": [
+            "Glow around bright lights",
+            "Teal shadows",
+            "Strong grain and contrast"
+          ],
+          "vi": [
+            "Glow around bright lights",
+            "Teal shadows",
+            "Strong grain and contrast"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "Daylight or office light, where it turns cool or blue",
+            "Skin tones need to look natural"
+          ],
+          "vi": [
+            "Daylight or office light, where it turns cool or blue",
+            "Skin tones need to look natural"
+          ]
+        },
+        "usageTip": {
+          "en": "Frame bright lights against dark backgrounds to bring out the glow.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 20,
+          "travel": 35,
+          "portrait": 25,
+          "party": 55,
+          "night": 98,
+          "still_life": 25
+        },
+        "lighting": {
+          "bright_sunlight": 5,
+          "soft_daylight": 10,
+          "golden_hour": 25,
+          "overcast": 25,
+          "window_light": 30,
+          "indoor_warm": 75,
+          "low_light": 95
+        },
+        "mood": {
+          "warm": 30,
+          "soft": 10,
+          "vivid": 60,
+          "natural": 10,
+          "cinematic": 98,
+          "experimental": 85
+        },
+        "character": {
+          "warm": 45,
+          "cool": 65,
+          "neutral": 10
+        }
+      },
+      "palette": {
+        "top": "#34878E",
+        "mid": "#226A71",
+        "bottom": "#134C51",
+        "ink": "W"
+      },
+      "sampleScenes": [
+        "night-interior",
+        "lantern-snow",
+        "neon-street"
+      ]
+    },
+    "rr-x3001-200": {
+      "id": "rr-x3001-200",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "X3001 200",
+        "vi": "X3001 200"
+      },
+      "iso": 200,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 12,
+      "code": "X3C",
+      "characterLine": {
+        "en": "Soft daylight color",
+        "vi": "Màu daylight dịu"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "pronounced",
+        "skin": "good",
+        "characteristics": [
+          "softHighlights",
+          "gentleColor"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Soft color for the everyday",
+          "vi": "Màu dịu nhẹ cho khoảnh khắc thường ngày"
+        },
+        "whenToUse": {
+          "en": [
+            "You want an easy roll with gentle color",
+            "You are shooting everyday daylight moments"
+          ],
+          "vi": [
+            "Bạn muốn một cuộn film dễ dùng với màu sắc nhẹ nhàng",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Friends and family",
+            "Cafes and slow afternoons",
+            "Travel in soft light"
+          ],
+          "vi": [
+            "Friends and family",
+            "Cafes and slow afternoons",
+            "Travel in soft light"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Soft daylight",
+            "Window light"
+          ],
+          "vi": [
+            "Soft daylight",
+            "Window light"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Gentle warmth, held highlights and visible grain give ordinary moments a relaxed, tactile finish.",
+          "vi": "Sắc ấm nhẹ, vùng sáng được giữ lại và hạt film rõ tạo bề mặt ảnh thư thái, có cảm giác chạm được."
+        },
+        "expectedResult": {
+          "en": [
+            "Soft warm color",
+            "Gentle highlight roll-off",
+            "Visible, textured grain"
+          ],
+          "vi": [
+            "Soft warm color",
+            "Gentle highlight roll-off",
+            "Visible, textured grain"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You want hard contrast and deep cool blues",
+            "The scene is very dark"
+          ],
+          "vi": [
+            "You want hard contrast and deep cool blues",
+            "The scene is very dark"
+          ]
+        },
+        "usageTip": {
+          "en": "Use it in soft daylight when you want a calm, film-like finish without a heavy color cast.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 92,
+          "travel": 78,
+          "portrait": 82,
+          "party": 35,
+          "night": 20,
+          "still_life": 72
+        },
+        "lighting": {
+          "bright_sunlight": 65,
+          "soft_daylight": 92,
+          "golden_hour": 78,
+          "overcast": 82,
+          "window_light": 88,
+          "indoor_warm": 45,
+          "low_light": 20
+        },
+        "mood": {
+          "warm": 72,
+          "soft": 82,
+          "vivid": 35,
+          "natural": 78,
+          "cinematic": 45,
+          "experimental": 25
+        },
+        "character": {
+          "warm": 72,
+          "cool": 18,
+          "neutral": 68
+        }
+      },
+      "palette": {
+        "top": "#E8D8BD",
+        "mid": "#CFAE82",
+        "bottom": "#9B7653",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "cafe-window",
+        "graduation",
+        "soft-window",
+        "sunlit-street"
+      ]
+    },
+    "rr-cobalt-street-400": {
+      "id": "rr-cobalt-street-400",
+      "revision": 2,
+      "status": "available",
+      "name": {
+        "en": "Cobalt Street 400",
+        "vi": "Cobalt Street 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 13,
+      "code": "COB",
+      "characterLine": {
+        "en": "Cool city color",
+        "vi": "Màu đô thị lạnh"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": [
+          "coolBlues",
+          "heldHighlights"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Cool color for city daylight",
+          "vi": "Màu lạnh cho ánh sáng đô thị"
+        },
+        "whenToUse": {
+          "en": [
+            "You want cooler color with clean contrast",
+            "You are shooting streets, concrete, sky or water"
+          ],
+          "vi": [
+            "Bạn muốn màu lạnh cùng tương phản sạch",
+            "Chọn điều kiện ánh sáng và khung cảnh phù hợp để làm nổi bật chất màu của stock."
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "City walks",
+            "Travel in daylight",
+            "Architecture and open shade"
+          ],
+          "vi": [
+            "City walks",
+            "Travel in daylight",
+            "Architecture and open shade"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Bright sunlight",
+            "Overcast daylight"
+          ],
+          "vi": [
+            "Bright sunlight",
+            "Overcast daylight"
+          ]
+        },
+        "whyItWorks": {
+          "en": "A cool color-negative palette gives blue and cyan scenes more depth while keeping highlights clean and grain controlled.",
+          "vi": "Bảng màu âm bản lạnh tăng chiều sâu cho xanh dương và cyan, đồng thời giữ vùng sáng sạch và hạt film được kiểm soát."
+        },
+        "expectedResult": {
+          "en": [
+            "Deep blue and cyan tones",
+            "Clean silver-toned highlights",
+            "Controlled grain with firm shadows"
+          ],
+          "vi": [
+            "Deep blue and cyan tones",
+            "Clean silver-toned highlights",
+            "Controlled grain with firm shadows"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "Skin tone is the main subject",
+            "Warm indoor light or very low light"
+          ],
+          "vi": [
+            "Skin tone is the main subject",
+            "Warm indoor light or very low light"
+          ]
+        },
+        "usageTip": {
+          "en": "Look for sky, water, concrete and open shade; let the cooler palette define the scene.",
+          "vi": "Hãy thử trong điều kiện ánh sáng phù hợp để khai thác trọn vẹn đặc tính của cuộn film."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 75,
+          "travel": 90,
+          "portrait": 35,
+          "party": 35,
+          "night": 35,
+          "still_life": 50
+        },
+        "lighting": {
+          "bright_sunlight": 90,
+          "soft_daylight": 75,
+          "golden_hour": 30,
+          "overcast": 86,
+          "window_light": 55,
+          "indoor_warm": 15,
+          "low_light": 25
+        },
+        "mood": {
+          "warm": 12,
+          "soft": 35,
+          "vivid": 58,
+          "natural": 55,
+          "cinematic": 62,
+          "experimental": 45
+        },
+        "character": {
+          "warm": 10,
+          "cool": 92,
+          "neutral": 48
+        }
+      },
+      "palette": {
+        "top": "#A9C9DC",
+        "mid": "#5F91B4",
+        "bottom": "#315875",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "green-street",
+        "sunlit-street",
+        "sea-sunset",
+        "cafe-window"
+      ]
+    }
+  }
+}

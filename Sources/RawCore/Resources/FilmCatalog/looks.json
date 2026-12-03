@@ -1,0 +1,2011 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "1.0.0",
+  "lookOrder": [
+    "daybreak",
+    "cobalt",
+    "breeze",
+    "citrus",
+    "maple",
+    "tungstenGlow",
+    "chromeArchive",
+    "porcelain",
+    "moss",
+    "souvenir",
+    "primeSlide",
+    "silver",
+    "violet",
+    "bypass",
+    "flashback",
+    "street400",
+    "instant",
+    "cinemaDay"
+  ],
+  "expectedStockIDs": [
+    "rr-sao-mai-200",
+    "rr-mat-200",
+    "rr-gio-400",
+    "rr-nang-100",
+    "rr-vang-200",
+    "rr-lang-kinh-400",
+    "rr-la-phong-100",
+    "rr-hoai-co-200",
+    "rr-da-mem-160",
+    "rr-sao-hom-400",
+    "rr-den-vang-800t",
+    "rr-x3001-200",
+    "rr-cobalt-street-400"
+  ],
+  "looks": {
+    "daybreak": {
+      "id": "daybreak",
+      "summary": "Honey-gold warmth with green-leaning shadows and emerald foliage; blacks sit softly lifted.",
+      "spec": {
+        "temperatureK": 5750,
+        "tint": -3,
+        "black": 0.04,
+        "contrast": 1,
+        "pivot": 0.52,
+        "shoulder": 0.88,
+        "white": 0.99,
+        "saturation": 1.03,
+        "highlightDesat": 0.3,
+        "shadowDesat": 0,
+        "density": 0.04,
+        "skyHold": 1,
+        "bands": [
+          {
+            "centre": 28,
+            "width": 35,
+            "shift": -6,
+            "chroma": 1,
+            "lightness": 0
+          },
+          {
+            "centre": 48,
+            "width": 22,
+            "shift": -6,
+            "chroma": 0.97,
+            "lightness": 0
+          },
+          {
+            "centre": 75,
+            "width": 28,
+            "shift": 0,
+            "chroma": 1.12,
+            "lightness": 0
+          },
+          {
+            "centre": 108,
+            "width": 35,
+            "shift": 1,
+            "chroma": 1.12,
+            "lightness": 0
+          },
+          {
+            "centre": 145,
+            "width": 45,
+            "shift": 10,
+            "chroma": 1.22,
+            "lightness": -0.03
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -4,
+            "chroma": 1,
+            "lightness": 0
+          }
+        ],
+        "shadowTint": [
+          -0.016,
+          0.004
+        ],
+        "highlightTint": [
+          0.002,
+          0.006
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.03,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 1,
+      "finish": {
+        "grainAmount": 0,
+        "grainSize": 0.07,
+        "grain": {
+          "cellPx": 3,
+          "sigma50": 1.25,
+          "chroma": 0.2
+        },
+        "grainSeed": 1,
+        "halationAmount": 0.15,
+        "halationThreshold": 0.8,
+        "halationRadius": 0.8,
+        "vignette": 0.08,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true,
+      "sourceLookId": "daybreak2"
+    },
+    "cobalt": {
+      "id": "cobalt",
+      "summary": "Cool city colour: silver-clean whites, dense cobalt and cyan-blue skies, restrained foliage.",
+      "spec": {
+        "temperatureK": 5200,
+        "tint": 0,
+        "black": 0.02,
+        "contrast": 1.08,
+        "pivot": 0.52,
+        "shoulder": 0.88,
+        "white": 0.99,
+        "saturation": 0.96,
+        "highlightDesat": 0.16,
+        "shadowDesat": 0,
+        "density": 0.035,
+        "skyHold": 0.9,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 28,
+            "shift": 0,
+            "chroma": 0.96,
+            "lightness": -0.02
+          },
+          {
+            "centre": 52,
+            "width": 26,
+            "shift": 0,
+            "chroma": 0.98,
+            "lightness": 0.01
+          },
+          {
+            "centre": 95,
+            "width": 32,
+            "shift": 2,
+            "chroma": 0.9,
+            "lightness": 0
+          },
+          {
+            "centre": 140,
+            "width": 42,
+            "shift": 6,
+            "chroma": 0.9,
+            "lightness": -0.02
+          },
+          {
+            "centre": 205,
+            "width": 36,
+            "shift": -2,
+            "chroma": 1.16,
+            "lightness": -0.04
+          },
+          {
+            "centre": 250,
+            "width": 40,
+            "shift": -4,
+            "chroma": 1.25,
+            "lightness": -0.07
+          }
+        ],
+        "shadowTint": [
+          0,
+          0
+        ],
+        "highlightTint": [
+          0,
+          0
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.02,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 1,
+      "finish": {
+        "grainAmount": 0,
+        "grainSize": 0.07,
+        "grain": {
+          "cellPx": 3,
+          "sigma50": 1.88,
+          "chroma": 0.12
+        },
+        "grainSeed": 1,
+        "halationAmount": 0.06,
+        "halationThreshold": 0.78,
+        "halationRadius": 0.6,
+        "vignette": 0.03,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true,
+      "sourceLookId": "cobaltStreet400"
+    },
+    "breeze": {
+      "id": "breeze",
+      "summary": "Matte lifted blacks with teal shadows, muted green foliage and crisp cool blue.",
+      "spec": {
+        "temperatureK": 5300,
+        "tint": -3,
+        "black": 0.04,
+        "contrast": 1.06,
+        "pivot": 0.5,
+        "shoulder": 0.84,
+        "white": 0.96,
+        "saturation": 0.9,
+        "highlightDesat": 0.3,
+        "shadowDesat": 0.1,
+        "density": 0.04,
+        "skyHold": null,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 30,
+            "shift": -4,
+            "chroma": 0.95,
+            "lightness": 0
+          },
+          {
+            "centre": 42,
+            "width": 28,
+            "shift": 1,
+            "chroma": 1.4,
+            "lightness": 0.02
+          },
+          {
+            "centre": 100,
+            "width": 35,
+            "shift": 4,
+            "chroma": 0.75,
+            "lightness": 0
+          },
+          {
+            "centre": 140,
+            "width": 45,
+            "shift": 10,
+            "chroma": 0.85,
+            "lightness": -0.02
+          },
+          {
+            "centre": 205,
+            "width": 30,
+            "shift": 0,
+            "chroma": 1.1,
+            "lightness": 0
+          },
+          {
+            "centre": 245,
+            "width": 40,
+            "shift": -22,
+            "chroma": 1.15,
+            "lightness": -0.02
+          }
+        ],
+        "shadowTint": [
+          -0.017,
+          -0.008
+        ],
+        "highlightTint": [
+          0,
+          0.004
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.025,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 1,
+      "finish": {
+        "grainAmount": 0,
+        "grainSize": 0.07,
+        "grain": {
+          "cellPx": 3.5,
+          "sigma50": 2.18,
+          "chroma": 0.25
+        },
+        "grainSeed": 1,
+        "halationAmount": 0.12,
+        "halationThreshold": 0.82,
+        "halationRadius": 0.8,
+        "vignette": 0.12,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true,
+      "sourceLookId": "coolFade2"
+    },
+    "citrus": {
+      "id": "citrus",
+      "summary": "Punchy tropical colour: zesty lime foliage, golden sand, vivid blue, deep clean blacks.",
+      "spec": {
+        "temperatureK": 5350,
+        "tint": 0,
+        "black": 0,
+        "contrast": 1.3,
+        "pivot": 0.44,
+        "shoulder": 0.92,
+        "white": 0.99,
+        "saturation": 1.22,
+        "highlightDesat": 0.2,
+        "shadowDesat": 0,
+        "density": 0.08,
+        "skyHold": 1,
+        "bands": [
+          {
+            "centre": 28,
+            "width": 30,
+            "shift": 0,
+            "chroma": 0.92,
+            "lightness": 0
+          },
+          {
+            "centre": 55,
+            "width": 25,
+            "shift": 0,
+            "chroma": 0.92,
+            "lightness": 0
+          },
+          {
+            "centre": 82,
+            "width": 25,
+            "shift": 0,
+            "chroma": 1.35,
+            "lightness": 0
+          },
+          {
+            "centre": 110,
+            "width": 30,
+            "shift": 4,
+            "chroma": 1.45,
+            "lightness": 0
+          },
+          {
+            "centre": 145,
+            "width": 40,
+            "shift": -8,
+            "chroma": 1.25,
+            "lightness": -0.02
+          },
+          {
+            "centre": 215,
+            "width": 35,
+            "shift": 0,
+            "chroma": 1.18,
+            "lightness": -0.02
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -2,
+            "chroma": 1.2,
+            "lightness": -0.04
+          }
+        ],
+        "shadowTint": [
+          0,
+          0
+        ],
+        "highlightTint": [
+          0,
+          0
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.02,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 1,
+      "finish": {
+        "grainAmount": 0,
+        "grainSize": 0.07,
+        "grain": {
+          "cellPx": 2,
+          "sigma50": 1.05,
+          "chroma": 0.2
+        },
+        "grainSeed": 1,
+        "halationAmount": 0.18,
+        "halationThreshold": 0.78,
+        "halationRadius": 0.9,
+        "vignette": 0.06,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true,
+      "sourceLookId": "citrus2"
+    },
+    "maple": {
+      "id": "maple",
+      "summary": "Deep crimson reds against luminous gold, with cyan-teal blues and shadows.",
+      "spec": {
+        "temperatureK": 5900,
+        "tint": 1,
+        "black": 0.018,
+        "contrast": 1.04,
+        "pivot": 0.55,
+        "shoulder": 0.88,
+        "white": 0.99,
+        "saturation": 1.06,
+        "highlightDesat": 0.35,
+        "shadowDesat": 0,
+        "density": 0.08,
+        "skyHold": 0,
+        "bands": [
+          {
+            "centre": 22,
+            "width": 24,
+            "shift": -6,
+            "chroma": 1.5,
+            "lightness": -0.08
+          },
+          {
+            "centre": 48,
+            "width": 26,
+            "shift": -3,
+            "chroma": 1,
+            "lightness": 0
+          },
+          {
+            "centre": 78,
+            "width": 18,
+            "shift": 0,
+            "chroma": 0.9,
+            "lightness": 0
+          },
+          {
+            "centre": 98,
+            "width": 32,
+            "shift": -2,
+            "chroma": 1.25,
+            "lightness": 0.03
+          },
+          {
+            "centre": 140,
+            "width": 40,
+            "shift": 8,
+            "chroma": 0.8,
+            "lightness": -0.01
+          },
+          {
+            "centre": 205,
+            "width": 35,
+            "shift": -4,
+            "chroma": 1.4,
+            "lightness": 0
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -20,
+            "chroma": 1.1,
+            "lightness": -0.02
+          }
+        ],
+        "shadowTint": [
+          -0.018,
+          -0.01
+        ],
+        "highlightTint": [
+          0.005,
+          0.012
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.035,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 1,
+      "finish": {
+        "grainAmount": 0,
+        "grainSize": 0.07,
+        "grain": {
+          "cellPx": 2,
+          "sigma50": 1.2,
+          "chroma": 0.2
+        },
+        "grainSeed": 1,
+        "halationAmount": 0.22,
+        "halationThreshold": 0.78,
+        "halationRadius": 0.9,
+        "vignette": 0.1,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true,
+      "sourceLookId": "mapleRed2"
+    },
+    "tungstenGlow": {
+      "id": "tungstenGlow",
+      "summary": "Night colour: cool teal ambient, neutral lamps, strong red-orange glow around lights.",
+      "spec": {
+        "temperatureK": 4700,
+        "tint": 0,
+        "black": 0.012,
+        "contrast": 1.08,
+        "pivot": 0.42,
+        "shoulder": 0.86,
+        "white": 0.985,
+        "saturation": 0.98,
+        "highlightDesat": 0.25,
+        "shadowDesat": 0.1,
+        "density": 0.08,
+        "skyHold": 0,
+        "bands": [
+          {
+            "centre": 28,
+            "width": 35,
+            "shift": 0,
+            "chroma": 1.05,
+            "lightness": -0.03
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -10,
+            "chroma": 1,
+            "lightness": 0
+          }
+        ],
+        "shadowTint": [
+          -0.01,
+          -0.015
+        ],
+        "highlightTint": [
+          0,
+          0
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.06,
+        "skinTolerance": 25,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 1,
+      "finish": {
+        "grainAmount": 0,
+        "grainSize": 0.07,
+        "grain": {
+          "cellPx": 4.5,
+          "sigma50": 3,
+          "chroma": 0.3
+        },
+        "grainSeed": 1,
+        "halationAmount": 0.45,
+        "halationThreshold": 0.8,
+        "halationRadius": 0.8,
+        "vignette": 0.12,
+        "lightLeak": null
+      },
+      "minSkinProtection": 0.5,
+      "allowsSkinProtection": true,
+      "sourceLookId": "tungstenGlow"
+    },
+    "chromeArchive": {
+      "id": "chromeArchive",
+      "summary": "Slide-film color: vivid brick reds, warm yellow, dense blue, documentary contrast",
+      "spec": {
+        "temperatureK": 5550,
+        "tint": 1,
+        "black": 0.008,
+        "contrast": 1.16,
+        "pivot": 0.46,
+        "shoulder": 0.88,
+        "white": 0.985,
+        "saturation": 1.1,
+        "highlightDesat": 0.38,
+        "shadowDesat": 0.04,
+        "density": 0.12,
+        "skyHold": 0.65,
+        "bands": [
+          {
+            "centre": 22,
+            "width": 28,
+            "shift": -2,
+            "chroma": 1.28,
+            "lightness": -0.07
+          },
+          {
+            "centre": 48,
+            "width": 25,
+            "shift": -1,
+            "chroma": 1.12,
+            "lightness": -0.02
+          },
+          {
+            "centre": 95,
+            "width": 35,
+            "shift": -4,
+            "chroma": 1.18,
+            "lightness": -0.02
+          },
+          {
+            "centre": 140,
+            "width": 42,
+            "shift": -8,
+            "chroma": 0.86,
+            "lightness": -0.04
+          },
+          {
+            "centre": 205,
+            "width": 32,
+            "shift": -3,
+            "chroma": 0.95,
+            "lightness": -0.04
+          },
+          {
+            "centre": 255,
+            "width": 38,
+            "shift": -5,
+            "chroma": 1.2,
+            "lightness": -0.07
+          }
+        ],
+        "shadowTint": [
+          0.002,
+          -0.004
+        ],
+        "highlightTint": [
+          0.006,
+          0.004
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.025,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.22,
+        "grainSize": 0.055,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.04,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "porcelain": {
+      "id": "porcelain",
+      "summary": "Refined clean color, creamy highlights, smooth transitions, restrained natural saturation",
+      "spec": {
+        "temperatureK": 5550,
+        "tint": 1,
+        "black": 0.012,
+        "contrast": 0.98,
+        "pivot": 0.48,
+        "shoulder": 0.8,
+        "white": 0.97,
+        "saturation": 0.96,
+        "highlightDesat": 0.42,
+        "shadowDesat": 0.03,
+        "density": 0.04,
+        "skyHold": 0,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 28,
+            "shift": 0,
+            "chroma": 1.02,
+            "lightness": -0.02
+          },
+          {
+            "centre": 52,
+            "width": 28,
+            "shift": 1,
+            "chroma": 0.96,
+            "lightness": 0.01
+          },
+          {
+            "centre": 100,
+            "width": 35,
+            "shift": -2,
+            "chroma": 0.92,
+            "lightness": 0
+          },
+          {
+            "centre": 140,
+            "width": 40,
+            "shift": -3,
+            "chroma": 0.9,
+            "lightness": -0.02
+          },
+          {
+            "centre": 205,
+            "width": 35,
+            "shift": -2,
+            "chroma": 0.96,
+            "lightness": 0
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -3,
+            "chroma": 1.02,
+            "lightness": -0.02
+          }
+        ],
+        "shadowTint": [
+          0.001,
+          0.001
+        ],
+        "highlightTint": [
+          0.004,
+          0.006
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.015,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.12,
+        "grainSize": 0.045,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.025,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "moss": {
+      "id": "moss",
+      "summary": "Organic olive foliage, earthy brown, moss green, muted yellow and grounded shadows",
+      "spec": {
+        "temperatureK": 5650,
+        "tint": -2,
+        "black": 0.018,
+        "contrast": 1.08,
+        "pivot": 0.46,
+        "shoulder": 0.86,
+        "white": 0.98,
+        "saturation": 0.92,
+        "highlightDesat": 0.34,
+        "shadowDesat": 0.08,
+        "density": 0.09,
+        "skyHold": 0,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 28,
+            "shift": -4,
+            "chroma": 0.96,
+            "lightness": -0.04
+          },
+          {
+            "centre": 52,
+            "width": 28,
+            "shift": -6,
+            "chroma": 0.88,
+            "lightness": -0.03
+          },
+          {
+            "centre": 100,
+            "width": 38,
+            "shift": -12,
+            "chroma": 1.1,
+            "lightness": -0.04
+          },
+          {
+            "centre": 140,
+            "width": 42,
+            "shift": -18,
+            "chroma": 0.92,
+            "lightness": -0.05
+          },
+          {
+            "centre": 180,
+            "width": 38,
+            "shift": -8,
+            "chroma": 0.88,
+            "lightness": -0.04
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -8,
+            "chroma": 0.82,
+            "lightness": -0.05
+          }
+        ],
+        "shadowTint": [
+          -0.004,
+          0.003
+        ],
+        "highlightTint": [
+          0.004,
+          0.005
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.025,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.3,
+        "grainSize": 0.06,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.06,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "souvenir": {
+      "id": "souvenir",
+      "summary": "Nostalgic snapshot, warm mids, dusty blue, softened red, gently aged color",
+      "spec": {
+        "temperatureK": 5850,
+        "tint": 2,
+        "black": 0.025,
+        "contrast": 0.94,
+        "pivot": 0.48,
+        "shoulder": 0.84,
+        "white": 0.97,
+        "saturation": 0.88,
+        "highlightDesat": 0.32,
+        "shadowDesat": 0.05,
+        "density": 0.04,
+        "skyHold": 0,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 28,
+            "shift": 4,
+            "chroma": 0.9,
+            "lightness": -0.02
+          },
+          {
+            "centre": 52,
+            "width": 28,
+            "shift": -2,
+            "chroma": 1.04,
+            "lightness": 0.01
+          },
+          {
+            "centre": 100,
+            "width": 35,
+            "shift": -4,
+            "chroma": 0.88,
+            "lightness": 0
+          },
+          {
+            "centre": 140,
+            "width": 40,
+            "shift": -10,
+            "chroma": 0.78,
+            "lightness": -0.03
+          },
+          {
+            "centre": 205,
+            "width": 35,
+            "shift": -6,
+            "chroma": 0.82,
+            "lightness": -0.02
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -8,
+            "chroma": 0.85,
+            "lightness": -0.03
+          }
+        ],
+        "shadowTint": [
+          0.005,
+          0.003
+        ],
+        "highlightTint": [
+          0.005,
+          0.009
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.035,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.25,
+        "grainSize": 0.06,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.055,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "primeSlide": {
+      "id": "primeSlide",
+      "summary": "Rich primary colour: strong blue sky, controlled vivid red and yellow, firm contrast and clean separation.",
+      "spec": {
+        "temperatureK": 5400,
+        "tint": 0,
+        "black": 0,
+        "contrast": 1.24,
+        "pivot": 0.46,
+        "shoulder": 0.9,
+        "white": 0.99,
+        "saturation": 1.14,
+        "highlightDesat": 0.3,
+        "shadowDesat": 0.03,
+        "density": 0.12,
+        "skyHold": 0.9,
+        "bands": [
+          {
+            "centre": 24,
+            "width": 28,
+            "shift": 2,
+            "chroma": 1.25,
+            "lightness": -0.07
+          },
+          {
+            "centre": 50,
+            "width": 22,
+            "shift": 0,
+            "chroma": 1,
+            "lightness": 0
+          },
+          {
+            "centre": 98,
+            "width": 32,
+            "shift": 0,
+            "chroma": 1.18,
+            "lightness": 0.01
+          },
+          {
+            "centre": 142,
+            "width": 40,
+            "shift": 4,
+            "chroma": 1,
+            "lightness": -0.03
+          },
+          {
+            "centre": 210,
+            "width": 30,
+            "shift": -4,
+            "chroma": 1.12,
+            "lightness": -0.04
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -4,
+            "chroma": 1.3,
+            "lightness": -0.06
+          }
+        ],
+        "shadowTint": [
+          0,
+          -0.006
+        ],
+        "highlightTint": [
+          0.002,
+          0.003
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.025,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.15,
+        "grainSize": 0.05,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.04,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "silver": {
+      "id": "silver",
+      "summary": "Silver-gelatin black and white: luminous mids, rich blacks, strong controlled contrast, smooth highlights.",
+      "spec": {
+        "temperatureK": 5500,
+        "tint": 0,
+        "black": 0.004,
+        "contrast": 1.14,
+        "pivot": 0.4,
+        "shoulder": 0.82,
+        "white": 0.985,
+        "saturation": 1,
+        "highlightDesat": 0.25,
+        "shadowDesat": 0,
+        "density": 0,
+        "skyHold": 0,
+        "bands": [],
+        "shadowTint": [
+          0,
+          0
+        ],
+        "highlightTint": [
+          0,
+          0
+        ],
+        "monoWeights": [
+          0.34,
+          0.52,
+          0.14
+        ],
+        "allowsClip": false,
+        "neutralDrift": 0.012,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 1,
+      "finish": {
+        "grainAmount": 0.35,
+        "grainSize": 0.07,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.06,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": false
+    },
+    "violet": {
+      "id": "violet",
+      "summary": "Intentional purple shift: foliage and yellow-greens turn plum and violet while luminance and skin hold.",
+      "spec": {
+        "temperatureK": 5500,
+        "tint": 2,
+        "black": 0.012,
+        "contrast": 1.06,
+        "pivot": 0.48,
+        "shoulder": 0.86,
+        "white": 0.98,
+        "saturation": 0.98,
+        "highlightDesat": 0.3,
+        "shadowDesat": 0.04,
+        "density": 0.06,
+        "skyHold": 0.5,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 28,
+            "shift": -4,
+            "chroma": 1.05,
+            "lightness": 0
+          },
+          {
+            "centre": 50,
+            "width": 22,
+            "shift": 0,
+            "chroma": 1,
+            "lightness": 0
+          },
+          {
+            "centre": 135,
+            "width": 60,
+            "shift": 175,
+            "chroma": 1,
+            "lightness": -0.02
+          },
+          {
+            "centre": 255,
+            "width": 38,
+            "shift": 8,
+            "chroma": 1.05,
+            "lightness": -0.03
+          }
+        ],
+        "shadowTint": [
+          0.004,
+          -0.004
+        ],
+        "highlightTint": [
+          0.002,
+          0.003
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.03,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.22,
+        "grainSize": 0.055,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.05,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "bypass": {
+      "id": "bypass",
+      "summary": "Silvery high-contrast colour: dense shadows, metallic cool highlights, muted overall with strong colour separation.",
+      "spec": {
+        "temperatureK": 5450,
+        "tint": 0,
+        "black": 0,
+        "contrast": 1.3,
+        "pivot": 0.48,
+        "shoulder": 0.88,
+        "white": 0.98,
+        "saturation": 0.84,
+        "highlightDesat": 0.35,
+        "shadowDesat": 0.1,
+        "density": 0.1,
+        "skyHold": 0.5,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 28,
+            "shift": 0,
+            "chroma": 1.35,
+            "lightness": -0.08
+          },
+          {
+            "centre": 50,
+            "width": 24,
+            "shift": 0,
+            "chroma": 1.25,
+            "lightness": 0
+          },
+          {
+            "centre": 98,
+            "width": 32,
+            "shift": 0,
+            "chroma": 1.1,
+            "lightness": 0
+          },
+          {
+            "centre": 140,
+            "width": 40,
+            "shift": -6,
+            "chroma": 0.75,
+            "lightness": 0
+          },
+          {
+            "centre": 205,
+            "width": 32,
+            "shift": 0,
+            "chroma": 1.1,
+            "lightness": -0.05
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": 0,
+            "chroma": 1.2,
+            "lightness": -0.1
+          }
+        ],
+        "shadowTint": [
+          -0.002,
+          -0.006
+        ],
+        "highlightTint": [
+          -0.002,
+          -0.004
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.025,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.3,
+        "grainSize": 0.065,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.06,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "flashback": {
+      "id": "flashback",
+      "summary": "Snapshot punch: saturated reds and yellows, deep darks behind, warm nostalgic cast.",
+      "spec": {
+        "temperatureK": 5800,
+        "tint": 3,
+        "black": 0,
+        "contrast": 1.22,
+        "pivot": 0.52,
+        "shoulder": 0.9,
+        "white": 0.99,
+        "saturation": 1.06,
+        "highlightDesat": 0.3,
+        "shadowDesat": 0,
+        "density": 0.1,
+        "skyHold": 0.3,
+        "bands": [
+          {
+            "centre": 22,
+            "width": 28,
+            "shift": 3,
+            "chroma": 1.3,
+            "lightness": -0.06
+          },
+          {
+            "centre": 50,
+            "width": 22,
+            "shift": 0,
+            "chroma": 0.9,
+            "lightness": 0
+          },
+          {
+            "centre": 90,
+            "width": 30,
+            "shift": -2,
+            "chroma": 1.1,
+            "lightness": 0.02
+          },
+          {
+            "centre": 140,
+            "width": 40,
+            "shift": -6,
+            "chroma": 0.85,
+            "lightness": 0
+          },
+          {
+            "centre": 205,
+            "width": 30,
+            "shift": 0,
+            "chroma": 0.8,
+            "lightness": 0
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -6,
+            "chroma": 0.95,
+            "lightness": 0
+          }
+        ],
+        "shadowTint": [
+          0.006,
+          0
+        ],
+        "highlightTint": [
+          0,
+          0.004
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.035,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.3,
+        "grainSize": 0.065,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "street400": {
+      "id": "street400",
+      "summary": "Urban consumer color, cyan-green shadows, muted foliage and sharp red accents",
+      "spec": {
+        "temperatureK": 5350,
+        "tint": -3,
+        "black": 0.018,
+        "contrast": 1.1,
+        "pivot": 0.46,
+        "shoulder": 0.88,
+        "white": 0.985,
+        "saturation": 1.02,
+        "highlightDesat": 0.3,
+        "shadowDesat": 0.06,
+        "density": 0.08,
+        "skyHold": 0.55,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 28,
+            "shift": -8,
+            "chroma": 1.12,
+            "lightness": -0.04
+          },
+          {
+            "centre": 52,
+            "width": 28,
+            "shift": 2,
+            "chroma": 1.08,
+            "lightness": -0.01
+          },
+          {
+            "centre": 100,
+            "width": 35,
+            "shift": 4,
+            "chroma": 0.88,
+            "lightness": 0
+          },
+          {
+            "centre": 140,
+            "width": 42,
+            "shift": 12,
+            "chroma": 0.88,
+            "lightness": -0.04
+          },
+          {
+            "centre": 205,
+            "width": 35,
+            "shift": -4,
+            "chroma": 1.18,
+            "lightness": -0.04
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -8,
+            "chroma": 1.15,
+            "lightness": -0.05
+          }
+        ],
+        "shadowTint": [
+          -0.012,
+          -0.009
+        ],
+        "highlightTint": [
+          0.001,
+          0.002
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.03,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.38,
+        "grainSize": 0.07,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.06,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "instant": {
+      "id": "instant",
+      "summary": "Instant-print color, creamy whites, soft defined contrast, restrained warm palette",
+      "spec": {
+        "temperatureK": 5700,
+        "tint": 2,
+        "black": 0.025,
+        "contrast": 0.92,
+        "pivot": 0.5,
+        "shoulder": 0.8,
+        "white": 0.96,
+        "saturation": 0.82,
+        "highlightDesat": 0.22,
+        "shadowDesat": 0.06,
+        "density": 0.02,
+        "skyHold": 0,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 28,
+            "shift": 4,
+            "chroma": 0.9,
+            "lightness": -0.02
+          },
+          {
+            "centre": 52,
+            "width": 28,
+            "shift": -2,
+            "chroma": 1.04,
+            "lightness": 0.01
+          },
+          {
+            "centre": 100,
+            "width": 35,
+            "shift": -4,
+            "chroma": 0.88,
+            "lightness": 0
+          },
+          {
+            "centre": 140,
+            "width": 40,
+            "shift": -10,
+            "chroma": 0.78,
+            "lightness": -0.03
+          },
+          {
+            "centre": 205,
+            "width": 35,
+            "shift": -6,
+            "chroma": 0.82,
+            "lightness": -0.02
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -8,
+            "chroma": 0.85,
+            "lightness": -0.03
+          }
+        ],
+        "shadowTint": [
+          0.004,
+          0.002
+        ],
+        "highlightTint": [
+          0.006,
+          0.01
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.04,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.25,
+        "grainSize": 0.06,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.055,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "cinemaDay": {
+      "id": "cinemaDay",
+      "summary": "Daylight cinema color, neutral skin foundation, clean blue, warm highlights and soft rolloff",
+      "spec": {
+        "temperatureK": 5550,
+        "tint": 1,
+        "black": 0.012,
+        "contrast": 1.06,
+        "pivot": 0.48,
+        "shoulder": 0.78,
+        "white": 0.96,
+        "saturation": 0.9,
+        "highlightDesat": 0.42,
+        "shadowDesat": 0.05,
+        "density": 0.05,
+        "skyHold": 0.6,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 28,
+            "shift": 0,
+            "chroma": 1.04,
+            "lightness": -0.03
+          },
+          {
+            "centre": 52,
+            "width": 28,
+            "shift": 0,
+            "chroma": 0.96,
+            "lightness": 0.01
+          },
+          {
+            "centre": 100,
+            "width": 35,
+            "shift": -3,
+            "chroma": 0.9,
+            "lightness": 0
+          },
+          {
+            "centre": 140,
+            "width": 40,
+            "shift": -5,
+            "chroma": 0.84,
+            "lightness": -0.03
+          },
+          {
+            "centre": 205,
+            "width": 35,
+            "shift": -1,
+            "chroma": 1.04,
+            "lightness": -0.03
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -4,
+            "chroma": 1.08,
+            "lightness": -0.04
+          }
+        ],
+        "shadowTint": [
+          -0.002,
+          -0.003
+        ],
+        "highlightTint": [
+          0.004,
+          0.006
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.02,
+        "skinTolerance": 8,
+        "vibrance": 0,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0.16,
+        "grainSize": 0.05,
+        "grain": null,
+        "grainSeed": 1,
+        "halationAmount": 0,
+        "halationThreshold": 0.75,
+        "halationRadius": 0.5,
+        "vignette": 0.035,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    }
+  },
+  "stockBindings": {
+    "rr-sao-mai-200": {
+      "lookId": "daybreak",
+      "arguments": {
+        "stockId": "rr-sao-mai-200",
+        "intensity": 1,
+        "iso": 200,
+        "grain": {
+          "profile": {
+            "cellPx": 3,
+            "sigma50": 1.25,
+            "chroma": 0.2
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.15,
+          "threshold": 0.8,
+          "radius": 0.8
+        },
+        "vignette": 0.08
+      },
+      "render": {
+        "exposureBias": 0.05,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5,
+        "headroomEV": 1,
+        "sampleBiasOffset": -0.35
+      }
+    },
+    "rr-gio-400": {
+      "lookId": "breeze",
+      "arguments": {
+        "stockId": "rr-gio-400",
+        "intensity": 1,
+        "iso": 400,
+        "grain": {
+          "profile": {
+            "cellPx": 3.5,
+            "sigma50": 2.18,
+            "chroma": 0.25
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.12,
+          "threshold": 0.82,
+          "radius": 0.8
+        },
+        "vignette": 0.12
+      },
+      "render": {
+        "exposureBias": 0.15,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.35,
+        "headroomEV": 1,
+        "sampleBiasOffset": -0.5
+      }
+    },
+    "rr-nang-100": {
+      "lookId": "citrus",
+      "arguments": {
+        "stockId": "rr-nang-100",
+        "intensity": 1,
+        "iso": 100,
+        "grain": {
+          "profile": {
+            "cellPx": 2,
+            "sigma50": 1.05,
+            "chroma": 0.2
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.18,
+          "threshold": 0.78,
+          "radius": 0.9
+        },
+        "vignette": 0.06,
+        "depth": 0.6
+      },
+      "render": {
+        "exposureBias": 0.5,
+        "highlightRecovery": 0,
+        "cameraMatch": 0,
+        "headroomEV": 0.7,
+        "sampleBiasOffset": -0.65
+      }
+    },
+    "rr-la-phong-100": {
+      "lookId": "maple",
+      "arguments": {
+        "stockId": "rr-la-phong-100",
+        "intensity": 1,
+        "iso": 100,
+        "grain": {
+          "profile": {
+            "cellPx": 2,
+            "sigma50": 1.2,
+            "chroma": 0.2
+          }
+        },
+        "lightLeak": "laPhong2",
+        "develop": "auto",
+        "halation": {
+          "amount": 0.22,
+          "threshold": 0.78,
+          "radius": 0.9
+        },
+        "vignette": 0.1
+      },
+      "render": {
+        "exposureBias": 0.6,
+        "highlightRecovery": 0,
+        "cameraMatch": 0.35,
+        "headroomEV": 1,
+        "sampleBiasOffset": -0.6
+      }
+    },
+    "rr-den-vang-800t": {
+      "lookId": "tungstenGlow",
+      "arguments": {
+        "stockId": "rr-den-vang-800t",
+        "intensity": 1,
+        "iso": 800,
+        "tungsten": true,
+        "grain": {
+          "profile": {
+            "cellPx": 4.5,
+            "sigma50": 3,
+            "chroma": 0.3
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.45,
+          "threshold": 0.8,
+          "radius": 0.8
+        },
+        "vignette": 0.12
+      },
+      "render": {
+        "exposureBias": 0.8,
+        "highlightRecovery": 1,
+        "cameraMatch": 0,
+        "headroomEV": 1,
+        "sampleBiasOffset": -0.45
+      }
+    },
+    "rr-cobalt-street-400": {
+      "lookId": "cobalt",
+      "arguments": {
+        "stockId": "rr-cobalt-street-400",
+        "intensity": 1,
+        "iso": 400,
+        "grain": {
+          "profile": {
+            "cellPx": 3,
+            "sigma50": 1.88,
+            "chroma": 0.12
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.06,
+          "threshold": 0.78,
+          "radius": 0.6
+        },
+        "vignette": 0.03
+      },
+      "render": {
+        "exposureBias": 0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5
+      }
+    }
+  },
+  "pendingStockBindings": {
+    "rr-mat-200": {
+      "legacyLookId": "pastelCool2",
+      "status": "needsMapping",
+      "arguments": {
+        "stockId": "rr-mat-200",
+        "intensity": 1,
+        "iso": 200,
+        "grain": {
+          "profile": {
+            "cellPx": 2.5,
+            "sigma50": 1.5,
+            "chroma": 0.2
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.14,
+          "threshold": 0.82,
+          "radius": 0.9
+        },
+        "vignette": 0.06
+      },
+      "render": {
+        "exposureBias": 0.75,
+        "highlightRecovery": 0,
+        "cameraMatch": 0,
+        "headroomEV": 0.7,
+        "sampleBiasOffset": -0.55
+      }
+    },
+    "rr-vang-200": {
+      "legacyLookId": "goldenDay2",
+      "status": "needsMapping",
+      "arguments": {
+        "stockId": "rr-vang-200",
+        "intensity": 0.9,
+        "iso": 200,
+        "grain": {
+          "profile": {
+            "cellPx": 2.5,
+            "sigma50": 1.58,
+            "chroma": 0.2
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.3,
+          "threshold": 0.75,
+          "radius": 1
+        },
+        "vignette": 0.14
+      },
+      "render": {
+        "exposureBias": 0.75,
+        "highlightRecovery": 0,
+        "cameraMatch": 0.5,
+        "headroomEV": 1,
+        "sampleBiasOffset": -0.7
+      }
+    },
+    "rr-lang-kinh-400": {
+      "legacyLookId": "warmEvening",
+      "status": "needsMapping",
+      "arguments": {
+        "stockId": "rr-lang-kinh-400",
+        "intensity": 1,
+        "iso": 400,
+        "grain": {
+          "profile": {
+            "cellPx": 3.75,
+            "sigma50": 2.33,
+            "chroma": 0.25
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.25,
+          "threshold": 0.78,
+          "radius": 1
+        },
+        "vignette": 0.15
+      },
+      "render": {
+        "exposureBias": -0.25,
+        "highlightRecovery": 1,
+        "cameraMatch": 0,
+        "headroomEV": 1,
+        "sampleBiasOffset": -0.5
+      }
+    },
+    "rr-hoai-co-200": {
+      "legacyLookId": "sunFade2",
+      "status": "needsMapping",
+      "arguments": {
+        "stockId": "rr-hoai-co-200",
+        "intensity": 1,
+        "iso": 200,
+        "grain": {
+          "profile": {
+            "cellPx": 2.75,
+            "sigma50": 1.73,
+            "chroma": 0.2
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.2,
+          "threshold": 0.78,
+          "radius": 1
+        },
+        "vignette": 0.15
+      },
+      "render": {
+        "exposureBias": 0.05,
+        "highlightRecovery": 1,
+        "cameraMatch": 0,
+        "headroomEV": 1,
+        "sampleBiasOffset": -0.55
+      }
+    },
+    "rr-da-mem-160": {
+      "legacyLookId": "softPortrait2",
+      "status": "needsMapping",
+      "arguments": {
+        "stockId": "rr-da-mem-160",
+        "intensity": 1,
+        "iso": 160,
+        "grain": {
+          "profile": {
+            "cellPx": 2.25,
+            "sigma50": 1.25,
+            "chroma": 0.2
+          }
+        },
+        "develop": "portrait",
+        "halation": {
+          "amount": 0.1,
+          "threshold": 0.8,
+          "radius": 0.9
+        },
+        "vignette": 0.1
+      },
+      "render": {
+        "exposureBias": 0.65,
+        "highlightRecovery": 0,
+        "cameraMatch": 0.25,
+        "headroomEV": 0.7,
+        "sampleBiasOffset": -0.65
+      }
+    },
+    "rr-sao-hom-400": {
+      "legacyLookId": "flashDigicam",
+      "status": "needsMapping",
+      "arguments": {
+        "stockId": "rr-sao-hom-400",
+        "intensity": 1,
+        "iso": 400,
+        "grain": {
+          "profile": {
+            "cellPx": 3.75,
+            "sigma50": 2.25,
+            "chroma": 0.25
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.3,
+          "threshold": 0.72,
+          "radius": 1
+        },
+        "vignette": 0.3
+      },
+      "render": {
+        "exposureBias": 0.55,
+        "highlightRecovery": 0,
+        "cameraMatch": 0.35,
+        "headroomEV": 1,
+        "sampleBiasOffset": -0.85
+      }
+    },
+    "rr-x3001-200": {
+      "legacyLookId": "x3001-classic",
+      "status": "needsMapping",
+      "arguments": {
+        "stockId": "rr-x3001-200",
+        "intensity": 1,
+        "iso": 200,
+        "grain": {
+          "profile": {
+            "cellPx": 3.2,
+            "sigma50": 1.6,
+            "chroma": 0.22
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.12,
+          "threshold": 0.78,
+          "radius": 0.75
+        },
+        "vignette": 0.06
+      },
+      "render": {
+        "exposureBias": 0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5
+      }
+    }
+  }
+}

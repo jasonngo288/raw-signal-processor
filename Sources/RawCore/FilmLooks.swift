@@ -8,11 +8,11 @@ import Foundation
 /// Order inside a look: white balance (linear light) → tone curve on luma (black point, S-contrast, soft shoulder)
 /// → colour in OKLCh (per-hue shifts, saturation, highlight/shadow desaturation, split toning) → gamut fit by
 /// reducing chroma at constant lightness (never a hard channel clip) → encode. Mono looks mix channels to grey.
-public struct LookSpec: Equatable, Sendable {
+public struct LookSpec: Codable, Equatable, Sendable {
     /// One hue band in OKLCh: centre and half-width (degrees), hue rotation (degrees), chroma scale and relative
     /// lightness change inside it (−0.05 = 5 % darker; the per-colour "luminance" slider of a film grade). Lightness
     /// fades in with chroma (full from C = 0.05), so greys and near-greys never move.
-    public struct HueBand: Equatable, Sendable {
+    public struct HueBand: Codable, Equatable, Sendable {
         public var centre: Float, width: Float, shift: Float, chroma: Float, lightness: Float
         public init(_ centre: Float, width: Float = 35, shift: Float = 0, chroma: Float = 1, lightness: Float = 0) {
             self.centre = centre; self.width = width; self.shift = shift; self.chroma = chroma; self.lightness = lightness
@@ -569,3 +569,140 @@ extension FilmStock {
         }
     }
 }
+
+
+
+/// JSON-backed MORO Signature catalog. JSON is the sole source of truth for Signature LookSpec and stock arguments.
+public struct FilmLookDefinition: Codable, Equatable, Sendable {
+    public var id: String
+    public var summary: String
+    public var spec: LookSpec
+    public var intensity: Float
+    public var finish: FilmFinish
+    public var minSkinProtection: Float?
+    public var allowsSkinProtection: Bool
+    public var sourceLookId: String?
+}
+public struct FilmLookStockBinding: Codable, Equatable, Sendable {
+    public var lookId: String
+    public var arguments: LookArguments
+    public var render: [String: Double]
+}
+public struct FilmLookPendingStockBinding: Codable, Equatable, Sendable {
+    public var legacyLookId: String
+    public var status: String
+    public var arguments: LookArguments
+    public var render: [String: Double]
+}
+public struct FilmLookCatalog: Codable, Equatable, Sendable {
+    public var schemaVersion: Int
+    public var catalogVersion: String
+    public var lookOrder: [String]
+    public var expectedStockIDs: [String]
+    public var looks: [String: FilmLookDefinition]
+    public var stockBindings: [String: FilmLookStockBinding]
+    public var pendingStockBindings: [String: FilmLookPendingStockBinding]
+
+    public static func load(from url: URL) throws -> FilmLookCatalog {
+        let value = try JSONDecoder().decode(FilmLookCatalog.self, from: Data(contentsOf: url))
+        try value.validate()
+        return value
+    }
+    public static func loadBundled() throws -> FilmLookCatalog {
+        #if SWIFT_PACKAGE
+        let bundle = Bundle.module
+        #else
+        let bundle = Bundle(for: FilmLookCatalogBundleToken.self)
+        #endif
+        guard let url = bundle.url(forResource: "looks", withExtension: "json", subdirectory: "FilmCatalog")
+            ?? bundle.url(forResource: "looks", withExtension: "json") else {
+            throw RawCoreError.invalidSettings("Bundled FilmCatalog/looks.json is missing")
+        }
+        return try load(from: url)
+    }
+    public func validate() throws {
+        guard schemaVersion == 1 else { throw RawCoreError.invalidSettings("Unsupported film look catalog schema \\(schemaVersion)") }
+        guard Set(lookOrder).count == lookOrder.count, Set(lookOrder) == Set(looks.keys) else {
+            throw RawCoreError.invalidSettings("lookOrder must contain every look exactly once")
+        }
+        for id in lookOrder {
+            guard let look = looks[id], look.id == id else { throw RawCoreError.invalidSettings("Look id mismatch: \\(id)") }
+            guard (0...1).contains(look.intensity) else { throw RawCoreError.invalidSettings("Look \\(id) intensity must be 0...1") }
+            if let minSkin = look.minSkinProtection, !(0...1).contains(minSkin) {
+                throw RawCoreError.invalidSettings("Look \\(id) minSkinProtection must be 0...1")
+            }
+            try look.finish.validate()
+        }
+        let mapped = Set(stockBindings.keys), pending = Set(pendingStockBindings.keys), expected = Set(expectedStockIDs)
+        guard mapped.isDisjoint(with: pending), mapped.union(pending) == expected, expected.count == expectedStockIDs.count else {
+            throw RawCoreError.invalidSettings("Every expected stock must have exactly one mapped or pending binding")
+        }
+        for (stockID, binding) in stockBindings {
+            guard looks[binding.lookId] != nil else { throw RawCoreError.invalidSettings("Stock \\(stockID) references missing look \\(binding.lookId)") }
+            guard binding.arguments.stockId == stockID else { throw RawCoreError.invalidSettings("LookArguments.stockId mismatch for \\(stockID)") }
+            _ = try resolveMapped(stockID: stockID, binding: binding)
+        }
+        for (stockID, pending) in pendingStockBindings {
+            guard pending.status == "needsMapping" else { throw RawCoreError.invalidSettings("Pending stock \\(stockID) must be marked needsMapping") }
+            guard pending.arguments.stockId == stockID else { throw RawCoreError.invalidSettings("Pending LookArguments.stockId mismatch for \\(stockID)") }
+        }
+    }
+    public func resolve(stockID: String) throws -> FilmStock {
+        guard let binding = stockBindings[stockID] else {
+            if let pending = pendingStockBindings[stockID] {
+                throw RawCoreError.invalidSettings("Stock \\(stockID) still needs an approved mapping (legacy look: \\(pending.legacyLookId))")
+            }
+            throw RawCoreError.invalidSettings("Unknown stock id: \\(stockID)")
+        }
+        return try resolveMapped(stockID: stockID, binding: binding)
+    }
+    public func stock(forLook id: String) -> FilmStock? {
+        guard let look = looks[id] else { return nil }
+        return FilmStock(name: id, source: .spec(look.spec), lookIntensity: look.intensity, finish: look.finish,
+                         summary: look.summary, allowsSkinProtection: look.allowsSkinProtection,
+                         minSkinProtection: look.minSkinProtection)
+    }
+    private func resolveMapped(stockID: String, binding: FilmLookStockBinding) throws -> FilmStock {
+        guard let definition = looks[binding.lookId] else { throw RawCoreError.invalidSettings("Missing look \\(binding.lookId)") }
+        let a = binding.arguments
+        func bad(_ m: String) -> RawCoreError { .invalidSettings("lookArguments (\\(stockID)) on \\(binding.lookId): \\(m)") }
+        if let i = a.intensity, !(0...1).contains(i) { throw bad("intensity must be 0...1") }
+        if let iso = a.iso, !LookArguments.isoRange.contains(iso) { throw bad("iso must be in \\(LookArguments.isoRange.lowerBound)...\\(LookArguments.isoRange.upperBound)") }
+        if a.iso == nil, a.tungsten != nil { throw bad("tungsten needs iso") }
+        if a.iso == nil, a.develop != nil { throw bad("develop needs iso") }
+        var finish = definition.finish
+        switch a.grain {
+        case nil: break
+        case .iso(let scale)?:
+            guard let iso = a.iso, LookArguments.grainScaleRange.contains(scale) else { throw bad("ISO grain needs iso and scale 0...2") }
+            let g = RollStock.grain(iso: iso, tungsten: a.tungsten ?? false)
+            finish.grainAmount = g.amount * scale; finish.grainSize = g.size; finish.grain = nil
+        case .explicit(let amount, let size)?:
+            finish.grainAmount = amount; finish.grainSize = size; finish.grain = nil
+        case .profile(let cellPx, let sigma50, let chroma)?:
+            finish.grain = GrainProfile(cellPx: cellPx, sigma50: sigma50, chroma: chroma)
+        case .isoV2(let scale)?:
+            guard let iso = a.iso, LookArguments.grainScaleRange.contains(scale) else { throw bad("ISO V2 grain needs iso and scale 0...2") }
+            let g = RollStock.grainV2(iso: iso)
+            finish.grainAmount = g.amount * scale; finish.grainSize = g.size; finish.grain = nil
+        }
+        if let h = a.halation { finish.halationAmount = h.amount; finish.halationThreshold = h.threshold; finish.halationRadius = h.radius }
+        if let v = a.vignette { finish.vignette = v }
+        if let seed = a.grainSeed { finish.grainSeed = seed }
+        if let leak = a.lightLeak {
+            guard let spec = LookArguments.lightLeaks[leak] else { throw bad("unknown light leak \\(leak)") }
+            finish.lightLeak = spec
+        }
+        do { try finish.validate() } catch RawCoreError.invalidSettings(let message) { throw bad(message) }
+        var spec = definition.spec
+        if let depth = a.depth, depth > 0 { spec = spec.deepened(depth) }
+        var stock = FilmStock(name: stockID, source: .spec(spec), lookIntensity: a.intensity ?? definition.intensity,
+                              finish: finish, summary: definition.summary,
+                              allowsSkinProtection: definition.allowsSkinProtection,
+                              minSkinProtection: definition.minSkinProtection)
+        if let iso = a.iso { stock.develop = FilmDevelop.stockProfile(iso: iso, character: a.develop ?? .auto) }
+        return stock
+    }
+}
+private final class FilmLookCatalogBundleToken {}
+

@@ -1476,3 +1476,14 @@ Defaults differ per model (sharpness, contrast, NR, shadowBias) → must be stor
   - xcodeproj unchanged (no files added).
 - **Unverified:** full `swift test` (LookArgumentsTests' 19 fingerprint failures also occur on the untouched 0.6.1
   tag); CI; the host app.
+## 2026-12-03 — MORO API split + JSON-backed Signature Look catalog
+- **What:** created the app-facing stock list JSON and ID-keyed detail JSON from the supplied 13-stock source; localized stock
+  names, character lines, scene titles, taglines and summaries in EN/VI. Some longer editorial arrays currently use English fallback.
+- **RSP:** added all 18 Signature LookSpec/FilmFinish definitions and stock-specific LookArguments/render arguments to bundled
+  `looks.json`; six confirmed bindings are active and seven legacy bindings explicitly pending. Added Codable, loading,
+  validation and resolution. Replaced hard-coded Signature Set values with a JSON-backed facade.
+- **Evidence:** source JSON parsed; authoring checks confirmed 18 look IDs, 13 stock IDs, and exact 6 active + 7 pending coverage.
+  Cobalt's source spec was ported from the repository's published FilmLooks.swift definition because the branch-local source
+  array does not contain the referenced `cobaltStreet400` id.
+- **Unverified:** Swift build/test, XcodeGen regeneration, CI and visual render evidence. No look parameters were retuned.
+- **Decision needed:** seven stock-to-Signature mappings remain pending user approval.
