@@ -19,7 +19,8 @@
     "flashback",
     "street400",
     "instant",
-    "cinemaDay"
+    "cinemaDay",
+    "m301"
   ],
   "expectedStockIDs": [
     "rr-sao-mai-200",
@@ -34,7 +35,8 @@
     "rr-sao-hom-400",
     "rr-den-vang-800t",
     "rr-x3001-200",
-    "rr-cobalt-street-400"
+    "rr-cobalt-street-400",
+    "m301-400"
   ],
   "looks": {
     "daybreak": {
@@ -1619,6 +1621,108 @@
       },
       "minSkinProtection": null,
       "allowsSkinProtection": true
+    },
+    "m301": {
+      "id": "m301",
+      "summary": "Natural colour-negative scan character: deep emerald foliage, restrained cyan-green shadows, pale silver-cyan highlights, soft tonal transitions and visible organic ISO 400 grain.",
+      "spec": {
+        "temperatureK": 5400,
+        "tint": -2,
+        "black": 0.035,
+        "contrast": 0.97,
+        "pivot": 0.48,
+        "shoulder": 0.85,
+        "white": 0.98,
+        "saturation": 1,
+        "highlightDesat": 0.36,
+        "shadowDesat": 0.08,
+        "density": 0.055,
+        "skyHold": 0.48,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 30,
+            "shift": -3,
+            "chroma": 0.98,
+            "lightness": -0.015
+          },
+          {
+            "centre": 48,
+            "width": 25,
+            "shift": -3,
+            "chroma": 0.98,
+            "lightness": 0
+          },
+          {
+            "centre": 95,
+            "width": 30,
+            "shift": -5,
+            "chroma": 0.92,
+            "lightness": 0.005
+          },
+          {
+            "centre": 112,
+            "width": 28,
+            "shift": -2,
+            "chroma": 1.12,
+            "lightness": -0.005
+          },
+          {
+            "centre": 140,
+            "width": 44,
+            "shift": 7,
+            "chroma": 1.12,
+            "lightness": -0.025
+          },
+          {
+            "centre": 205,
+            "width": 34,
+            "shift": -3,
+            "chroma": 1.08,
+            "lightness": -0.015
+          },
+          {
+            "centre": 250,
+            "width": 40,
+            "shift": -5,
+            "chroma": 0.88,
+            "lightness": 0.015
+          }
+        ],
+        "shadowTint": [
+          -0.014,
+          -0.006
+        ],
+        "highlightTint": [
+          0.003,
+          0.006
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.025,
+        "skinTolerance": 8,
+        "vibrance": 0.02,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.92,
+      "finish": {
+        "grainAmount": 0,
+        "grainSize": 0.07,
+        "grain": {
+          "cellPx": 3.4,
+          "sigma50": 2.05,
+          "chroma": 0.18
+        },
+        "grainSeed": 1,
+        "halationAmount": 0.09,
+        "halationThreshold": 0.82,
+        "halationRadius": 0.75,
+        "vignette": 0.045,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true,
+      "sourceLookId": "coolFade2"
     }
   },
   "stockBindings": {
@@ -1795,6 +1899,35 @@
         "exposureBias": 0,
         "highlightRecovery": 1,
         "cameraMatch": 0.5
+      }
+    },
+    "m301-400": {
+      "lookId": "m301",
+      "arguments": {
+        "stockId": "m301-400",
+        "intensity": 1,
+        "iso": 400,
+        "grain": {
+          "profile": {
+            "cellPx": 3.4,
+            "sigma50": 2.05,
+            "chroma": 0.18
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.09,
+          "threshold": 0.82,
+          "radius": 0.75
+        },
+        "vignette": 0.045
+      },
+      "render": {
+        "exposureBias": 0.05,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.45,
+        "headroomEV": 1,
+        "sampleBiasOffset": -0.4
       }
     }
   },
