@@ -1487,3 +1487,10 @@ Defaults differ per model (sharpness, contrast, NR, shadowBias) → must be stor
   array does not contain the referenced `cobaltStreet400` id.
 - **Unverified:** Swift build/test, XcodeGen regeneration, CI and visual render evidence. No look parameters were retuned.
 - **Decision needed:** seven stock-to-Signature mappings remain pending user approval.
+
+## 2026-12-03 — MORO standardized photography reference-set shooting spec
+- **What:** added `docs/MORO_PHOTOGRAPHY_REFERENCE_SET_SPEC.md`, a practical six-scene shooting brief: portrait/skin, travel/landscape, café/lifestyle, night/street, colour still life and tungsten indoor portrait.
+- **Why:** establish one fixed, rights-cleared source set for rendering every stock/look under the same capture, crop and base-develop conditions.
+- **Includes:** scene selection, required elements/props, composition, palette, time-of-day/light, capture checklist, rejection criteria, shooting schedule, metadata/manifest, RSP comparison protocol and preview export guidance.
+- **Evidence:** document committed on `codex_master_look`; repository file read-back pending.
+- **Unverified:** no photography has been captured; source licensing/releases, RAW compatibility and rendered contact sheets remain pending.
