@@ -1,0 +1,2305 @@
+{
+  "schema": 1,
+  "catalogRevision": 37,
+  "minEngine": "0.9.0",
+  "scenes": [
+    {
+      "id": "sunny-portrait",
+      "assetName": "FilmSample_sunny-portrait",
+      "beforeAssetName": "FilmSampleBefore_sunny-portrait",
+      "title": "SUNNY PORTRAIT",
+      "fitKey": "portrait"
+    },
+    {
+      "id": "soft-window",
+      "assetName": "FilmSample_soft-window",
+      "beforeAssetName": "FilmSampleBefore_soft-window",
+      "title": "SOFT WINDOW",
+      "fitKey": "everyday"
+    },
+    {
+      "id": "green-street",
+      "assetName": "FilmSample_green-street",
+      "beforeAssetName": "FilmSampleBefore_green-street",
+      "title": "GREEN STREET",
+      "fitKey": "everyday"
+    },
+    {
+      "id": "night-interior",
+      "assetName": "FilmSample_night-interior",
+      "beforeAssetName": "FilmSampleBefore_night-interior",
+      "title": "NIGHT INTERIOR",
+      "fitKey": "night"
+    },
+    {
+      "id": "neon-street",
+      "assetName": "FilmSample_neon-street",
+      "beforeAssetName": "FilmSampleBefore_neon-street",
+      "title": "NEON STREET",
+      "fitKey": "night"
+    },
+    {
+      "id": "golden-beach",
+      "assetName": "FilmSample_golden-beach",
+      "beforeAssetName": "FilmSampleBefore_golden-beach",
+      "title": "GOLDEN BEACH",
+      "fitKey": "travel"
+    },
+    {
+      "id": "flash-night",
+      "assetName": "FilmSample_flash-night",
+      "beforeAssetName": "FilmSampleBefore_flash-night",
+      "title": "FLASH NIGHT",
+      "fitKey": "party"
+    },
+    {
+      "id": "graduation",
+      "assetName": "FilmSample_graduation",
+      "beforeAssetName": "FilmSampleBefore_graduation",
+      "title": "GRADUATION",
+      "fitKey": "portrait"
+    },
+    {
+      "id": "red-leaves",
+      "assetName": "FilmSample_red-leaves",
+      "beforeAssetName": "FilmSampleBefore_red-leaves",
+      "title": "RED LEAVES",
+      "fitKey": "still_life"
+    },
+    {
+      "id": "sunlit-street",
+      "assetName": "FilmSample_sunlit-street",
+      "beforeAssetName": "FilmSampleBefore_sunlit-street",
+      "title": "SUNLIT STREET",
+      "fitKey": "travel"
+    },
+    {
+      "id": "cafe-window",
+      "assetName": "FilmSample_cafe-window",
+      "beforeAssetName": "FilmSampleBefore_cafe-window",
+      "title": "CAFE WINDOW",
+      "fitKey": "everyday"
+    },
+    {
+      "id": "sea-sunset",
+      "assetName": "FilmSample_sea-sunset",
+      "beforeAssetName": "FilmSampleBefore_sea-sunset",
+      "title": "SEA SUNSET",
+      "fitKey": "travel"
+    },
+    {
+      "id": "coffee-table",
+      "assetName": "FilmSample_coffee-table",
+      "beforeAssetName": "FilmSampleBefore_coffee-table",
+      "title": "COFFEE TABLE",
+      "fitKey": "still_life"
+    },
+    {
+      "id": "plant-window",
+      "assetName": "FilmSample_plant-window",
+      "beforeAssetName": "FilmSampleBefore_plant-window",
+      "title": "PLANT WINDOW",
+      "fitKey": "still_life"
+    },
+    {
+      "id": "lantern-snow",
+      "assetName": "FilmSample_lantern-snow",
+      "beforeAssetName": "FilmSampleBefore_lantern-snow",
+      "title": "LANTERN SNOW",
+      "fitKey": "night"
+    },
+    {
+      "id": "hands",
+      "assetName": "FilmSample_hands",
+      "beforeAssetName": "FilmSampleBefore_hands",
+      "title": "HANDS"
+    }
+  ],
+  "lookScenes": {
+    "x3001": [
+      "cafe-window",
+      "graduation",
+      "soft-window",
+      "sunlit-street"
+    ],
+    "daybreak": [
+      "soft-window",
+      "green-street",
+      "cafe-window",
+      "sunlit-street"
+    ],
+    "cobalt": [
+      "green-street",
+      "sunlit-street",
+      "sea-sunset",
+      "cafe-window"
+    ],
+    "breeze": [
+      "green-street",
+      "sunlit-street",
+      "cafe-window",
+      "graduation"
+    ],
+    "citrus": [
+      "sunlit-street",
+      "sea-sunset",
+      "red-leaves",
+      "green-street"
+    ],
+    "maple": [
+      "coffee-table"
+    ],
+    "tungstenGlow": [
+      "night-interior",
+      "lantern-snow",
+      "neon-street",
+      "hands"
+    ],
+    "chromeArchive": [
+      "sunlit-street",
+      "red-leaves",
+      "sea-sunset",
+      "golden-beach"
+    ],
+    "porcelain": [
+      "soft-window",
+      "graduation",
+      "sunny-portrait",
+      "coffee-table"
+    ],
+    "moss": [
+      "plant-window",
+      "green-street",
+      "red-leaves",
+      "cafe-window"
+    ],
+    "souvenir": [
+      "sunlit-street",
+      "cafe-window",
+      "graduation",
+      "golden-beach"
+    ],
+    "primeSlide": [
+      "sunlit-street",
+      "sea-sunset",
+      "golden-beach",
+      "green-street"
+    ],
+    "silver": [
+      "sunlit-street",
+      "graduation",
+      "cafe-window",
+      "soft-window"
+    ],
+    "violet": [
+      "green-street",
+      "plant-window",
+      "red-leaves",
+      "sunlit-street"
+    ],
+    "bypass": [
+      "neon-street",
+      "sunlit-street",
+      "night-interior",
+      "green-street"
+    ],
+    "flashback": [
+      "flash-night",
+      "sunny-portrait",
+      "sunlit-street",
+      "cafe-window"
+    ],
+    "street400": [
+      "sunlit-street",
+      "green-street",
+      "neon-street",
+      "cafe-window"
+    ],
+    "instant": [
+      "soft-window",
+      "coffee-table",
+      "graduation",
+      "cafe-window"
+    ],
+    "cinemaDay": [
+      "sunny-portrait",
+      "sunlit-street",
+      "sea-sunset",
+      "soft-window"
+    ]
+  },
+  "stocks": [
+    {
+      "id": "rr-daybreak-200",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Daybreak 200",
+      "nameVi": "Daybreak 200",
+      "iso": 200,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 0,
+      "code": "DYB",
+      "characterLine": "Easy everyday",
+      "look": "daybreak",
+      "arguments": {
+        "stockId": "rr-daybreak-200",
+        "intensity": 1.0,
+        "iso": 200,
+        "grain": {
+          "profile": {
+            "cellPx": 3.0,
+            "sigma50": 1.25,
+            "chroma": 0.2
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.15,
+          "threshold": 0.8,
+          "radius": 0.8
+        },
+        "vignette": 0.08
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "good",
+        "characteristics": []
+      },
+      "editorial": {
+        "tagline": "The easy everyday roll",
+        "whenToUse": [
+          "You want one roll for the whole day",
+          "Your plans are mixed and the light keeps changing"
+        ],
+        "bestFor": [
+          "Friends and family",
+          "Cafes and city walks",
+          "Casual travel snaps"
+        ],
+        "bestLighting": [
+          "Soft daylight",
+          "Golden hour"
+        ],
+        "whyItWorks": "Gentle warmth with balanced color and contrast keeps skin, food and streets looking pleasant without a strong style.",
+        "expectedResult": [
+          "Warm, friendly color",
+          "Medium grain you can see but not fight",
+          "Natural-looking greens"
+        ],
+        "avoidWhen": [
+          "You want a dramatic or moody look",
+          "The scene is very dark"
+        ],
+        "usageTip": "Shoot it as your default and switch only when the light or mood changes."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 90,
+          "travel": 70,
+          "portrait": 60,
+          "party": 50,
+          "night": 20,
+          "still_life": 50
+        },
+        "lighting": {
+          "bright_sunlight": 70,
+          "soft_daylight": 85,
+          "golden_hour": 75,
+          "overcast": 70,
+          "window_light": 70,
+          "indoor_warm": 55,
+          "low_light": 25
+        },
+        "mood": {
+          "warm": 80,
+          "soft": 55,
+          "vivid": 45,
+          "natural": 70,
+          "cinematic": 35,
+          "experimental": 25
+        },
+        "character": {
+          "warm": 85,
+          "cool": 20,
+          "neutral": 55
+        }
+      },
+      "palette": {
+        "top": "#F7DC8E",
+        "mid": "#F0C45F",
+        "bottom": "#DCA741",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.05,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5,
+        "headroomEV": 1.0,
+        "sampleBiasOffset": -0.35
+      }
+    },
+    {
+      "id": "rr-cobalt-400",
+      "revision": 1,
+      "status": "available",
+      "nameEn": "Cobalt 400",
+      "nameVi": "Cobalt 400",
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 2,
+      "code": "COB",
+      "characterLine": "Cool city color",
+      "look": "cobalt",
+      "arguments": {
+        "stockId": "rr-cobalt-400",
+        "intensity": 1.0,
+        "iso": 400,
+        "grain": {
+          "profile": {
+            "cellPx": 3.0,
+            "sigma50": 1.88,
+            "chroma": 0.12
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.06,
+          "threshold": 0.78,
+          "radius": 0.6
+        },
+        "vignette": 0.03
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": [
+          "coolBlues",
+          "heldHighlights"
+        ]
+      },
+      "editorial": {
+        "tagline": "Cool color for city daylight",
+        "whenToUse": [
+          "You want cooler color with clean contrast",
+          "You are shooting streets, concrete, sky or water"
+        ],
+        "bestFor": [
+          "City walks",
+          "Travel in daylight",
+          "Architecture and open shade"
+        ],
+        "bestLighting": [
+          "Bright sunlight",
+          "Overcast daylight"
+        ],
+        "whyItWorks": "A cool color-negative palette gives blue and cyan scenes more depth while keeping highlights clean and grain controlled.",
+        "expectedResult": [
+          "Deep blue and cyan tones",
+          "Clean silver-toned highlights",
+          "Controlled grain with firm shadows"
+        ],
+        "avoidWhen": [
+          "Skin tone is the main subject",
+          "Warm indoor light or very low light"
+        ],
+        "usageTip": "Look for sky, water, concrete and open shade; let the cooler palette define the scene."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 75,
+          "travel": 90,
+          "portrait": 35,
+          "party": 35,
+          "night": 35,
+          "still_life": 50
+        },
+        "lighting": {
+          "bright_sunlight": 90,
+          "soft_daylight": 75,
+          "golden_hour": 30,
+          "overcast": 86,
+          "window_light": 55,
+          "indoor_warm": 15,
+          "low_light": 25
+        },
+        "mood": {
+          "warm": 12,
+          "soft": 35,
+          "vivid": 58,
+          "natural": 55,
+          "cinematic": 62,
+          "experimental": 45
+        },
+        "character": {
+          "warm": 10,
+          "cool": 92,
+          "neutral": 48
+        }
+      },
+      "palette": {
+        "top": "#A9C9DC",
+        "mid": "#5F91B4",
+        "bottom": "#315875",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5
+      },
+      "minEngine": "0.9.0"
+    },
+    {
+      "id": "rr-breeze-400",
+      "revision": 1,
+      "status": "available",
+      "nameEn": "Breeze 400",
+      "nameVi": "Breeze 400",
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 3,
+      "code": "BRZ",
+      "characterLine": "Crisp cool blue",
+      "look": "breeze",
+      "arguments": {
+        "stockId": "rr-breeze-400",
+        "intensity": 1.0,
+        "iso": 400,
+        "grain": {
+          "profile": {
+            "cellPx": 3.5,
+            "sigma50": 2.18,
+            "chroma": 0.25
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.12,
+          "threshold": 0.82,
+          "radius": 0.8
+        },
+        "vignette": 0.12
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "high",
+        "contrast": "medium",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": [
+          "vintageFade"
+        ]
+      },
+      "editorial": {
+        "tagline": "Breezy color with visible grain",
+        "whenToUse": [
+          "You want cool, lively color",
+          "You like a gritty street feel"
+        ],
+        "bestFor": [
+          "Street photography",
+          "Travel and city days",
+          "Lifestyle frames"
+        ],
+        "bestLighting": [
+          "Bright sunlight",
+          "Overcast"
+        ],
+        "whyItWorks": "Cool, richer color with pronounced grain gives everyday scenes an energetic, slightly faded edge.",
+        "expectedResult": [
+          "Cool blues and greens with punch",
+          "Clearly visible grain",
+          "A soft faded finish"
+        ],
+        "avoidWhen": [
+          "You want smooth, clean skin",
+          "Warm cozy interiors"
+        ],
+        "usageTip": "Look for sky, water and shade; the cool palette shines there."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 75,
+          "travel": 85,
+          "portrait": 35,
+          "party": 45,
+          "night": 55,
+          "still_life": 40
+        },
+        "lighting": {
+          "bright_sunlight": 80,
+          "soft_daylight": 70,
+          "golden_hour": 35,
+          "overcast": 85,
+          "window_light": 55,
+          "indoor_warm": 25,
+          "low_light": 40
+        },
+        "mood": {
+          "warm": 15,
+          "soft": 35,
+          "vivid": 80,
+          "natural": 55,
+          "cinematic": 55,
+          "experimental": 60
+        },
+        "character": {
+          "warm": 10,
+          "cool": 90,
+          "neutral": 35
+        }
+      },
+      "palette": {
+        "top": "#A4D0EA",
+        "mid": "#6FB2DA",
+        "bottom": "#4B90C0",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.15,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.35,
+        "headroomEV": 1.0,
+        "sampleBiasOffset": -0.5
+      },
+      "minEngine": "0.9.0"
+    },
+    {
+      "id": "rr-citrus-100",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Citrus 100",
+      "nameVi": "Citrus 100",
+      "iso": 100,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 4,
+      "code": "CTR",
+      "characterLine": "Bright clean whites",
+      "look": "citrus",
+      "arguments": {
+        "stockId": "rr-citrus-100",
+        "intensity": 1.0,
+        "iso": 100,
+        "grain": {
+          "profile": {
+            "cellPx": 2.0,
+            "sigma50": 1.05,
+            "chroma": 0.2
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.18,
+          "threshold": 0.78,
+          "radius": 0.9
+        },
+        "vignette": 0.06,
+        "depth": 0.6
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "cleanWhites",
+          "goldenHighlights"
+        ]
+      },
+      "editorial": {
+        "tagline": "Sunny days, clean and rich",
+        "whenToUse": [
+          "The sun is high and you want bright color",
+          "You are on holiday"
+        ],
+        "bestFor": [
+          "Landscapes",
+          "Beach days",
+          "Travel in sunshine"
+        ],
+        "bestLighting": [
+          "Bright sunlight",
+          "Golden hour"
+        ],
+        "whyItWorks": "Rich color, clean whites and light grain suit strong light and wide, open scenes.",
+        "expectedResult": [
+          "Bright, saturated color",
+          "Clean whites",
+          "Light grain and deep blacks"
+        ],
+        "avoidWhen": [
+          "Indoors or after sunset",
+          "You want a muted look"
+        ],
+        "usageTip": "Use it only in good light; it is a slow stock."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 60,
+          "travel": 95,
+          "portrait": 45,
+          "party": 25,
+          "night": 10,
+          "still_life": 45
+        },
+        "lighting": {
+          "bright_sunlight": 98,
+          "soft_daylight": 60,
+          "golden_hour": 70,
+          "overcast": 25,
+          "window_light": 40,
+          "indoor_warm": 20,
+          "low_light": 5
+        },
+        "mood": {
+          "warm": 75,
+          "soft": 25,
+          "vivid": 80,
+          "natural": 55,
+          "cinematic": 30,
+          "experimental": 30
+        },
+        "character": {
+          "warm": 80,
+          "cool": 10,
+          "neutral": 40
+        }
+      },
+      "palette": {
+        "top": "#E2EC7A",
+        "mid": "#C6D845",
+        "bottom": "#A0B729",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.5,
+        "highlightRecovery": 0,
+        "cameraMatch": 0.35,
+        "headroomEV": 0.7,
+        "sampleBiasOffset": -0.65
+      }
+    },
+    {
+      "id": "rr-maple-100",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Maple 100",
+      "nameVi": "Maple 100",
+      "iso": 100,
+      "tungsten": false,
+      "group": "retro",
+      "order": 5,
+      "code": "MPL",
+      "characterLine": "Deep crimson, teal",
+      "look": "maple",
+      "sampleScenes": [
+        "red-leaves",
+        "neon-street",
+        "sunlit-street",
+        "coffee-table"
+      ],
+      "arguments": {
+        "stockId": "rr-maple-100",
+        "intensity": 1.0,
+        "iso": 100,
+        "grain": {
+          "profile": {
+            "cellPx": 2.0,
+            "sigma50": 1.2,
+            "chroma": 0.2
+          }
+        },
+        "lightLeak": "laPhong2",
+        "develop": "auto",
+        "halation": {
+          "amount": 0.22,
+          "threshold": 0.78,
+          "radius": 0.9
+        },
+        "vignette": 0.1
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "medium",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "lightLeak",
+          "vividReds",
+          "tealShadows"
+        ]
+      },
+      "editorial": {
+        "tagline": "Crimson reds and a touch of leak",
+        "whenToUse": [
+          "You want an artistic, unexpected look",
+          "Red or autumn colors are in the scene"
+        ],
+        "bestFor": [
+          "Landscapes and foliage",
+          "Flowers",
+          "Artistic frames"
+        ],
+        "bestLighting": [
+          "Bright sunlight",
+          "Golden hour"
+        ],
+        "whyItWorks": "Deep crimson reds against cyan blues, plus a light leak, make each frame feel hand-made.",
+        "expectedResult": [
+          "Deep reds",
+          "Cyan-teal blues and shadows",
+          "Occasional warm light leaks"
+        ],
+        "avoidWhen": [
+          "You need predictable color",
+          "Faces are the main subject"
+        ],
+        "usageTip": "Light leaks vary by frame; take a few extra shots of favorite scenes."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 45,
+          "travel": 75,
+          "portrait": 35,
+          "party": 25,
+          "night": 40,
+          "still_life": 80
+        },
+        "lighting": {
+          "bright_sunlight": 80,
+          "soft_daylight": 60,
+          "golden_hour": 75,
+          "overcast": 50,
+          "window_light": 55,
+          "indoor_warm": 25,
+          "low_light": 10
+        },
+        "mood": {
+          "warm": 60,
+          "soft": 35,
+          "vivid": 65,
+          "natural": 25,
+          "cinematic": 70,
+          "experimental": 95
+        },
+        "character": {
+          "warm": 75,
+          "cool": 35,
+          "neutral": 15
+        }
+      },
+      "palette": {
+        "top": "#8F2736",
+        "mid": "#701A2A",
+        "bottom": "#4D101C",
+        "ink": "W"
+      },
+      "render": {
+        "exposureBias": 0.6,
+        "highlightRecovery": 0,
+        "cameraMatch": 0.5,
+        "headroomEV": 1.0,
+        "sampleBiasOffset": -0.6
+      }
+    },
+    {
+      "id": "rr-lamplight-800t",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Lamplight 800T",
+      "nameVi": "Lamplight 800T",
+      "iso": 800,
+      "tungsten": true,
+      "group": "night",
+      "order": 6,
+      "code": "LMP",
+      "characterLine": "Glow, teal shadows",
+      "look": "tungstenGlow",
+      "arguments": {
+        "stockId": "rr-lamplight-800t",
+        "intensity": 1.0,
+        "iso": 800,
+        "tungsten": true,
+        "grain": {
+          "profile": {
+            "cellPx": 4.5,
+            "sigma50": 3.0,
+            "chroma": 0.3
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.45,
+          "threshold": 0.8,
+          "radius": 0.8
+        },
+        "vignette": 0.12
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "pronounced",
+        "skin": "weak",
+        "characteristics": [
+          "halation",
+          "tealShadows",
+          "tungstenBalance"
+        ]
+      },
+      "editorial": {
+        "tagline": "Warm lamplight and night glow",
+        "whenToUse": [
+          "You shoot by warm lamplight, candles or city lights at night",
+          "You want a cinematic night look; it turns cool or blue in daylight"
+        ],
+        "bestFor": [
+          "Lamplit rooms and city nights",
+          "Concerts",
+          "Cinematic street scenes"
+        ],
+        "bestLighting": [
+          "Warm lamplight",
+          "Night and low light"
+        ],
+        "whyItWorks": "Made for warm lamplight and night, it glows around bright lights and turns shadows teal. In daylight and office light it turns cool or blue.",
+        "expectedResult": [
+          "Glow around bright lights",
+          "Teal shadows",
+          "Strong grain and contrast"
+        ],
+        "avoidWhen": [
+          "Daylight or office light, where it turns cool or blue",
+          "Skin tones need to look natural"
+        ],
+        "usageTip": "Frame bright lights against dark backgrounds to bring out the glow."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 20,
+          "travel": 35,
+          "portrait": 25,
+          "party": 55,
+          "night": 98,
+          "still_life": 25
+        },
+        "lighting": {
+          "bright_sunlight": 5,
+          "soft_daylight": 10,
+          "golden_hour": 25,
+          "overcast": 25,
+          "window_light": 30,
+          "indoor_warm": 75,
+          "low_light": 95
+        },
+        "mood": {
+          "warm": 30,
+          "soft": 10,
+          "vivid": 60,
+          "natural": 10,
+          "cinematic": 98,
+          "experimental": 85
+        },
+        "character": {
+          "warm": 45,
+          "cool": 65,
+          "neutral": 10
+        }
+      },
+      "palette": {
+        "top": "#34878E",
+        "mid": "#226A71",
+        "bottom": "#134C51",
+        "ink": "W"
+      },
+      "render": {
+        "exposureBias": 0.8,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.35,
+        "headroomEV": 1.0,
+        "sampleBiasOffset": -0.45
+      }
+    },
+    {
+      "id": "rr-chrome-archive-64",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Chrome Archive 64",
+      "nameVi": "Chrome Archive 64",
+      "iso": 64,
+      "tungsten": false,
+      "group": "retro",
+      "order": 7,
+      "code": "CHR",
+      "characterLine": "Dense slide color",
+      "look": "chromeArchive",
+      "arguments": {
+        "stockId": "rr-chrome-archive-64",
+        "iso": 64,
+        "grain": {
+          "iso": {
+            "scale": 0.9
+          }
+        },
+        "develop": "auto"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "editorial": {
+        "tagline": "Dense color, documentary feel",
+        "whenToUse": [
+          "You want rich, dense color with firm blacks",
+          "The scene has red, yellow or deep blue to show off"
+        ],
+        "bestFor": [
+          "Documentary and street frames",
+          "Travel in strong light",
+          "Architecture and signage"
+        ],
+        "bestLighting": [
+          "Bright sunlight",
+          "Golden hour"
+        ],
+        "whyItWorks": "Dense reds, golden yellows and deep blue with firm contrast give frames a slide-film weight without neon color.",
+        "expectedResult": [
+          "Brick reds and warm yellows",
+          "Deep, dense blues",
+          "Firm blacks and very fine grain"
+        ],
+        "avoidWhen": [
+          "Light is flat or very dim",
+          "You want soft, gentle skin"
+        ],
+        "usageTip": "Shoot in strong light and let a red or blue subject carry the frame; it is a slow stock."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 55,
+          "travel": 85,
+          "portrait": 40,
+          "party": 20,
+          "night": 10,
+          "still_life": 60
+        },
+        "lighting": {
+          "bright_sunlight": 95,
+          "soft_daylight": 55,
+          "golden_hour": 85,
+          "overcast": 40,
+          "window_light": 40,
+          "indoor_warm": 15,
+          "low_light": 5
+        },
+        "mood": {
+          "warm": 60,
+          "soft": 20,
+          "vivid": 65,
+          "natural": 50,
+          "cinematic": 60,
+          "experimental": 40
+        },
+        "character": {
+          "warm": 70,
+          "cool": 25,
+          "neutral": 40
+        }
+      },
+      "palette": {
+        "top": "#D98A6A",
+        "mid": "#B5482F",
+        "bottom": "#7C2A1C",
+        "ink": "W"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.35
+      }
+    },
+    {
+      "id": "rr-porcelain-160",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Porcelain 160",
+      "nameVi": "Porcelain 160",
+      "iso": 160,
+      "tungsten": false,
+      "group": "people",
+      "order": 8,
+      "code": "PRC",
+      "characterLine": "Clean, creamy skin",
+      "look": "porcelain",
+      "arguments": {
+        "stockId": "rr-porcelain-160",
+        "iso": 160,
+        "grain": {
+          "iso": {
+            "scale": 0.9
+          }
+        },
+        "develop": "portrait"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "medium",
+        "contrast": "low",
+        "grain": "fine",
+        "skin": "good",
+        "characteristics": [
+          "softHighlights"
+        ]
+      },
+      "editorial": {
+        "tagline": "Clean color, creamy highlights",
+        "whenToUse": [
+          "People are the subject and you want natural skin",
+          "You want refined color without a strong style"
+        ],
+        "bestFor": [
+          "Portraits and couples",
+          "Soft daylight scenes",
+          "Fashion and lifestyle frames"
+        ],
+        "bestLighting": [
+          "Soft daylight",
+          "Window light"
+        ],
+        "whyItWorks": "Restrained saturation, gentle contrast and a soft highlight roll-off keep skin natural and whites creamy.",
+        "expectedResult": [
+          "Natural, non-orange skin",
+          "Creamy, controlled highlights",
+          "Smooth tones with fine grain"
+        ],
+        "avoidWhen": [
+          "You want punchy, saturated color",
+          "The scene is very dark"
+        ],
+        "usageTip": "Use open shade or window light; it rewards soft, even light."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 70,
+          "travel": 55,
+          "portrait": 95,
+          "party": 50,
+          "night": 20,
+          "still_life": 60
+        },
+        "lighting": {
+          "bright_sunlight": 60,
+          "soft_daylight": 92,
+          "golden_hour": 70,
+          "overcast": 80,
+          "window_light": 90,
+          "indoor_warm": 50,
+          "low_light": 25
+        },
+        "mood": {
+          "warm": 40,
+          "soft": 85,
+          "vivid": 25,
+          "natural": 90,
+          "cinematic": 45,
+          "experimental": 15
+        },
+        "character": {
+          "warm": 45,
+          "cool": 20,
+          "neutral": 70
+        }
+      },
+      "palette": {
+        "top": "#F4EEE6",
+        "mid": "#DCCFC0",
+        "bottom": "#B8A99A",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5
+      }
+    },
+    {
+      "id": "rr-moss-200",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Moss 200",
+      "nameVi": "Moss 200",
+      "iso": 200,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 9,
+      "code": "MOS",
+      "characterLine": "Olive and earth",
+      "look": "moss",
+      "arguments": {
+        "stockId": "rr-moss-200",
+        "iso": 200,
+        "grain": {
+          "iso": {
+            "scale": 1.0
+          }
+        },
+        "develop": "auto"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "editorial": {
+        "tagline": "Olive greens and earthy browns",
+        "whenToUse": [
+          "Green and brown dominate the scene",
+          "You want natural color with an organic feel"
+        ],
+        "bestFor": [
+          "Parks, forests and gardens",
+          "Hiking and countryside",
+          "Wood, plants and still life"
+        ],
+        "bestLighting": [
+          "Soft daylight",
+          "Overcast"
+        ],
+        "whyItWorks": "Greens lean olive and moss, yellows stay muted and shadows keep an earthy tint, so foliage never turns neon.",
+        "expectedResult": [
+          "Olive and forest greens",
+          "Earthy browns and muted yellow",
+          "Medium grain with grounded shadows"
+        ],
+        "avoidWhen": [
+          "You want bright, saturated color",
+          "The scene has no green or earth tones"
+        ],
+        "usageTip": "Look for leaves, bark and soil; the green is the star of this stock."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 70,
+          "travel": 80,
+          "portrait": 45,
+          "party": 25,
+          "night": 20,
+          "still_life": 75
+        },
+        "lighting": {
+          "bright_sunlight": 70,
+          "soft_daylight": 85,
+          "golden_hour": 60,
+          "overcast": 85,
+          "window_light": 60,
+          "indoor_warm": 30,
+          "low_light": 25
+        },
+        "mood": {
+          "warm": 40,
+          "soft": 40,
+          "vivid": 40,
+          "natural": 75,
+          "cinematic": 45,
+          "experimental": 35
+        },
+        "character": {
+          "warm": 50,
+          "cool": 30,
+          "neutral": 50
+        }
+      },
+      "palette": {
+        "top": "#A9AE74",
+        "mid": "#7C8248",
+        "bottom": "#525A2E",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5
+      }
+    },
+    {
+      "id": "rr-souvenir-400",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Souvenir 400",
+      "nameVi": "Souvenir 400",
+      "iso": 400,
+      "tungsten": false,
+      "group": "warm",
+      "order": 10,
+      "code": "SVN",
+      "characterLine": "Nostalgic snapshot",
+      "look": "souvenir",
+      "arguments": {
+        "stockId": "rr-souvenir-400",
+        "iso": 400,
+        "grain": {
+          "iso": {
+            "scale": 1.0
+          }
+        },
+        "develop": "auto"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "low",
+        "contrast": "low",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": [
+          "vintageFade"
+        ]
+      },
+      "editorial": {
+        "tagline": "A snapshot from the family album",
+        "whenToUse": [
+          "You want a nostalgic, everyday-photo feel",
+          "Moments with friends and family"
+        ],
+        "bestFor": [
+          "Family and friends",
+          "Holidays and trips",
+          "Everyday snapshots"
+        ],
+        "bestLighting": [
+          "Soft daylight",
+          "Warm indoor light"
+        ],
+        "whyItWorks": "Warm midtones, dusty blue and gently faded reds with moderate contrast feel like a print kept in a drawer.",
+        "expectedResult": [
+          "Warm midtones",
+          "Dusty blues and softened reds",
+          "Visible grain with no hazy blacks"
+        ],
+        "avoidWhen": [
+          "You want crisp, high-impact color",
+          "Accurate color matters"
+        ],
+        "usageTip": "Keep it for casual moments; it is at its best when the light is warm."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 85,
+          "travel": 75,
+          "portrait": 60,
+          "party": 60,
+          "night": 35,
+          "still_life": 55
+        },
+        "lighting": {
+          "bright_sunlight": 60,
+          "soft_daylight": 80,
+          "golden_hour": 75,
+          "overcast": 75,
+          "window_light": 70,
+          "indoor_warm": 70,
+          "low_light": 40
+        },
+        "mood": {
+          "warm": 75,
+          "soft": 60,
+          "vivid": 35,
+          "natural": 70,
+          "cinematic": 45,
+          "experimental": 50
+        },
+        "character": {
+          "warm": 80,
+          "cool": 20,
+          "neutral": 40
+        }
+      },
+      "palette": {
+        "top": "#E9C79A",
+        "mid": "#CFA06C",
+        "bottom": "#9C7A58",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.35
+      }
+    },
+    {
+      "id": "rr-prime-slide-100",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Prime Slide 100",
+      "nameVi": "Prime Slide 100",
+      "iso": 100,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 11,
+      "code": "PSL",
+      "characterLine": "Strong primaries",
+      "look": "primeSlide",
+      "arguments": {
+        "stockId": "rr-prime-slide-100",
+        "iso": 100,
+        "grain": {
+          "iso": {
+            "scale": 0.9
+          }
+        },
+        "develop": "auto"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "cleanWhites"
+        ]
+      },
+      "editorial": {
+        "tagline": "Strong blue sky, controlled primaries",
+        "whenToUse": [
+          "You want strong, clean color with firm contrast",
+          "Blue sky and bold red or yellow are in the frame"
+        ],
+        "bestFor": [
+          "Landscapes and skies",
+          "Street scenes with bold color",
+          "Architecture and signs"
+        ],
+        "bestLighting": [
+          "Bright sunlight",
+          "Golden hour"
+        ],
+        "whyItWorks": "Rich primaries, a held blue sky and firm contrast keep red and yellow vivid but controlled, with clean separation.",
+        "expectedResult": [
+          "Deep, strong blue sky",
+          "Vivid but controlled reds and yellows",
+          "Firm contrast and very fine grain"
+        ],
+        "avoidWhen": [
+          "Light is flat or dim",
+          "Skin tones are the main subject"
+        ],
+        "usageTip": "Shoot in clear daylight and frame the sky; it is a slow stock."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 55,
+          "travel": 90,
+          "portrait": 35,
+          "party": 20,
+          "night": 10,
+          "still_life": 50
+        },
+        "lighting": {
+          "bright_sunlight": 95,
+          "soft_daylight": 55,
+          "golden_hour": 75,
+          "overcast": 35,
+          "window_light": 35,
+          "indoor_warm": 15,
+          "low_light": 5
+        },
+        "mood": {
+          "warm": 45,
+          "soft": 15,
+          "vivid": 85,
+          "natural": 55,
+          "cinematic": 55,
+          "experimental": 40
+        },
+        "character": {
+          "warm": 45,
+          "cool": 40,
+          "neutral": 35
+        }
+      },
+      "palette": {
+        "top": "#7FB4E6",
+        "mid": "#2F78C4",
+        "bottom": "#1B4F8F",
+        "ink": "W"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.35
+      }
+    },
+    {
+      "id": "rr-silver-400",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Silver 400",
+      "nameVi": "Silver 400",
+      "iso": 400,
+      "tungsten": false,
+      "group": "retro",
+      "order": 12,
+      "code": "SLV",
+      "characterLine": "Rich black and white",
+      "look": "silver",
+      "monochrome": true,
+      "arguments": {
+        "stockId": "rr-silver-400",
+        "iso": 400,
+        "grain": {
+          "iso": {
+            "scale": 1.0
+          }
+        },
+        "develop": "auto"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "low",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "editorial": {
+        "tagline": "Rich black and white",
+        "whenToUse": [
+          "You want a classic black-and-white look",
+          "The scene is about light, shape and texture"
+        ],
+        "bestFor": [
+          "Street and documentary",
+          "Portraits in strong light",
+          "Architecture and texture"
+        ],
+        "bestLighting": [
+          "Bright sunlight",
+          "Overcast"
+        ],
+        "whyItWorks": "Luminous midtones, rich blacks and a smooth highlight roll-off separate greys in an organic, silver-print way.",
+        "expectedResult": [
+          "Luminous midtones",
+          "Rich blacks",
+          "Visible grain and smooth greys"
+        ],
+        "avoidWhen": [
+          "Color is the point of the scene",
+          "Light is dim and flat"
+        ],
+        "usageTip": "Look for contrast between light and shadow; shape matters more than color here."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 70,
+          "travel": 70,
+          "portrait": 70,
+          "party": 35,
+          "night": 50,
+          "still_life": 65
+        },
+        "lighting": {
+          "bright_sunlight": 85,
+          "soft_daylight": 70,
+          "golden_hour": 65,
+          "overcast": 75,
+          "window_light": 70,
+          "indoor_warm": 40,
+          "low_light": 45
+        },
+        "mood": {
+          "warm": 10,
+          "soft": 45,
+          "vivid": 5,
+          "natural": 70,
+          "cinematic": 85,
+          "experimental": 60
+        },
+        "character": {
+          "warm": 10,
+          "cool": 10,
+          "neutral": 95
+        }
+      },
+      "palette": {
+        "top": "#D9D9D9",
+        "mid": "#9A9A9A",
+        "bottom": "#5A5A5A",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5
+      }
+    },
+    {
+      "id": "rr-violet-200",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Violet 200",
+      "nameVi": "Violet 200",
+      "iso": 200,
+      "tungsten": false,
+      "group": "retro",
+      "order": 13,
+      "code": "VLT",
+      "characterLine": "Purple foliage shift",
+      "look": "violet",
+      "arguments": {
+        "stockId": "rr-violet-200",
+        "iso": 200,
+        "grain": {
+          "iso": {
+            "scale": 1.0
+          }
+        },
+        "develop": "auto"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "editorial": {
+        "tagline": "Foliage turns purple",
+        "whenToUse": [
+          "You want an unexpected, creative color shift",
+          "Green foliage fills the frame"
+        ],
+        "bestFor": [
+          "Gardens and parks",
+          "Plants and flowers",
+          "Artistic frames"
+        ],
+        "bestLighting": [
+          "Soft daylight",
+          "Bright sunlight"
+        ],
+        "whyItWorks": "Greens and yellow-greens shift toward plum and violet while brightness and skin hold, so structure stays believable.",
+        "expectedResult": [
+          "Purple and magenta foliage",
+          "Natural-looking skin",
+          "Medium grain with normal contrast"
+        ],
+        "avoidWhen": [
+          "You need true-to-life color",
+          "The scene has little green"
+        ],
+        "usageTip": "Point it at leaves and grass; take a few extra frames, since the shift changes with the scene."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 40,
+          "travel": 60,
+          "portrait": 35,
+          "party": 25,
+          "night": 25,
+          "still_life": 70
+        },
+        "lighting": {
+          "bright_sunlight": 75,
+          "soft_daylight": 75,
+          "golden_hour": 60,
+          "overcast": 70,
+          "window_light": 55,
+          "indoor_warm": 25,
+          "low_light": 20
+        },
+        "mood": {
+          "warm": 20,
+          "soft": 40,
+          "vivid": 60,
+          "natural": 15,
+          "cinematic": 50,
+          "experimental": 98
+        },
+        "character": {
+          "warm": 30,
+          "cool": 40,
+          "neutral": 35
+        }
+      },
+      "palette": {
+        "top": "#C79AD6",
+        "mid": "#8E56A8",
+        "bottom": "#5C2F72",
+        "ink": "W"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5
+      }
+    },
+    {
+      "id": "rr-bypass-500",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Bypass 500",
+      "nameVi": "Bypass 500",
+      "iso": 500,
+      "tungsten": false,
+      "group": "night",
+      "order": 14,
+      "code": "BYP",
+      "characterLine": "Gritty, silvery contrast",
+      "look": "bypass",
+      "arguments": {
+        "stockId": "rr-bypass-500",
+        "iso": 500,
+        "grain": {
+          "iso": {
+            "scale": 1.0
+          }
+        },
+        "develop": "auto"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "low",
+        "contrast": "high",
+        "grain": "medium",
+        "skin": "weak",
+        "characteristics": []
+      },
+      "editorial": {
+        "tagline": "Gritty and silvery",
+        "whenToUse": [
+          "You want a hard, moody look with dense shadows",
+          "The scene has strong color accents"
+        ],
+        "bestFor": [
+          "Urban and industrial scenes",
+          "Night streets",
+          "Dramatic frames"
+        ],
+        "bestLighting": [
+          "Overcast",
+          "Low light"
+        ],
+        "whyItWorks": "High contrast, muted overall color and cool metallic highlights make strong colors stand out against dense shadows.",
+        "expectedResult": [
+          "Dense, deep shadows",
+          "Muted color with strong accents",
+          "Cool, metallic highlights"
+        ],
+        "avoidWhen": [
+          "Skin tones need to look gentle",
+          "You want a soft or warm mood"
+        ],
+        "usageTip": "Frame one strong color against a dark or grey background."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 45,
+          "travel": 60,
+          "portrait": 25,
+          "party": 40,
+          "night": 70,
+          "still_life": 40
+        },
+        "lighting": {
+          "bright_sunlight": 50,
+          "soft_daylight": 55,
+          "golden_hour": 40,
+          "overcast": 85,
+          "window_light": 40,
+          "indoor_warm": 40,
+          "low_light": 75
+        },
+        "mood": {
+          "warm": 10,
+          "soft": 5,
+          "vivid": 55,
+          "natural": 25,
+          "cinematic": 92,
+          "experimental": 85
+        },
+        "character": {
+          "warm": 15,
+          "cool": 70,
+          "neutral": 30
+        }
+      },
+      "palette": {
+        "top": "#B8C2C8",
+        "mid": "#7E8A92",
+        "bottom": "#4A545B",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.35
+      }
+    },
+    {
+      "id": "rr-flashback-800",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Flashback 800",
+      "nameVi": "Flashback 800",
+      "iso": 800,
+      "tungsten": false,
+      "group": "warm",
+      "order": 15,
+      "code": "FLB",
+      "characterLine": "Punchy party snapshot",
+      "look": "flashback",
+      "arguments": {
+        "stockId": "rr-flashback-800",
+        "iso": 800,
+        "grain": {
+          "iso": {
+            "scale": 1.0
+          }
+        },
+        "develop": "vivid"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "editorial": {
+        "tagline": "Punchy snapshot color",
+        "whenToUse": [
+          "You want a bold, nostalgic party-snapshot feel",
+          "Friends, nights out and close subjects"
+        ],
+        "bestFor": [
+          "Parties and nights out",
+          "Friends and close-ups",
+          "Casual street frames"
+        ],
+        "bestLighting": [
+          "Warm indoor light",
+          "Low light"
+        ],
+        "whyItWorks": "Saturated reds and yellows, firm contrast and darker surroundings make the subject pop with a warm, nostalgic cast.",
+        "expectedResult": [
+          "Punchy reds and yellows",
+          "Darker background",
+          "Strong grain and a warm cast"
+        ],
+        "avoidWhen": [
+          "You want soft or neutral color",
+          "The scene is quiet and delicate"
+        ],
+        "usageTip": "Get close to the subject; the darker background helps it stand out."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 55,
+          "travel": 40,
+          "portrait": 65,
+          "party": 90,
+          "night": 70,
+          "still_life": 35
+        },
+        "lighting": {
+          "bright_sunlight": 40,
+          "soft_daylight": 35,
+          "golden_hour": 50,
+          "overcast": 40,
+          "window_light": 45,
+          "indoor_warm": 80,
+          "low_light": 85
+        },
+        "mood": {
+          "warm": 85,
+          "soft": 10,
+          "vivid": 85,
+          "natural": 30,
+          "cinematic": 55,
+          "experimental": 55
+        },
+        "character": {
+          "warm": 80,
+          "cool": 15,
+          "neutral": 30
+        }
+      },
+      "palette": {
+        "top": "#F4C04E",
+        "mid": "#E0642F",
+        "bottom": "#A62E22",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.35
+      }
+    },
+    {
+      "id": "rr-street-400",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Street 400",
+      "nameVi": "Street 400",
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 16,
+      "code": "STR",
+      "characterLine": "Urban cyan-green",
+      "look": "street400",
+      "arguments": {
+        "stockId": "rr-street-400",
+        "iso": 400,
+        "grain": {
+          "iso": {
+            "scale": 1.0
+          }
+        },
+        "develop": "auto"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": [
+          "tealShadows"
+        ]
+      },
+      "editorial": {
+        "tagline": "City color with cool shadows",
+        "whenToUse": [
+          "You shoot city streets and want urban color",
+          "You like cool shadows and distinct red accents"
+        ],
+        "bestFor": [
+          "Street photography",
+          "City walks",
+          "Signs and storefronts"
+        ],
+        "bestLighting": [
+          "Overcast",
+          "Bright sunlight"
+        ],
+        "whyItWorks": "A cyan-green lean, cool shadows and distinct reds give street scenes a consumer color-negative character.",
+        "expectedResult": [
+          "Cyan-green lean",
+          "Cool shadows with sharp red accents",
+          "Visible grain"
+        ],
+        "avoidWhen": [
+          "Warm, golden mood is the goal",
+          "Skin tone is the main subject"
+        ],
+        "usageTip": "Look for red signs, cars or clothing against cool backgrounds."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 80,
+          "travel": 80,
+          "portrait": 35,
+          "party": 40,
+          "night": 55,
+          "still_life": 40
+        },
+        "lighting": {
+          "bright_sunlight": 80,
+          "soft_daylight": 70,
+          "golden_hour": 35,
+          "overcast": 85,
+          "window_light": 50,
+          "indoor_warm": 25,
+          "low_light": 45
+        },
+        "mood": {
+          "warm": 15,
+          "soft": 30,
+          "vivid": 60,
+          "natural": 60,
+          "cinematic": 60,
+          "experimental": 45
+        },
+        "character": {
+          "warm": 15,
+          "cool": 75,
+          "neutral": 30
+        }
+      },
+      "palette": {
+        "top": "#8FC9C0",
+        "mid": "#4E9A92",
+        "bottom": "#2B6360",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5
+      }
+    },
+    {
+      "id": "rr-instant-640",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Instant 640",
+      "nameVi": "Instant 640",
+      "iso": 640,
+      "tungsten": false,
+      "group": "retro",
+      "order": 17,
+      "code": "INS",
+      "characterLine": "Creamy print feel",
+      "look": "instant",
+      "arguments": {
+        "stockId": "rr-instant-640",
+        "iso": 640,
+        "grain": {
+          "iso": {
+            "scale": 1.0
+          }
+        },
+        "develop": "portrait"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "low",
+        "contrast": "low",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": [
+          "pastel"
+        ]
+      },
+      "editorial": {
+        "tagline": "Soft, creamy print look",
+        "whenToUse": [
+          "You want a soft, print-like feel",
+          "Calm everyday moments and close subjects"
+        ],
+        "bestFor": [
+          "Friends and everyday moments",
+          "Indoor scenes",
+          "Still life"
+        ],
+        "bestLighting": [
+          "Window light",
+          "Soft daylight"
+        ],
+        "whyItWorks": "Creamy whites, soft but defined contrast and restrained color give frames the feel of a small print.",
+        "expectedResult": [
+          "Creamy whites",
+          "Soft, defined contrast",
+          "Restrained color with visible grain"
+        ],
+        "avoidWhen": [
+          "You want punchy or saturated color",
+          "You want deep, dense blacks"
+        ],
+        "usageTip": "Use it for gentle light and simple scenes; let the soft color do the work."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 75,
+          "travel": 50,
+          "portrait": 65,
+          "party": 55,
+          "night": 30,
+          "still_life": 70
+        },
+        "lighting": {
+          "bright_sunlight": 45,
+          "soft_daylight": 85,
+          "golden_hour": 60,
+          "overcast": 75,
+          "window_light": 85,
+          "indoor_warm": 60,
+          "low_light": 40
+        },
+        "mood": {
+          "warm": 60,
+          "soft": 95,
+          "vivid": 10,
+          "natural": 60,
+          "cinematic": 40,
+          "experimental": 50
+        },
+        "character": {
+          "warm": 70,
+          "cool": 15,
+          "neutral": 45
+        }
+      },
+      "palette": {
+        "top": "#FAF0DC",
+        "mid": "#EBCFA8",
+        "bottom": "#C9A57C",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.35
+      }
+    },
+    {
+      "id": "rr-cinema-day-250",
+      "revision": 1,
+      "minEngine": "0.9.0",
+      "status": "available",
+      "nameEn": "Cinema Day 250",
+      "nameVi": "Cinema Day 250",
+      "iso": 250,
+      "tungsten": false,
+      "group": "people",
+      "order": 18,
+      "code": "CND",
+      "characterLine": "Neutral daylight cinema",
+      "look": "cinemaDay",
+      "arguments": {
+        "stockId": "rr-cinema-day-250",
+        "iso": 250,
+        "grain": {
+          "iso": {
+            "scale": 0.9
+          }
+        },
+        "develop": "auto"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "good",
+        "characteristics": [
+          "softHighlights"
+        ]
+      },
+      "editorial": {
+        "tagline": "Daylight with a cinema feel",
+        "whenToUse": [
+          "You want restrained, film-like color in daylight",
+          "People and places should look natural"
+        ],
+        "bestFor": [
+          "Portraits outdoors",
+          "Travel and city scenes",
+          "Everyday storytelling"
+        ],
+        "bestLighting": [
+          "Soft daylight",
+          "Bright sunlight"
+        ],
+        "whyItWorks": "Neutral skin, restrained color, a clean blue and a gentle highlight roll-off give daylight a calm, cinematic balance.",
+        "expectedResult": [
+          "Neutral, natural skin",
+          "Clean blue and restrained color",
+          "Soft highlight roll-off"
+        ],
+        "avoidWhen": [
+          "You want vivid, saturated color",
+          "The scene is very dark"
+        ],
+        "usageTip": "Shoot in daylight and let skin and sky carry the frame."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 70,
+          "travel": 80,
+          "portrait": 85,
+          "party": 35,
+          "night": 30,
+          "still_life": 50
+        },
+        "lighting": {
+          "bright_sunlight": 85,
+          "soft_daylight": 80,
+          "golden_hour": 70,
+          "overcast": 80,
+          "window_light": 70,
+          "indoor_warm": 35,
+          "low_light": 25
+        },
+        "mood": {
+          "warm": 40,
+          "soft": 55,
+          "vivid": 35,
+          "natural": 85,
+          "cinematic": 85,
+          "experimental": 20
+        },
+        "character": {
+          "warm": 50,
+          "cool": 30,
+          "neutral": 70
+        }
+      },
+      "palette": {
+        "top": "#C9D3D8",
+        "mid": "#7F98AB",
+        "bottom": "#46596A",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5
+      }
+    },
+    {
+      "id": "rr-x3001-200",
+      "revision": 1,
+      "minEngine": "0.9.0-sig7",
+      "status": "available",
+      "nameEn": "X3001 200",
+      "nameVi": "X3001 200",
+      "iso": 200,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 1,
+      "code": "X3C",
+      "characterLine": "Soft daylight color",
+      "look": "x3001",
+      "arguments": {
+        "stockId": "rr-x3001-200",
+        "intensity": 1.0,
+        "iso": 200,
+        "grain": {
+          "profile": {
+            "cellPx": 3.2,
+            "sigma50": 1.6,
+            "chroma": 0.22
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.12,
+          "threshold": 0.78,
+          "radius": 0.75
+        },
+        "vignette": 0.06
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "pronounced",
+        "skin": "good",
+        "characteristics": [
+          "softHighlights",
+          "gentleColor"
+        ]
+      },
+      "editorial": {
+        "tagline": "Soft color for the everyday",
+        "whenToUse": [
+          "You want an easy roll with gentle color",
+          "You are shooting everyday daylight moments"
+        ],
+        "bestFor": [
+          "Friends and family",
+          "Cafes and slow afternoons",
+          "Travel in soft light"
+        ],
+        "bestLighting": [
+          "Soft daylight",
+          "Window light"
+        ],
+        "whyItWorks": "Gentle warmth, held highlights and visible grain give ordinary moments a relaxed, tactile finish.",
+        "expectedResult": [
+          "Soft warm color",
+          "Gentle highlight roll-off",
+          "Visible, textured grain"
+        ],
+        "avoidWhen": [
+          "You want hard contrast and deep cool blues",
+          "The scene is very dark"
+        ],
+        "usageTip": "Use it in soft daylight when you want a calm, film-like finish without a heavy color cast."
+      },
+      "scores": {
+        "scene": {
+          "everyday": 92,
+          "travel": 78,
+          "portrait": 82,
+          "party": 35,
+          "night": 20,
+          "still_life": 72
+        },
+        "lighting": {
+          "bright_sunlight": 65,
+          "soft_daylight": 92,
+          "golden_hour": 78,
+          "overcast": 82,
+          "window_light": 88,
+          "indoor_warm": 45,
+          "low_light": 20
+        },
+        "mood": {
+          "warm": 72,
+          "soft": 82,
+          "vivid": 35,
+          "natural": 78,
+          "cinematic": 45,
+          "experimental": 25
+        },
+        "character": {
+          "warm": 72,
+          "cool": 18,
+          "neutral": 68
+        }
+      },
+      "palette": {
+        "top": "#E8D8BD",
+        "mid": "#CFAE82",
+        "bottom": "#9B7653",
+        "ink": "D"
+      },
+      "render": {
+        "exposureBias": 0.0,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.5
+      }
+    }
+  ],
+  "removed": {}
+}
