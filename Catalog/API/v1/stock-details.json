@@ -3235,7 +3235,33 @@
         "sea-sunset"
       ],
       "processing": {
-        "lookId": "aquaSplash600"
+        "lookId": "aquaSplash600",
+        "arguments": {
+          "stockId": "aqua-splash-600",
+          "intensity": 1,
+          "iso": 600,
+          "grain": {
+            "profile": {
+              "cellPx": 2.05,
+              "sigma50": 2.35,
+              "chroma": 0.17
+            }
+          },
+          "develop": "auto",
+          "halation": {
+            "amount": 0.045,
+            "threshold": 0.84,
+            "radius": 0.6
+          },
+          "vignette": 0.035
+        },
+        "render": {
+          "exposureBias": 0.1,
+          "highlightRecovery": 1,
+          "cameraMatch": 0.4,
+          "headroomEV": 0.9,
+          "sampleBiasOffset": -0.4
+        }
       }
     },
     "spectrum-100": {
@@ -3382,7 +3408,33 @@
         "plant-window"
       ],
       "processing": {
-        "lookId": "spectrum100"
+        "lookId": "spectrum100",
+        "arguments": {
+          "stockId": "spectrum-100",
+          "intensity": 1,
+          "iso": 100,
+          "grain": {
+            "profile": {
+              "cellPx": 2,
+              "sigma50": 1.05,
+              "chroma": 0.12
+            }
+          },
+          "develop": "auto",
+          "halation": {
+            "amount": 0.025,
+            "threshold": 0.84,
+            "radius": 0.55
+          },
+          "vignette": 0.025
+        },
+        "render": {
+          "exposureBias": 0.15,
+          "highlightRecovery": 1,
+          "cameraMatch": 0.35,
+          "headroomEV": 0.8,
+          "sampleBiasOffset": -0.45
+        }
       }
     }
   }
