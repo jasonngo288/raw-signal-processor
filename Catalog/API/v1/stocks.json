@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 34,
+  "catalogRevision": 35,
   "locales": [
     "en",
     "vi"
@@ -638,6 +638,82 @@
         "top": "#C8D5CF",
         "mid": "#537D68",
         "bottom": "#244C40",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "aqua-splash-600",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Aqua Splash 600",
+        "vi": "Aqua Splash 600"
+      },
+      "iso": 600,
+      "tungsten": false,
+      "group": "travel",
+      "order": 14,
+      "code": "AQS",
+      "characterLine": {
+        "en": "Cyan skies, deep greens, fine visible grain",
+        "vi": "Trời cyan, xanh lá sâu, grain mịn rõ"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": [
+          "cyanSkies",
+          "deepGreens",
+          "coolWater",
+          "fineGrain",
+          "highColorSeparation"
+        ]
+      },
+      "palette": {
+        "top": "#78C9E8",
+        "mid": "#247F83",
+        "bottom": "#123F3C",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "spectrum-100",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Spectrum 100",
+        "vi": "Spectrum 100"
+      },
+      "iso": 100,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 15,
+      "code": "SPC",
+      "characterLine": {
+        "en": "Vivid reds, deep blues, olive greens",
+        "vi": "Đỏ rực, xanh lam sâu, xanh lá ngả olive"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "vividReds",
+          "deepBlues",
+          "oliveGreens",
+          "fineGrain",
+          "highColorSeparation"
+        ]
+      },
+      "palette": {
+        "top": "#347DB5",
+        "mid": "#C94F3D",
+        "bottom": "#68743B",
         "ink": "D"
       }
     }
