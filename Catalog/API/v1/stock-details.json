@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 34,
+  "catalogRevision": 35,
   "stocks": {
     "rr-sao-mai-200": {
       "id": "rr-sao-mai-200",
@@ -1961,6 +1961,296 @@
         "sunlit-street",
         "plant-window",
         "soft-window"
+      ]
+    },
+    "aqua-splash-600": {
+      "id": "aqua-splash-600",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Aqua Splash 600",
+        "vi": "Aqua Splash 600"
+      },
+      "iso": 600,
+      "tungsten": false,
+      "group": "travel",
+      "order": 14,
+      "code": "AQS",
+      "characterLine": {
+        "en": "Cyan skies, deep greens, fine visible grain",
+        "vi": "Trời cyan, xanh lá sâu, grain mịn rõ"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": [
+          "cyanSkies",
+          "deepGreens",
+          "coolWater",
+          "fineGrain",
+          "highColorSeparation"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Cool summer colour with fine, visible grain",
+          "vi": "Màu hè mát lạnh cùng lớp grain mịn, hiện rõ"
+        },
+        "whenToUse": {
+          "en": [
+            "Bright coastal or lakeside daylight",
+            "You want cyan-blue skies, dense foliage and cool water in one frame"
+          ],
+          "vi": [
+            "Ánh sáng ban ngày ở biển, hồ hoặc không gian ngoài trời",
+            "Khi muốn bầu trời cyan-blue, tán cây sâu và mặt nước lạnh cùng nổi bật"
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Coastal and lakeside scenes",
+            "Summer travel",
+            "Green landscapes with open sky"
+          ],
+          "vi": [
+            "Cảnh biển và hồ",
+            "Du lịch mùa hè",
+            "Phong cảnh nhiều cây xanh và bầu trời rộng"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Bright daylight",
+            "Open shade",
+            "Lightly overcast"
+          ],
+          "vi": [
+            "Nắng ban ngày",
+            "Bóng râm ngoài trời",
+            "Trời nhiều mây sáng"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Cool cyan-blue skies and water contrast with dense green foliage. Fine-grained texture stays visible without becoming coarse.",
+          "vi": "Bầu trời và mặt nước cyan-blue tương phản với tán lá xanh đậm. Hạt film nhỏ nhưng hiện diện rõ, không bị thô."
+        },
+        "expectedResult": {
+          "en": [
+            "Bright cyan-blue skies",
+            "Deep, cool greens and blue water",
+            "Fine, clearly visible colour grain"
+          ],
+          "vi": [
+            "Bầu trời xanh cyan sáng",
+            "Tán lá xanh lạnh, sâu và mặt nước xanh",
+            "Grain màu mịn, nhìn thấy rõ"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "Warm indoor tungsten light",
+            "You need soft pastel colour or very gentle contrast"
+          ],
+          "vi": [
+            "Không gian trong nhà với đèn tungsten ấm",
+            "Khi cần màu pastel hoặc tương phản rất dịu"
+          ]
+        },
+        "usageTip": {
+          "en": "Expose for the sky and keep foliage detail; compare grain at final export size, not only while zoomed in.",
+          "vi": "Ưu tiên giữ chi tiết bầu trời và tán lá; đánh giá grain ở kích thước xuất ảnh cuối, không chỉ khi phóng lớn."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 55,
+          "travel": 95,
+          "portrait": 45,
+          "party": 45,
+          "night": 20,
+          "still_life": 65
+        },
+        "lighting": {
+          "bright_sunlight": 95,
+          "soft_daylight": 80,
+          "golden_hour": 55,
+          "overcast": 70,
+          "window_light": 45,
+          "indoor_warm": 20,
+          "low_light": 15
+        },
+        "mood": {
+          "warm": 15,
+          "soft": 35,
+          "vivid": 90,
+          "natural": 65,
+          "cinematic": 75,
+          "experimental": 55
+        },
+        "character": {
+          "warm": 15,
+          "cool": 95,
+          "neutral": 45
+        }
+      },
+      "palette": {
+        "top": "#78C9E8",
+        "mid": "#247F83",
+        "bottom": "#123F3C",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "golden-beach",
+        "sunlit-street",
+        "green-street",
+        "sea-sunset"
+      ]
+    },
+    "spectrum-100": {
+      "id": "spectrum-100",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Spectrum 100",
+        "vi": "Spectrum 100"
+      },
+      "iso": 100,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 15,
+      "code": "SPC",
+      "characterLine": {
+        "en": "Vivid reds, deep blues, olive greens",
+        "vi": "Đỏ rực, xanh lam sâu, xanh lá ngả olive"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "vividReds",
+          "deepBlues",
+          "oliveGreens",
+          "fineGrain",
+          "highColorSeparation"
+        ]
+      },
+      "editorial": {
+        "tagline": {
+          "en": "Bold colour separation on a fine-grain daylight roll",
+          "vi": "Tách màu mạnh trên cuộn daylight grain mịn"
+        },
+        "whenToUse": {
+          "en": [
+            "Strong daylight with colourful subjects",
+            "Scenes with red details, blue sky and layered green foliage"
+          ],
+          "vi": [
+            "Ánh sáng ban ngày rõ với chủ thể nhiều màu",
+            "Cảnh có chi tiết đỏ, trời xanh và nhiều lớp cây xanh"
+          ]
+        },
+        "bestFor": {
+          "en": [
+            "Travel and architecture",
+            "Flowers, markets and colourful street scenes",
+            "Landscapes with blue sky and foliage"
+          ],
+          "vi": [
+            "Du lịch và kiến trúc",
+            "Hoa, khu chợ và đường phố nhiều màu",
+            "Phong cảnh có trời xanh và cây lá"
+          ]
+        },
+        "bestLighting": {
+          "en": [
+            "Bright daylight",
+            "Open shade"
+          ],
+          "vi": [
+            "Nắng ban ngày",
+            "Bóng râm ngoài trời"
+          ]
+        },
+        "whyItWorks": {
+          "en": "Strong but controlled colour separation gives reds and blues presence while foliage leans olive. Fine grain keeps the image crisp.",
+          "vi": "Khả năng tách màu rõ nhưng có kiểm soát giúp đỏ và xanh lam nổi bật, trong khi cây lá ngả olive. Grain mịn giữ ảnh sắc nét."
+        },
+        "expectedResult": {
+          "en": [
+            "Vivid reds and deep blues",
+            "Olive-leaning greens",
+            "Crisp contrast and very fine grain"
+          ],
+          "vi": [
+            "Đỏ rực và xanh lam sâu",
+            "Xanh lá ngả olive",
+            "Tương phản rõ và grain rất mịn"
+          ]
+        },
+        "avoidWhen": {
+          "en": [
+            "You want muted, pastel colour",
+            "Low-light scenes where a clean, low-grain result is preferred"
+          ],
+          "vi": [
+            "Khi muốn màu trầm hoặc pastel",
+            "Cảnh thiếu sáng cần ảnh sạch, ít grain"
+          ]
+        },
+        "usageTip": {
+          "en": "Watch red-channel highlights and skin saturation; assess foliage and skin together when tuning intensity.",
+          "vi": "Theo dõi highlight ở kênh đỏ và độ bão hòa da; nên đánh giá cây lá và da cùng lúc khi tinh chỉnh intensity."
+        }
+      },
+      "scores": {
+        "scene": {
+          "everyday": 75,
+          "travel": 95,
+          "portrait": 55,
+          "party": 60,
+          "night": 20,
+          "still_life": 90
+        },
+        "lighting": {
+          "bright_sunlight": 95,
+          "soft_daylight": 80,
+          "golden_hour": 65,
+          "overcast": 55,
+          "window_light": 60,
+          "indoor_warm": 35,
+          "low_light": 20
+        },
+        "mood": {
+          "warm": 45,
+          "soft": 20,
+          "vivid": 95,
+          "natural": 65,
+          "cinematic": 75,
+          "experimental": 45
+        },
+        "character": {
+          "warm": 45,
+          "cool": 55,
+          "neutral": 65
+        }
+      },
+      "palette": {
+        "top": "#347DB5",
+        "mid": "#C94F3D",
+        "bottom": "#68743B",
+        "ink": "D"
+      },
+      "sampleScenes": [
+        "red-leaves",
+        "sunlit-street",
+        "golden-beach",
+        "plant-window"
       ]
     }
   }
