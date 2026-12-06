@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "1.0.0",
+  "catalogVersion": "2.0.0",
   "lookOrder": [
     "daybreak",
     "cobalt",
@@ -20,7 +20,9 @@
     "street400",
     "instant",
     "cinemaDay",
-    "m301"
+    "m301",
+    "aquaSplash600",
+    "spectrum100"
   ],
   "expectedStockIDs": [
     "rr-sao-mai-200",
@@ -36,7 +38,9 @@
     "rr-den-vang-800t",
     "rr-x3001-200",
     "rr-cobalt-street-400",
-    "m301-400"
+    "m301-400",
+    "aqua-splash-600",
+    "spectrum-100"
   ],
   "looks": {
     "daybreak": {
