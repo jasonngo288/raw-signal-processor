@@ -1723,6 +1723,194 @@
       "minSkinProtection": null,
       "allowsSkinProtection": true,
       "sourceLookId": "coolFade2"
+    },
+    "aquaSplash600": {
+      "id": "aquaSplash600",
+      "summary": "Cool summer scan character: bright cyan-blue skies and water, dense cool-green foliage, held highlights, strong tonal separation and fine but clearly visible colour grain.",
+      "spec": {
+        "temperatureK": 5600,
+        "tint": -2,
+        "black": 0.028,
+        "contrast": 1.08,
+        "pivot": 0.47,
+        "shoulder": 0.84,
+        "white": 0.985,
+        "saturation": 1.08,
+        "highlightDesat": 0.28,
+        "shadowDesat": 0.06,
+        "density": 0.075,
+        "skyHold": 0.78,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 30,
+            "shift": -4,
+            "chroma": 0.98,
+            "lightness": -0.035
+          },
+          {
+            "centre": 52,
+            "width": 28,
+            "shift": -3,
+            "chroma": 1.02,
+            "lightness": -0.005
+          },
+          {
+            "centre": 100,
+            "width": 34,
+            "shift": -7,
+            "chroma": 0.92,
+            "lightness": -0.025
+          },
+          {
+            "centre": 140,
+            "width": 42,
+            "shift": 5,
+            "chroma": 1.12,
+            "lightness": -0.04
+          },
+          {
+            "centre": 205,
+            "width": 34,
+            "shift": -4,
+            "chroma": 1.16,
+            "lightness": -0.025
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -6,
+            "chroma": 1.18,
+            "lightness": -0.035
+          }
+        ],
+        "shadowTint": [
+          -0.012,
+          -0.008
+        ],
+        "highlightTint": [
+          0.002,
+          0.006
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.03,
+        "skinTolerance": 8,
+        "vibrance": 0.035,
+        "vibranceSkin": 0.48
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0,
+        "grainSize": 0.066,
+        "grain": {
+          "cellPx": 2.05,
+          "sigma50": 2.35,
+          "chroma": 0.17
+        },
+        "grainSeed": 1,
+        "halationAmount": 0.045,
+        "halationThreshold": 0.84,
+        "halationRadius": 0.6,
+        "vignette": 0.035,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
+    },
+    "spectrum100": {
+      "id": "spectrum100",
+      "summary": "High-colour-separation daylight scan character: vivid reds, deep blues, olive-leaning greens, firm contrast, smooth highlight rolloff and very fine grain.",
+      "spec": {
+        "temperatureK": 5500,
+        "tint": 2,
+        "black": 0.018,
+        "contrast": 1.12,
+        "pivot": 0.46,
+        "shoulder": 0.82,
+        "white": 0.985,
+        "saturation": 1.18,
+        "highlightDesat": 0.24,
+        "shadowDesat": 0.04,
+        "density": 0.12,
+        "skyHold": 0.72,
+        "bands": [
+          {
+            "centre": 25,
+            "width": 28,
+            "shift": 2,
+            "chroma": 1.22,
+            "lightness": -0.015
+          },
+          {
+            "centre": 52,
+            "width": 28,
+            "shift": -2,
+            "chroma": 1.12,
+            "lightness": -0.005
+          },
+          {
+            "centre": 100,
+            "width": 34,
+            "shift": -5,
+            "chroma": 1.08,
+            "lightness": -0.015
+          },
+          {
+            "centre": 140,
+            "width": 40,
+            "shift": -7,
+            "chroma": 1.08,
+            "lightness": -0.025
+          },
+          {
+            "centre": 205,
+            "width": 34,
+            "shift": -2,
+            "chroma": 1.24,
+            "lightness": -0.025
+          },
+          {
+            "centre": 255,
+            "width": 40,
+            "shift": -3,
+            "chroma": 1.12,
+            "lightness": -0.025
+          }
+        ],
+        "shadowTint": [
+          -0.004,
+          -0.003
+        ],
+        "highlightTint": [
+          0.003,
+          0.002
+        ],
+        "monoWeights": null,
+        "allowsClip": false,
+        "neutralDrift": 0.035,
+        "skinTolerance": 8,
+        "vibrance": 0.04,
+        "vibranceSkin": 0.5
+      },
+      "intensity": 0.9,
+      "finish": {
+        "grainAmount": 0,
+        "grainSize": 0.05,
+        "grain": {
+          "cellPx": 2,
+          "sigma50": 1.05,
+          "chroma": 0.12
+        },
+        "grainSeed": 1,
+        "halationAmount": 0.025,
+        "halationThreshold": 0.84,
+        "halationRadius": 0.55,
+        "vignette": 0.025,
+        "lightLeak": null
+      },
+      "minSkinProtection": null,
+      "allowsSkinProtection": true
     }
   },
   "stockBindings": {
@@ -1928,6 +2116,64 @@
         "cameraMatch": 0.45,
         "headroomEV": 1,
         "sampleBiasOffset": -0.4
+      }
+    },
+    "aqua-splash-600": {
+      "lookId": "aquaSplash600",
+      "arguments": {
+        "stockId": "aqua-splash-600",
+        "intensity": 1,
+        "iso": 600,
+        "grain": {
+          "profile": {
+            "cellPx": 2.05,
+            "sigma50": 2.35,
+            "chroma": 0.17
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.045,
+          "threshold": 0.84,
+          "radius": 0.6
+        },
+        "vignette": 0.035
+      },
+      "render": {
+        "exposureBias": 0.1,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.4,
+        "headroomEV": 0.9,
+        "sampleBiasOffset": -0.4
+      }
+    },
+    "spectrum-100": {
+      "lookId": "spectrum100",
+      "arguments": {
+        "stockId": "spectrum-100",
+        "intensity": 1,
+        "iso": 100,
+        "grain": {
+          "profile": {
+            "cellPx": 2,
+            "sigma50": 1.05,
+            "chroma": 0.12
+          }
+        },
+        "develop": "auto",
+        "halation": {
+          "amount": 0.025,
+          "threshold": 0.84,
+          "radius": 0.55
+        },
+        "vignette": 0.025
+      },
+      "render": {
+        "exposureBias": 0.15,
+        "highlightRecovery": 1,
+        "cameraMatch": 0.35,
+        "headroomEV": 0.8,
+        "sampleBiasOffset": -0.45
       }
     }
   },
@@ -2140,5 +2386,6 @@
         "cameraMatch": 0.5
       }
     }
-  }
+  },
+  "catalogRevision": 35
 }
