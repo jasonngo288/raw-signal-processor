@@ -1494,3 +1494,10 @@ Defaults differ per model (sharpness, contrast, NR, shadowBias) → must be stor
 - **Includes:** scene selection, required elements/props, composition, palette, time-of-day/light, capture checklist, rejection criteria, shooting schedule, metadata/manifest, RSP comparison protocol and preview export guidance.
 - **Evidence:** document committed on `codex_master_look`; repository file read-back pending.
 - **Unverified:** no photography has been captured; source licensing/releases, RAW compatibility and rendered contact sheets remain pending.
+
+## 2026-12-08 — Film Color Lab agent system foundation
+- **What:** added Film Color Director, specialist profiles for film-stock research, color science, look design and skin rendering; shared skill/knowledge/workflow; LookSpec proposal and audit-report schemas; rollout pilot task.
+- **Why:** establish evidence-driven MORO/RSP film work while reusing existing photography-film-lab, raw-core-engineer, bench-qa, tone-mapping-expert and pipeline-tech-lead roles.
+- **Architecture alignment:** current repository rules remain authoritative. Agents must inspect live source and must not replace the documented OKLab-to-33³ look path with a proposed 65³ Display-P3 LUT. Skin design docs remain provisional until verified in source/tests.
+- **Evidence:** read current AGENTS.md, orchestration README, existing agent profiles, docs/METRICS.md and docs/SKIN_TONE_RENDERING_DESIGN.md; branch created from codex_master_look.
+- **Unverified:** local agent invocation, representative schema validation, pilot research, GitHub Actions CI, build/render/device validation. No production Swift or catalog values changed.

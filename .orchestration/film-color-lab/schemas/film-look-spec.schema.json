@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RSP Film Look Spec Proposal",
+  "description": "Evidence-linked proposal envelope. Embedded lookSpec must conform to the current RSP source schema; this does not redefine production LookSpec.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "status", "identity", "evidence", "designIntent", "lookSpec"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "status": {"enum": ["research", "proposal", "approved", "implemented", "audited", "rejected"]},
+    "identity": {
+      "type": "object",
+      "required": ["displayName", "inspirationType"],
+      "properties": {
+        "displayName": {"type": "string", "minLength": 1},
+        "inspirationType": {"enum": ["specific-film-stock", "film-era-or-family", "original-creative-look"]},
+        "targetStockIds": {"type": "array", "items": {"type": "string"}},
+        "lookId": {"type": "string"},
+        "summary": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["claim", "grade", "source"],
+        "properties": {
+          "claim": {"type": "string"},
+          "grade": {"enum": ["A", "B", "C", "D", "E"]},
+          "source": {"type": "string"},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "designIntent": {
+      "type": "object",
+      "required": ["scenes", "skin", "neutrals", "tone"],
+      "properties": {
+        "scenes": {"type": "array", "items": {"type": "string"}},
+        "skin": {"type": "string"},
+        "neutrals": {"type": "string"},
+        "tone": {"type": "string"},
+        "warmColors": {"type": "string"},
+        "greens": {"type": "string"},
+        "cyansAndBlues": {"type": "string"},
+        "shadows": {"type": "string"},
+        "highlights": {"type": "string"},
+        "knownWeaknesses": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "lookSpec": {"type": "object", "description": "Exact object matching the live LookSpec implementation.", "additionalProperties": true},
+    "mapping": {
+      "type": "object", "properties": {
+        "stockId": {"type": "string"},
+        "lookId": {"type": "string"},
+        "mappingStatus": {"enum": ["proposed", "approved", "pending", "retired"]}
+      },
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": "object", "properties": {
+        "approvedBy": {"type": "string"},
+        "approvedAt": {"type": "string", "format": "date-time"},
+        "decisionRecord": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

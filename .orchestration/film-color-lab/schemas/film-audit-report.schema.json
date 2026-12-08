@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RSP Film Audit Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "subject", "decision", "evidence", "validation", "findings", "unverified"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "subject": {
+      "type": "object", "required": ["stockIds", "lookIds", "branch"],
+      "properties": {
+        "stockIds": {"type": "array", "items": {"type": "string"}},
+        "lookIds": {"type": "array", "items": {"type": "string"}},
+        "branch": {"type": "string"},
+        "commit": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "decision": {"enum": ["PASS", "REWORK", "REJECT"]},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["claim", "grade", "source"],
+        "properties": {
+          "claim": {"type": "string"},
+          "grade": {"enum": ["A", "B", "C", "D", "E"]},
+          "source": {"type": "string"},
+          "limitations": {"type": "string"}
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["build", "tests", "rendered", "visualReview", "bench", "ci", "device"],
+      "properties": {
+        "build": {"$ref": "#/$defs/status"},
+        "tests": {"$ref": "#/$defs/status"},
+        "rendered": {"$ref": "#/$defs/status"},
+        "visualReview": {"$ref": "#/$defs/status"},
+        "bench": {"$ref": "#/$defs/status"},
+        "ci": {"$ref": "#/$defs/status"},
+        "device": {"$ref": "#/$defs/status"},
+        "commands": {"type": "array", "items": {"type": "string"}},
+        "artifacts": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "findings": {"type": "array", "items": {"type": "string"}},
+    "metrics": {"type": "object", "additionalProperties": true},
+    "regressions": {"type": "array", "items": {"type": "string"}},
+    "unverified": {"type": "array", "items": {"type": "string"}},
+    "nextOwner": {"type": "string"}
+  },
+  "$defs": {
+    "status": {
+      "type": "object", "required": ["state"],
+      "properties": {
+        "state": {"enum": ["PASS", "FAIL", "NOT_RUN", "UNVERIFIED", "BLOCKED"]},
+        "details": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}
