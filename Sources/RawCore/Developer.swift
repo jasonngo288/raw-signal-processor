@@ -962,6 +962,19 @@ public final class Developer: @unchecked Sendable {
                 }
             }
         }
+        // Optional second-stage skin colour correction. The existing skinProtection above remains the
+        // person-level look hold; this pass is narrower (person mask × Lab skin confidence) and is OFF by default.
+        if st.skinToneRender == true, looked, !noProtection {
+            if let personMask = base.personMask {
+                let skinStockName = st.stock ?? stock?.name ?? st.look ?? ""
+                image = SkinToneRender.process(baseRender: image, personMask: personMask, stockName: skinStockName)
+                out.recipe.decisions.append("[skinToneRender] Lab-gated skin correction enabled for \(skinStockName.isEmpty ? "default" : skinStockName)")
+            } else {
+                out.recipe.decisions.append("[skinToneRender] requested but no Vision person mask is available; skipped")
+            }
+        } else if st.skinToneRender == true, noProtection {
+            out.recipe.decisions.append("[skinToneRender] skipped: applied look is monochrome or stock disallows skin protection")
+        }
         let finish = try st.resolvedStage2Finish()
         if let sigma = st.rawBenchGrainSigma50Override {
             out.recipe.decisions.append(String(format: "[RawBench] stage-2 grain sigma50 override %.2f; stock cell/curve/chroma/seed retained", sigma))
