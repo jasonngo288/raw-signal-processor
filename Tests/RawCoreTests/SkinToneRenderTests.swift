@@ -20,7 +20,7 @@ final class SkinToneRenderTests: XCTestCase {
 
     func testEveryBuiltInRollStockHasAnExplicitSkinProfile() {
         for stock in RollStocks.all {
-            XCTAssertNotNil(SkinToneRender.stockDefaults[stock.id], "Missing skin profile for \\(stock.id)")
+            XCTAssertNotNil(SkinToneRender.stockDefaults[stock.id], "Missing skin profile for \(stock.id)")
         }
     }
 
