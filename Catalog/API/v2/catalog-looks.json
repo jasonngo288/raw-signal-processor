@@ -1079,7 +1079,7 @@
     },
     "violet": {
       "id": "violet",
-      "summary": "Intentional purple shift: foliage and yellow-greens turn plum and violet while luminance and skin hold.",
+      "summary": "Intentional plum-violet foliage shift with a broader, smoother hue transition; luminance and skin remain protected.",
       "spec": {
         "temperatureK": 5500,
         "tint": 2,
@@ -1110,7 +1110,7 @@
           },
           {
             "centre": 135,
-            "width": 60,
+            "width": 90,
             "shift": 175,
             "chroma": 1,
             "lightness": -0.02
@@ -1682,10 +1682,10 @@
         "allowsClip": false,
         "neutralDrift": 0.02,
         "skinTolerance": 8,
-        "vibrance": 0.10,
+        "vibrance": 0.1,
         "vibranceSkin": 0.5
       },
-      "intensity": 1.0,
+      "intensity": 1,
       "finish": {
         "grainAmount": 0.45,
         "grainSize": 0.09,
@@ -1695,9 +1695,9 @@
           "chroma": 0.2
         },
         "grainSeed": 1,
-        "halationAmount": 0.10,
+        "halationAmount": 0.1,
         "halationThreshold": 0.85,
-        "halationRadius": 0.70,
+        "halationRadius": 0.7,
         "vignette": 0.06,
         "lightLeak": null
       },
@@ -1913,7 +1913,7 @@
         "lightLeak": null
       },
       "id": "deepBlue",
-      "intensity": 1.0,
+      "intensity": 1,
       "minSkinProtection": null,
       "skinProfileApproved": null,
       "sourceLookId": "daybreak2",
@@ -1999,5 +1999,5 @@
       "summary": "deepBlue cool daylight 400 colour: cool blue daylight balance, blue-shifted shadows and highlights, deep cyan/blue bands, held cinema highlights with halation, fine grain"
     }
   },
-  "catalogRevision": 36
+  "catalogRevision": 37
 }
