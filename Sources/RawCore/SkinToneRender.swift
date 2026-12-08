@@ -136,8 +136,8 @@ public enum SkinToneRender {
                                      lumaRange: (Double, Double)) -> CIImage? {
         let e = image.extent
         let scale = min(1, Double(analysisLongEdge) / Double(max(e.width, e.height)))
-        let w = max(1, Int((e.width * scale).rounded()))
-        let h = max(1, Int((e.height * scale).rounded()))
+        let w = max(1, Int((Double(e.width) * scale).rounded()))
+        let h = max(1, Int((Double(e.height) * scale).rounded()))
         let bounds = CGRect(x: 0, y: 0, width: w, height: h)
         let sx = CGFloat(w) / e.width, sy = CGFloat(h) / e.height
 
@@ -233,7 +233,7 @@ public enum SkinToneRender {
             rgba[i] = Float(rgb.0); rgba[i + 1] = Float(rgb.1)
             rgba[i + 2] = Float(rgb.2); rgba[i + 3] = 1
         } } }
-        let data = rgba.withUnsafeBufferPointer { Data(buffer: $0) }
+        let data = rgba.withUnsafeBytes { Data($0) }
         cacheLock.lock()
         cubeCache[key] = data
         if cubeCache.count > 24, let first = cubeCache.keys.first { cubeCache.removeValue(forKey: first) }
