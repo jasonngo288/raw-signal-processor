@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 38,
+  "catalogRevision": 39,
   "stocks": {
     "rr-daybreak-200": {
       "id": "rr-daybreak-200",
@@ -172,7 +172,7 @@
     },
     "rr-cobalt-400": {
       "id": "rr-cobalt-400",
-      "revision": 1,
+      "revision": 2,
       "status": "available",
       "name": {
         "en": "Cobalt 400",
@@ -184,8 +184,8 @@
       "order": 2,
       "code": "COB",
       "characterLine": {
-        "en": "Cool city color",
-        "vi": "Màu phố lạnh"
+        "en": "Silver-cool blues for city daylight",
+        "vi": "Xanh lam ánh bạc cho phố ban ngày"
       },
       "personality": {
         "temperature": "cool",
@@ -195,13 +195,15 @@
         "skin": "medium",
         "characteristics": [
           "coolBlues",
-          "heldHighlights"
+          "heldHighlights",
+          "silverWhites",
+          "restrainedFoliage"
         ]
       },
       "editorial": {
         "tagline": {
-          "en": "Cool color for city daylight",
-          "vi": "Màu lạnh cho phố ban ngày"
+          "en": "Silver-clean cool blues for city daylight",
+          "vi": "Xanh lạnh ánh bạc, sạch cho phố ban ngày"
         },
         "whenToUse": {
           "en": [
@@ -236,19 +238,19 @@
           ]
         },
         "whyItWorks": {
-          "en": "A cool color-negative palette gives blue and cyan scenes more depth while keeping highlights clean and grain controlled.",
-          "vi": "Bảng màu âm bản lạnh giúp cảnh xanh dương và xanh lam có chiều sâu hơn, trong khi vùng sáng vẫn sạch và hạt được kiểm soát."
+          "en": "Cool blue and cyan separation, restrained foliage and held highlights give concrete, sky and water a clean silver-cool character.",
+          "vi": "Tách xanh dương và cyan, tiết chế tán lá và giữ vùng sáng giúp bê tông, bầu trời và mặt nước có chất lạnh ánh bạc sạch."
         },
         "expectedResult": {
           "en": [
-            "Deep blue and cyan tones",
-            "Clean silver-toned highlights",
-            "Controlled grain with firm shadows"
+            "Silver-clean whites",
+            "Dense cobalt and cyan-blue",
+            "Restrained foliage and controlled highlights"
           ],
           "vi": [
-            "Tông xanh dương và xanh lam đậm",
-            "Vùng sáng sạch, ánh bạc",
-            "Hạt được kiểm soát, vùng tối chắc"
+            "Vùng trắng sạch ánh bạc",
+            "Xanh cobalt và cyan-blue có chiều sâu",
+            "Tán lá tiết chế và vùng sáng được kiểm soát"
           ]
         },
         "avoidWhen": {
@@ -511,7 +513,7 @@
     },
     "rr-citrus-100": {
       "id": "rr-citrus-100",
-      "revision": 1,
+      "revision": 2,
       "status": "available",
       "name": {
         "en": "Citrus 100",
@@ -523,8 +525,8 @@
       "order": 4,
       "code": "CTR",
       "characterLine": {
-        "en": "Bright clean whites",
-        "vi": "Trắng sáng, sạch"
+        "en": "Tropical lime, golden sand and vivid daylight",
+        "vi": "Xanh chanh nhiệt đới, cát vàng và daylight rực rỡ"
       },
       "personality": {
         "temperature": "warm",
@@ -533,14 +535,16 @@
         "grain": "fine",
         "skin": "medium",
         "characteristics": [
-          "cleanWhites",
-          "goldenHighlights"
+          "limeFoliage",
+          "goldenSand",
+          "tropicalBlues",
+          "cleanWhites"
         ]
       },
       "editorial": {
         "tagline": {
-          "en": "Sunny days, clean and rich",
-          "vi": "Ngày nắng, sạch và đậm màu"
+          "en": "Tropical lime and golden daylight color",
+          "vi": "Màu daylight nhiệt đới với xanh chanh và vàng nắng"
         },
         "whenToUse": {
           "en": [
@@ -575,19 +579,19 @@
           ]
         },
         "whyItWorks": {
-          "en": "Rich color, clean whites and light grain suit strong light and wide, open scenes.",
-          "vi": "Màu đậm, vùng trắng sạch và hạt nhẹ hợp với ánh sáng mạnh và cảnh rộng, thoáng."
+          "en": "High saturation and strong contrast push lime foliage, golden sand and vivid daylight blues; clean whites keep the frame bright rather than dense like a slide scan.",
+          "vi": "Độ bão hòa cao và tương phản mạnh đẩy xanh chanh, cát vàng và xanh daylight; vùng trắng sạch giữ khung hình sáng thay vì dày màu như ảnh scan slide."
         },
         "expectedResult": {
           "en": [
-            "Bright, saturated color",
-            "Clean whites",
-            "Light grain and deep blacks"
+            "Zesty lime foliage and golden sand",
+            "Vivid daylight blues",
+            "Bright clean whites and deep blacks"
           ],
           "vi": [
-            "Màu tươi, bão hòa",
-            "Vùng trắng sạch",
-            "Hạt nhẹ và vùng đen sâu"
+            "Tán lá xanh chanh và cát vàng",
+            "Xanh daylight rực rỡ",
+            "Vùng trắng sáng sạch và vùng đen sâu"
           ]
         },
         "avoidWhen": {
@@ -1026,7 +1030,7 @@
     },
     "rr-chrome-archive-64": {
       "id": "rr-chrome-archive-64",
-      "revision": 1,
+      "revision": 2,
       "status": "available",
       "name": {
         "en": "Chrome Archive 64",
@@ -1038,21 +1042,26 @@
       "order": 7,
       "code": "CHR",
       "characterLine": {
-        "en": "Dense slide color",
-        "vi": "Màu slide đậm"
+        "en": "Dense slide color with brick reds and deep blues",
+        "vi": "Màu slide đậm với đỏ gạch và xanh lam sâu"
       },
       "personality": {
         "temperature": "warm",
         "saturation": "high",
         "contrast": "high",
-        "grain": "fine",
+        "grain": "medium",
         "skin": "medium",
-        "characteristics": []
+        "characteristics": [
+          "brickReds",
+          "denseSlideColor",
+          "deepBlues",
+          "firmBlacks"
+        ]
       },
       "editorial": {
         "tagline": {
-          "en": "Dense color, documentary feel",
-          "vi": "Màu đậm, chất tư liệu"
+          "en": "Dense slide color: brick reds and deep blues",
+          "vi": "Màu slide dày: đỏ gạch và xanh lam sâu"
         },
         "whenToUse": {
           "en": [
@@ -1087,19 +1096,19 @@
           ]
         },
         "whyItWorks": {
-          "en": "Dense reds, golden yellows and deep blue with firm contrast give frames a slide-film weight without neon color.",
-          "vi": "Đỏ đậm, vàng ánh vàng và xanh dương sâu cùng độ tương phản chắc mang lại độ nặng của phim slide mà không rực kiểu neon."
+          "en": "A denser tonal foundation and fine but visible grain emphasize brick reds, warm yellow and deep blue, creating a documentary slide character rather than Citrus's bright tropical negative feel.",
+          "vi": "Nền tông màu dày cùng grain mịn nhưng hiện diện nhấn mạnh đỏ gạch, vàng ấm và xanh lam sâu, tạo chất slide tư liệu thay vì cảm giác âm bản nhiệt đới sáng của Citrus."
         },
         "expectedResult": {
           "en": [
-            "Brick reds and warm yellows",
-            "Deep, dense blues",
-            "Firm blacks and very fine grain"
+            "Brick reds and warm yellow",
+            "Dense deep blues",
+            "Firm blacks and fine visible grain"
           ],
           "vi": [
             "Đỏ gạch và vàng ấm",
-            "Xanh dương sâu, đậm",
-            "Vùng đen chắc và hạt rất mịn"
+            "Xanh lam sâu, dày màu",
+            "Vùng đen chắc và grain mịn nhìn thấy"
           ]
         },
         "avoidWhen": {
@@ -1183,7 +1192,7 @@
     },
     "rr-porcelain-160": {
       "id": "rr-porcelain-160",
-      "revision": 1,
+      "revision": 2,
       "status": "available",
       "name": {
         "en": "Porcelain 160",
@@ -1195,8 +1204,8 @@
       "order": 8,
       "code": "PRC",
       "characterLine": {
-        "en": "Clean, creamy skin",
-        "vi": "Da sạch, mịn kem"
+        "en": "Portrait-first skin and creamy highlights",
+        "vi": "Ưu tiên chân dung, da tự nhiên và vùng sáng mịn kem"
       },
       "personality": {
         "temperature": "neutral",
@@ -1205,13 +1214,16 @@
         "grain": "fine",
         "skin": "good",
         "characteristics": [
-          "softHighlights"
+          "portraitSkin",
+          "creamyHighlights",
+          "neutralWhites",
+          "softTonalTransitions"
         ]
       },
       "editorial": {
         "tagline": {
-          "en": "Clean color, creamy highlights",
-          "vi": "Màu sạch, vùng sáng mịn kem"
+          "en": "Portrait-first natural skin and creamy highlights",
+          "vi": "Ưu tiên chân dung, da tự nhiên và vùng sáng mịn kem"
         },
         "whenToUse": {
           "en": [
@@ -1246,19 +1258,19 @@
           ]
         },
         "whyItWorks": {
-          "en": "Restrained saturation, gentle contrast and a soft highlight roll-off keep skin natural and whites creamy.",
-          "vi": "Độ bão hòa tiết chế, tương phản nhẹ và vùng sáng chuyển mềm giữ da tự nhiên và vùng trắng mịn kem."
+          "en": "A softer contrast curve, restrained saturation and no dedicated sky hold prioritize skin transitions, creamy whites and clean portrait tones.",
+          "vi": "Đường tương phản mềm, bão hòa tiết chế và không ưu tiên giữ trời giúp tập trung vào chuyển sắc da, vùng trắng mịn kem và tông chân dung sạch."
         },
         "expectedResult": {
           "en": [
-            "Natural, non-orange skin",
-            "Creamy, controlled highlights",
-            "Smooth tones with fine grain"
+            "Natural skin with gentle transitions",
+            "Creamy whites and soft highlights",
+            "Low-contrast, fine-grain finish"
           ],
           "vi": [
-            "Da tự nhiên, không ngả cam",
-            "Vùng sáng mịn kem, được kiểm soát",
-            "Tông mượt với hạt mịn"
+            "Da tự nhiên với chuyển sắc nhẹ",
+            "Vùng trắng mịn kem và highlight mềm",
+            "Lớp hoàn thiện tương phản thấp, grain mịn"
           ]
         },
         "avoidWhen": {
@@ -1658,7 +1670,7 @@
     },
     "rr-prime-slide-100": {
       "id": "rr-prime-slide-100",
-      "revision": 1,
+      "revision": 2,
       "status": "available",
       "name": {
         "en": "Prime Slide 100",
@@ -1670,8 +1682,8 @@
       "order": 11,
       "code": "PSL",
       "characterLine": {
-        "en": "Strong primaries",
-        "vi": "Màu cơ bản mạnh"
+        "en": "Clean slide primaries and held blue skies",
+        "vi": "Màu cơ bản slide sạch và bầu trời xanh được giữ"
       },
       "personality": {
         "temperature": "neutral",
@@ -1680,13 +1692,16 @@
         "grain": "fine",
         "skin": "medium",
         "characteristics": [
-          "cleanWhites"
+          "cleanWhites",
+          "heldBlueSky",
+          "controlledRedYellow",
+          "crispPrimaries"
         ]
       },
       "editorial": {
         "tagline": {
-          "en": "Strong blue sky, controlled primaries",
-          "vi": "Trời xanh đậm, màu cơ bản được kiểm soát"
+          "en": "Clean slide primaries with a strong blue sky",
+          "vi": "Màu cơ bản slide sạch cùng bầu trời xanh mạnh"
         },
         "whenToUse": {
           "en": [
@@ -1721,19 +1736,19 @@
           ]
         },
         "whyItWorks": {
-          "en": "Rich primaries, a held blue sky and firm contrast keep red and yellow vivid but controlled, with clean separation.",
-          "vi": "Màu cơ bản đậm, bầu trời xanh được giữ vững và độ tương phản chắc giữ đỏ và vàng sống động nhưng có kiểm soát, tách màu rõ ràng."
+          "en": "A firmer contrast curve and stronger sky retention prioritize a clean blue sky and controlled red-yellow primaries with a crisp slide-like finish.",
+          "vi": "Đường tương phản chắc và khả năng giữ trời cao ưu tiên bầu trời xanh sạch cùng màu đỏ-vàng có kiểm soát, tạo lớp hoàn thiện sắc nét kiểu slide."
         },
         "expectedResult": {
           "en": [
-            "Deep, strong blue sky",
-            "Vivid but controlled reds and yellows",
-            "Firm contrast and very fine grain"
+            "Strong clean blue sky",
+            "Controlled red and yellow primaries",
+            "Crisp contrast and fine grain"
           ],
           "vi": [
-            "Trời xanh đậm, mạnh",
-            "Đỏ và vàng sống động nhưng có kiểm soát",
-            "Tương phản chắc và hạt rất mịn"
+            "Bầu trời xanh sạch, mạnh",
+            "Màu cơ bản đỏ và vàng có kiểm soát",
+            "Tương phản sắc nét và grain mịn"
           ]
         },
         "avoidWhen": {
@@ -1975,7 +1990,7 @@
     },
     "rr-violet-200": {
       "id": "rr-violet-200",
-      "revision": 1,
+      "revision": 2,
       "status": "available",
       "name": {
         "en": "Violet 200",
@@ -1987,8 +2002,8 @@
       "order": 13,
       "code": "VLT",
       "characterLine": {
-        "en": "Purple foliage shift",
-        "vi": "Lá chuyển sang tím"
+        "en": "Smooth plum-violet foliage transformation",
+        "vi": "Chuyển sắc tán lá mận tím mượt"
       },
       "personality": {
         "temperature": "neutral",
@@ -1996,12 +2011,17 @@
         "contrast": "medium",
         "grain": "medium",
         "skin": "medium",
-        "characteristics": []
+        "characteristics": [
+          "purpleFoliageShift",
+          "plumVioletGreens",
+          "wideHueTransition",
+          "skinProtected"
+        ]
       },
       "editorial": {
         "tagline": {
-          "en": "Foliage turns purple",
-          "vi": "Tán lá chuyển sang tím"
+          "en": "Plum-violet foliage with a smoother color transition",
+          "vi": "Tán lá mận tím với chuyển sắc màu mượt hơn"
         },
         "whenToUse": {
           "en": [
@@ -2036,19 +2056,19 @@
           ]
         },
         "whyItWorks": {
-          "en": "Greens and yellow-greens shift toward plum and violet while brightness and skin hold, so structure stays believable.",
-          "vi": "Xanh lá và vàng lục chuyển sang mận và tím trong khi độ sáng và màu da được giữ, nên cấu trúc vẫn đáng tin."
+          "en": "A broad foliage hue band moves greens toward plum and violet more gradually, helping reduce abrupt hue transitions while leaving skin and luminance behavior intact.",
+          "vi": "Dải hue tán lá rộng chuyển xanh lá sang mận và tím từ từ hơn, giúp giảm chuyển hue đột ngột trong khi giữ nguyên cách xử lý da và độ sáng."
         },
         "expectedResult": {
           "en": [
-            "Purple and magenta foliage",
-            "Natural-looking skin",
-            "Medium grain with normal contrast"
+            "Plum and violet foliage",
+            "Smoother transitions across green hues",
+            "Skin and luminance remain the visual anchor"
           ],
           "vi": [
-            "Tán lá tím và hồng tím",
-            "Da trông tự nhiên",
-            "Hạt vừa với độ tương phản bình thường"
+            "Tán lá màu mận và tím",
+            "Chuyển sắc mượt hơn giữa các sắc xanh lá",
+            "Da và độ sáng vẫn là điểm neo thị giác"
           ]
         },
         "avoidWhen": {
@@ -2446,7 +2466,7 @@
     },
     "rr-street-400": {
       "id": "rr-street-400",
-      "revision": 1,
+      "revision": 2,
       "status": "available",
       "name": {
         "en": "Street 400",
@@ -2458,23 +2478,26 @@
       "order": 16,
       "code": "STR",
       "characterLine": {
-        "en": "Urban cyan-green",
-        "vi": "Xanh lục lam đô thị"
+        "en": "Cyan-green shadows and red street accents",
+        "vi": "Bóng cyan-green và điểm nhấn đỏ đô thị"
       },
       "personality": {
         "temperature": "cool",
         "saturation": "medium",
         "contrast": "medium",
-        "grain": "medium",
+        "grain": "pronounced",
         "skin": "medium",
         "characteristics": [
-          "tealShadows"
+          "tealShadows",
+          "cyanGreenMidtones",
+          "redAccents",
+          "documentaryGrain"
         ]
       },
       "editorial": {
         "tagline": {
-          "en": "City color with cool shadows",
-          "vi": "Màu phố với bóng lạnh"
+          "en": "Urban cyan-green shadows with red accents",
+          "vi": "Bóng cyan-green đô thị cùng điểm nhấn đỏ"
         },
         "whenToUse": {
           "en": [
@@ -2509,19 +2532,19 @@
           ]
         },
         "whyItWorks": {
-          "en": "A cyan-green lean, cool shadows and distinct reds give street scenes a consumer color-negative character.",
-          "vi": "Sắc ngả lục lam, bóng lạnh và màu đỏ rõ nét mang lại cho cảnh phố chất âm bản màu phổ thông."
+          "en": "A cyan-green midtone and shadow bias, distinct red accents and a more visible documentary grain separate city scenes from the cleaner blue-forward Cobalt look.",
+          "vi": "Midtone và shadow ngả cyan-green, điểm nhấn đỏ rõ cùng grain tư liệu hiện diện hơn giúp cảnh phố khác chất xanh sạch, thiên blue của Cobalt."
         },
         "expectedResult": {
           "en": [
-            "Cyan-green lean",
-            "Cool shadows with sharp red accents",
-            "Visible grain"
+            "Cyan-green urban shadows",
+            "Distinct red signs, cars or clothing",
+            "More visible documentary texture"
           ],
           "vi": [
-            "Sắc ngả lục lam",
-            "Bóng lạnh với điểm nhấn đỏ sắc nét",
-            "Hạt thấy rõ"
+            "Bóng đô thị ngả cyan-green",
+            "Biển hiệu, xe hoặc trang phục đỏ nổi bật",
+            "Kết cấu grain tư liệu hiện rõ hơn"
           ]
         },
         "avoidWhen": {
@@ -2764,7 +2787,7 @@
     },
     "rr-cinema-day-250": {
       "id": "rr-cinema-day-250",
-      "revision": 1,
+      "revision": 2,
       "status": "available",
       "name": {
         "en": "Cinema Day 250",
@@ -2776,8 +2799,8 @@
       "order": 18,
       "code": "CND",
       "characterLine": {
-        "en": "Neutral daylight cinema",
-        "vi": "Điện ảnh ngày trung tính"
+        "en": "Neutral daylight cinema with held blue skies",
+        "vi": "Daylight điện ảnh trung tính, giữ bầu trời xanh"
       },
       "personality": {
         "temperature": "neutral",
@@ -2786,13 +2809,16 @@
         "grain": "medium",
         "skin": "good",
         "characteristics": [
-          "softHighlights"
+          "cinematicDaylight",
+          "heldBlueSky",
+          "neutralSkin",
+          "warmHighlightBias"
         ]
       },
       "editorial": {
         "tagline": {
-          "en": "Daylight with a cinema feel",
-          "vi": "Ban ngày với chất điện ảnh"
+          "en": "Neutral cinematic daylight with a held blue sky",
+          "vi": "Daylight điện ảnh trung tính, giữ bầu trời xanh"
         },
         "whenToUse": {
           "en": [
@@ -2827,19 +2853,19 @@
           ]
         },
         "whyItWorks": {
-          "en": "Neutral skin, restrained color, a clean blue and a gentle highlight roll-off give daylight a calm, cinematic balance.",
-          "vi": "Da trung tính, màu tiết chế, xanh dương sạch và vùng sáng chuyển nhẹ mang lại cho ban ngày sự cân bằng điện ảnh, bình thản."
+          "en": "A restrained cinematic palette combines a dedicated sky hold, clean blue separation and warm highlight bias while keeping skin neutral.",
+          "vi": "Bảng màu điện ảnh tiết chế kết hợp giữ bầu trời, tách xanh sạch và bias highlight ấm nhẹ trong khi vẫn giữ da trung tính."
         },
         "expectedResult": {
           "en": [
             "Neutral, natural skin",
-            "Clean blue and restrained color",
-            "Soft highlight roll-off"
+            "Clean blue with held daylight sky",
+            "Warm highlights and gentle cinematic roll-off"
           ],
           "vi": [
             "Da trung tính, tự nhiên",
-            "Xanh dương sạch và màu tiết chế",
-            "Vùng sáng chuyển mềm"
+            "Xanh sạch và bầu trời daylight được giữ",
+            "Highlight ấm nhẹ và roll-off điện ảnh mềm"
           ]
         },
         "avoidWhen": {
@@ -3078,7 +3104,7 @@
           "halation": {
             "amount": 0.08,
             "threshold": 0.85,
-            "radius": 0.70
+            "radius": 0.7
           },
           "vignette": 0.06
         },
@@ -3086,7 +3112,7 @@
           "exposureBias": 0.05,
           "highlightRecovery": 1,
           "cameraMatch": 0.5,
-          "headroomEV": 1.0,
+          "headroomEV": 1,
           "sampleBiasOffset": -0.35
         },
         "minEngine": "0.9.0-sig7"
@@ -3269,7 +3295,7 @@
     },
     "spectrum-100": {
       "id": "spectrum-100",
-      "revision": 1,
+      "revision": 2,
       "status": "available",
       "name": {
         "en": "Spectrum 100",
@@ -3281,8 +3307,8 @@
       "order": 15,
       "code": "SPC",
       "characterLine": {
-        "en": "Vivid reds, deep blues, olive greens",
-        "vi": "Đỏ rực, xanh lam sâu, xanh lá ngả olive"
+        "en": "Vivid reds, deep blues and olive foliage",
+        "vi": "Đỏ rực, xanh lam sâu và tán lá olive"
       },
       "personality": {
         "temperature": "neutral",
@@ -3294,14 +3320,13 @@
           "vividReds",
           "deepBlues",
           "oliveGreens",
-          "fineGrain",
           "highColorSeparation"
         ]
       },
       "editorial": {
         "tagline": {
-          "en": "Bold colour separation on a fine-grain daylight roll",
-          "vi": "Tách màu mạnh trên cuộn daylight grain mịn"
+          "en": "High-separation reds, blues and olive greens",
+          "vi": "Đỏ, xanh lam và xanh olive tách màu rõ"
         },
         "whenToUse": {
           "en": [
@@ -3336,19 +3361,19 @@
           ]
         },
         "whyItWorks": {
-          "en": "Strong but controlled colour separation gives reds and blues presence while foliage leans olive. Fine grain keeps the image crisp.",
-          "vi": "Khả năng tách màu rõ nhưng có kiểm soát giúp đỏ và xanh lam nổi bật, trong khi cây lá ngả olive. Grain mịn giữ ảnh sắc nét."
+          "en": "Hue-selective color separation gives reds and blues stronger identity while shifting foliage toward olive; it is less sky-dominant and more subject-color driven than Prime Slide.",
+          "vi": "Tách màu theo dải hue giúp đỏ và xanh lam có cá tính rõ hơn, đồng thời đẩy tán lá về olive; Look này tập trung màu chủ thể hơn và ít thiên về bầu trời so với Prime Slide."
         },
         "expectedResult": {
           "en": [
             "Vivid reds and deep blues",
-            "Olive-leaning greens",
-            "Crisp contrast and very fine grain"
+            "Olive-leaning foliage",
+            "Strong subject-color separation and fine grain"
           ],
           "vi": [
             "Đỏ rực và xanh lam sâu",
-            "Xanh lá ngả olive",
-            "Tương phản rõ và grain rất mịn"
+            "Tán lá ngả olive",
+            "Màu chủ thể tách biệt rõ và grain mịn"
           ]
         },
         "avoidWhen": {
@@ -3439,180 +3464,180 @@
           "sampleBiasOffset": -0.45
         }
       }
-  },
-  "deep-blue-400": {
-         "id": "deep-blue-400",
-         "revision": 1,
-         "status": "available",
-         "name": {
-          "en": "Deep Blue 400",
-          "vi": "Xanh Biếc 400"
-         },
-         "iso": 400,
-         "tungsten": false,
-         "group": "everyday",
-         "order": 19,
-         "code": "XBI",
-         "characterLine": {
-          "en": "Cool blue daylight",
-          "vi": "Xanh dương lạnh ban ngày"
-         },
-         "personality": {
-          "characteristics": [
-           "coolBlues",
-           "halation",
-           "colorShift"
-          ],
-          "contrast": "medium",
-          "grain": "medium",
-          "saturation": "medium",
-          "skin": "medium",
-          "temperature": "cool"
-         },
-         "editorial": {
-          "tagline": {
-           "en": "The cool-blue daylight roll",
-           "vi": "Cuộn daylight xanh lạnh"
-          },
-          "whenToUse": {
-           "en": [
+    },
+    "deep-blue-400": {
+      "id": "deep-blue-400",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Deep Blue 400",
+        "vi": "Xanh Biếc 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 19,
+      "code": "XBI",
+      "characterLine": {
+        "en": "Cool blue daylight",
+        "vi": "Xanh dương lạnh ban ngày"
+      },
+      "personality": {
+        "characteristics": [
+          "coolBlues",
+          "halation",
+          "colorShift"
+        ],
+        "contrast": "medium",
+        "grain": "medium",
+        "saturation": "medium",
+        "skin": "medium",
+        "temperature": "cool"
+      },
+      "editorial": {
+        "tagline": {
+          "en": "The cool-blue daylight roll",
+          "vi": "Cuộn daylight xanh lạnh"
+        },
+        "whenToUse": {
+          "en": [
             "You want cooler colour with clean contrast",
             "You are shooting streets, sky or water in daylight"
-           ],
-           "vi": [
+          ],
+          "vi": [
             "Bạn muốn màu lạnh hơn với tương phản sạch",
             "Bạn chụp phố, trời hay mặt nước dưới ánh sáng ban ngày"
-           ]
-          },
-          "bestFor": {
-           "en": [
+          ]
+        },
+        "bestFor": {
+          "en": [
             "City streets, concrete, sky and water",
             "Overcast days and open shade",
             "Daylight travel with a cinematic, moody edge"
-           ],
-           "vi": [
+          ],
+          "vi": [
             "Phố thị, bê tông, trời và mặt nước",
             "Ngày nhiều mây và bóng râm mở",
             "Du lịch ban ngày với chất điện ảnh, trầm"
-           ]
-          },
-          "bestLighting": {
-           "en": [
+          ]
+        },
+        "bestLighting": {
+          "en": [
             "Bright sunlight",
             "Overcast daylight",
             "Soft daylight"
-           ],
-           "vi": [
+          ],
+          "vi": [
             "Nắng gắt",
             "Ánh sáng ban ngày nhiều mây",
             "Ánh sáng ban ngày dịu"
-           ]
-          },
-          "whyItWorks": {
-           "en": "A cool daylight balance with blue-shifted shadows and highlights, boosted cyan/blue bands and cinema highlight latitude gives daylight a cold, cinematic depth while keeping grain fine.",
-           "vi": "Cân bằng daylight lạnh với vùng tối và vùng sáng ngả xanh, dải cyan/xanh dương được đẩy cùng latitude vùng sáng của phim điện ảnh mang lại cho ánh sáng ban ngày chiều sâu lạnh, điện ảnh mà vẫn giữ hạt mịn."
-          },
-          "expectedResult": {
-           "en": [
+          ]
+        },
+        "whyItWorks": {
+          "en": "A cool daylight balance with blue-shifted shadows and highlights, boosted cyan/blue bands and cinema highlight latitude gives daylight a cold, cinematic depth while keeping grain fine.",
+          "vi": "Cân bằng daylight lạnh với vùng tối và vùng sáng ngả xanh, dải cyan/xanh dương được đẩy cùng latitude vùng sáng của phim điện ảnh mang lại cho ánh sáng ban ngày chiều sâu lạnh, điện ảnh mà vẫn giữ hạt mịn."
+        },
+        "expectedResult": {
+          "en": [
             "Cool blue daylight tone",
             "Deep blues and cyans, clean held highlights",
             "Fine grain with a soft glow around bright lights"
-           ],
-           "vi": [
+          ],
+          "vi": [
             "Tone daylight xanh lạnh",
             "Xanh dương và cyan sâu, vùng sáng giữ sạch",
             "Hạt mịn với quầng sáng mềm quanh đèn sáng"
-           ]
-          },
-          "avoidWhen": {
-           "en": [
+          ]
+        },
+        "avoidWhen": {
+          "en": [
             "You want warm, golden colour",
             "The scene is mostly skin tones in warm indoor light"
-           ],
-           "vi": [
+          ],
+          "vi": [
             "Bạn muốn màu ấm, vàng",
             "Cảnh chủ yếu là da dưới ánh đèn vàng trong nhà"
-           ]
-          },
-          "usageTip": {
-           "en": "Load it for bright days when you want the cold, cinematic side of daylight; it fights golden hour, so do not expect warm sunsets from it.",
-           "vi": "Nạp cho những ngày nắng khi bạn muốn mặt lạnh, điện ảnh của ánh sáng ban ngày; nó chống lại giờ vàng, nên đừng mong hoàng hôn ấm từ nó."
-          }
-         },
-         "scores": {
-          "character": {
-           "cool": 85,
-           "neutral": 45,
-           "warm": 20
-          },
-          "lighting": {
-           "bright_sunlight": 85,
-           "golden_hour": 50,
-           "indoor_warm": 30,
-           "low_light": 40,
-           "overcast": 80,
-           "soft_daylight": 85,
-           "window_light": 65
-          },
-          "mood": {
-           "cinematic": 70,
-           "experimental": 45,
-           "natural": 65,
-           "soft": 45,
-           "vivid": 55,
-           "warm": 15
-          },
-          "scene": {
-           "everyday": 80,
-           "night": 45,
-           "party": 50,
-           "portrait": 55,
-           "still_life": 60,
-           "travel": 75
-          }
-         },
-         "palette": {
-          "bottom": "#1F3247",
-          "ink": "D",
-          "mid": "#4A6E8F",
-          "top": "#7FA8C9"
-         },
-         "sampleScenes": [
-          "sunlit-street",
-          "green-street",
-          "neon-street",
-          "cafe-window"
-         ],
-         "processing": {
-          "lookId": "deepBlue",
-          "arguments": {
-           "stockId": "deep-blue-400",
-           "intensity": 1,
-           "iso": 400,
-           "grain": {
+          ]
+        },
+        "usageTip": {
+          "en": "Load it for bright days when you want the cold, cinematic side of daylight; it fights golden hour, so do not expect warm sunsets from it.",
+          "vi": "Nạp cho những ngày nắng khi bạn muốn mặt lạnh, điện ảnh của ánh sáng ban ngày; nó chống lại giờ vàng, nên đừng mong hoàng hôn ấm từ nó."
+        }
+      },
+      "scores": {
+        "character": {
+          "cool": 85,
+          "neutral": 45,
+          "warm": 20
+        },
+        "lighting": {
+          "bright_sunlight": 85,
+          "golden_hour": 50,
+          "indoor_warm": 30,
+          "low_light": 40,
+          "overcast": 80,
+          "soft_daylight": 85,
+          "window_light": 65
+        },
+        "mood": {
+          "cinematic": 70,
+          "experimental": 45,
+          "natural": 65,
+          "soft": 45,
+          "vivid": 55,
+          "warm": 15
+        },
+        "scene": {
+          "everyday": 80,
+          "night": 45,
+          "party": 50,
+          "portrait": 55,
+          "still_life": 60,
+          "travel": 75
+        }
+      },
+      "palette": {
+        "bottom": "#1F3247",
+        "ink": "D",
+        "mid": "#4A6E8F",
+        "top": "#7FA8C9"
+      },
+      "sampleScenes": [
+        "sunlit-street",
+        "green-street",
+        "neon-street",
+        "cafe-window"
+      ],
+      "processing": {
+        "lookId": "deepBlue",
+        "arguments": {
+          "stockId": "deep-blue-400",
+          "intensity": 1,
+          "iso": 400,
+          "grain": {
             "profile": {
-             "cellPx": 2.6,
-             "chroma": 0.15,
-             "sigma50": 1.05
+              "cellPx": 2.6,
+              "chroma": 0.15,
+              "sigma50": 1.05
             }
-           },
-           "develop": "auto",
-           "halation": {
+          },
+          "develop": "auto",
+          "halation": {
             "amount": 0.12,
             "threshold": 0.8,
             "radius": 0.8
-           },
-           "vignette": 0.06
           },
-          "render": {
-           "exposureBias": 0.05,
-           "highlightRecovery": 1,
-           "cameraMatch": 0.5,
-           "headroomEV": 1.0,
-           "sampleBiasOffset": -0.35
-          },
-          "minEngine": "0.9.0-sig7"
-        }
+          "vignette": 0.06
+        },
+        "render": {
+          "exposureBias": 0.05,
+          "highlightRecovery": 1,
+          "cameraMatch": 0.5,
+          "headroomEV": 1,
+          "sampleBiasOffset": -0.35
+        },
+        "minEngine": "0.9.0-sig7"
       }
     }
+  }
 }
