@@ -60,7 +60,28 @@ public enum SkinToneRender {
         "Tide": SkinToneSpec(targetHueDeg: 22, targetChroma: 20, warmthBiasDeg: 0.5, maxSkinWeight: 0.28),
         "Portra400": SkinToneSpec(targetHueDeg: 30, targetChroma: 23, warmthBiasDeg: 1.5, maxSkinWeight: 0.30),
         "Ektar100": SkinToneSpec(targetHueDeg: 25, targetChroma: 25, warmthBiasDeg: 1, maxSkinWeight: 0.28),
-        "Gold200": SkinToneSpec(targetHueDeg: 33, targetChroma: 24, warmthBiasDeg: 2, maxSkinWeight: 0.34)
+        "Gold200": SkinToneSpec(targetHueDeg: 33, targetChroma: 24, warmthBiasDeg: 2, maxSkinWeight: 0.34),
+
+        // Built-in RollStocks IDs. Conservative rendering intents, not scan-matched profiles.
+        "rr-sao-mai-200": SkinToneSpec(targetHueDeg: 29, targetChroma: 23, warmthBiasDeg: 1.5, maxSkinWeight: 0.32),
+        "rr-sao-hom-400": SkinToneSpec(targetHueDeg: 30, targetChroma: 23, warmthBiasDeg: 1, maxSkinWeight: 0.30),
+        "rr-mat-200": SkinToneSpec(targetHueDeg: 30, targetChroma: 22, warmthBiasDeg: 0, maxSkinWeight: 0.28),
+        "rr-gio-400": SkinToneSpec(targetHueDeg: 29, targetChroma: 22, warmthBiasDeg: -0.5, maxSkinWeight: 0.28),
+        "rr-vang-200": SkinToneSpec(targetHueDeg: 33, targetChroma: 24, warmthBiasDeg: 2, maxSkinWeight: 0.34),
+        "rr-am-200": SkinToneSpec(targetHueDeg: 32, targetChroma: 23, warmthBiasDeg: 1.5, maxSkinWeight: 0.32),
+        "rr-ruc-400": SkinToneSpec(targetHueDeg: 27, targetChroma: 25, warmthBiasDeg: 1, maxSkinWeight: 0.28),
+        "rr-hoai-co-100": SkinToneSpec(targetHueDeg: 31, targetChroma: 22, warmthBiasDeg: 1, maxSkinWeight: 0.30),
+        "rr-hoai-co-200": SkinToneSpec(targetHueDeg: 31, targetChroma: 22, warmthBiasDeg: 1, maxSkinWeight: 0.30),
+        "rr-lang-kinh-200": SkinToneSpec(targetHueDeg: 31, targetChroma: 23, warmthBiasDeg: 1.5, maxSkinWeight: 0.30),
+        "rr-lang-kinh-400": SkinToneSpec(targetHueDeg: 31, targetChroma: 23, warmthBiasDeg: 1.5, maxSkinWeight: 0.30),
+        "rr-la-phong-100": SkinToneSpec(targetHueDeg: 29, targetChroma: 23, warmthBiasDeg: 0.5, maxSkinWeight: 0.28),
+        "rr-nang-100": SkinToneSpec(targetHueDeg: 32, targetChroma: 24, warmthBiasDeg: 2, maxSkinWeight: 0.32),
+        "rr-ruc-ro-100": SkinToneSpec(targetHueDeg: 27, targetChroma: 25, warmthBiasDeg: 1, maxSkinWeight: 0.28),
+        "rr-da-mem-160": SkinToneSpec(targetHueDeg: 31, targetChroma: 22, warmthBiasDeg: 1, maxSkinWeight: 0.34),
+        "rr-chan-dung-400": SkinToneSpec(targetHueDeg: 30, targetChroma: 23, warmthBiasDeg: 1, maxSkinWeight: 0.32),
+        "rr-dem-mem-800": SkinToneSpec(targetHueDeg: 30, targetChroma: 23, warmthBiasDeg: 1, maxSkinWeight: 0.30),
+        "rr-den-vang-800t": SkinToneSpec(targetHueDeg: 28, targetChroma: 22, warmthBiasDeg: -0.5, maxSkinWeight: 0.28),
+        "rr-chuan-400": SkinToneSpec(targetHueDeg: 30, targetChroma: 22, warmthBiasDeg: 0, maxSkinWeight: 0.25)
     ]
 
     private static let analysisLongEdge = 512
@@ -98,6 +119,7 @@ public enum SkinToneRender {
         let e = baseImage.extent
         guard usable(e), usable(skinMask.extent) else { return baseImage }
         let s = spec.validated
+        guard s.maxSkinWeight > 0 else { return baseImage }
         let requested = skinWeight ?? s.maxSkinWeight
         guard requested.isFinite else { return baseImage }
         let weight = min(max(requested, 0), 1)
@@ -122,7 +144,7 @@ public enum SkinToneRender {
     public static func process(baseRender: CIImage, personMask: CIImage,
                                stockName: String, skinWeightOverride: Double? = nil) -> CIImage {
         let spec = stockDefaults[stockName] ?? SkinToneSpec()
-        if spec.maxSkinWeight == 0 && (skinWeightOverride ?? 0) <= 0 { return baseRender }
+        if spec.maxSkinWeight == 0 { return baseRender }
         let mask = skinMask(personMask: personMask, linearImage: baseRender)
         return applySkinCorrection(baseImage: baseRender, skinMask: mask,
                                    spec: spec, skinWeight: skinWeightOverride)
