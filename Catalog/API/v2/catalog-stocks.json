@@ -1,0 +1,924 @@
+{
+  "schemaVersion": 1,
+  "catalogRevision": 38,
+  "locales": [
+    "en",
+    "vi"
+  ],
+  "defaultLocale": "en",
+  "scenes": [
+    {
+      "id": "sunny-portrait",
+      "assetName": "FilmSample_sunny-portrait",
+      "beforeAssetName": "FilmSampleBefore_sunny-portrait",
+      "title": {
+        "en": "SUNNY PORTRAIT",
+        "vi": "CHÂN DUNG NẮNG"
+      },
+      "fitKey": "portrait"
+    },
+    {
+      "id": "soft-window",
+      "assetName": "FilmSample_soft-window",
+      "beforeAssetName": "FilmSampleBefore_soft-window",
+      "title": {
+        "en": "SOFT WINDOW",
+        "vi": "CỬA SỔ DỊU"
+      },
+      "fitKey": "everyday"
+    },
+    {
+      "id": "green-street",
+      "assetName": "FilmSample_green-street",
+      "beforeAssetName": "FilmSampleBefore_green-street",
+      "title": {
+        "en": "GREEN STREET",
+        "vi": "PHỐ XANH"
+      },
+      "fitKey": "everyday"
+    },
+    {
+      "id": "night-interior",
+      "assetName": "FilmSample_night-interior",
+      "beforeAssetName": "FilmSampleBefore_night-interior",
+      "title": {
+        "en": "NIGHT INTERIOR",
+        "vi": "NỘI THẤT ĐÊM"
+      },
+      "fitKey": "night"
+    },
+    {
+      "id": "neon-street",
+      "assetName": "FilmSample_neon-street",
+      "beforeAssetName": "FilmSampleBefore_neon-street",
+      "title": {
+        "en": "NEON STREET",
+        "vi": "PHỐ NEON"
+      },
+      "fitKey": "night"
+    },
+    {
+      "id": "golden-beach",
+      "assetName": "FilmSample_golden-beach",
+      "beforeAssetName": "FilmSampleBefore_golden-beach",
+      "title": {
+        "en": "GOLDEN BEACH",
+        "vi": "BÃI BIỂN VÀNG"
+      },
+      "fitKey": "travel"
+    },
+    {
+      "id": "flash-night",
+      "assetName": "FilmSample_flash-night",
+      "beforeAssetName": "FilmSampleBefore_flash-night",
+      "title": {
+        "en": "FLASH NIGHT",
+        "vi": "ĐÊM FLASH"
+      },
+      "fitKey": "party"
+    },
+    {
+      "id": "graduation",
+      "assetName": "FilmSample_graduation",
+      "beforeAssetName": "FilmSampleBefore_graduation",
+      "title": {
+        "en": "GRADUATION",
+        "vi": "LỄ TỐT NGHIỆP"
+      },
+      "fitKey": "portrait"
+    },
+    {
+      "id": "red-leaves",
+      "assetName": "FilmSample_red-leaves",
+      "beforeAssetName": "FilmSampleBefore_red-leaves",
+      "title": {
+        "en": "RED LEAVES",
+        "vi": "LÁ ĐỎ"
+      },
+      "fitKey": "still_life"
+    },
+    {
+      "id": "sunlit-street",
+      "assetName": "FilmSample_sunlit-street",
+      "beforeAssetName": "FilmSampleBefore_sunlit-street",
+      "title": {
+        "en": "SUNLIT STREET",
+        "vi": "PHỐ NẮNG"
+      },
+      "fitKey": "travel"
+    },
+    {
+      "id": "cafe-window",
+      "assetName": "FilmSample_cafe-window",
+      "beforeAssetName": "FilmSampleBefore_cafe-window",
+      "title": {
+        "en": "CAFE WINDOW",
+        "vi": "CỬA SỔ QUÁN CÀ PHÊ"
+      },
+      "fitKey": "everyday"
+    },
+    {
+      "id": "sea-sunset",
+      "assetName": "FilmSample_sea-sunset",
+      "beforeAssetName": "FilmSampleBefore_sea-sunset",
+      "title": {
+        "en": "SEA SUNSET",
+        "vi": "HOÀNG HÔN BIỂN"
+      },
+      "fitKey": "travel"
+    },
+    {
+      "id": "coffee-table",
+      "assetName": "FilmSample_coffee-table",
+      "beforeAssetName": "FilmSampleBefore_coffee-table",
+      "title": {
+        "en": "COFFEE TABLE",
+        "vi": "BÀN CÀ PHÊ"
+      },
+      "fitKey": "still_life"
+    },
+    {
+      "id": "plant-window",
+      "assetName": "FilmSample_plant-window",
+      "beforeAssetName": "FilmSampleBefore_plant-window",
+      "title": {
+        "en": "PLANT WINDOW",
+        "vi": "CÂY BÊN CỬA SỔ"
+      },
+      "fitKey": "still_life"
+    },
+    {
+      "id": "lantern-snow",
+      "assetName": "FilmSample_lantern-snow",
+      "beforeAssetName": "FilmSampleBefore_lantern-snow",
+      "title": {
+        "en": "LANTERN SNOW",
+        "vi": "ĐÈN LỒNG TUYẾT"
+      },
+      "fitKey": "night"
+    },
+    {
+      "id": "hands",
+      "assetName": "FilmSample_hands",
+      "beforeAssetName": "FilmSampleBefore_hands",
+      "title": {
+        "en": "HANDS",
+        "vi": "BÀN TAY"
+      }
+    }
+  ],
+  "stocks": [
+    {
+      "id": "rr-daybreak-200",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Daybreak 200",
+        "vi": "Daybreak 200"
+      },
+      "iso": 200,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 0,
+      "code": "DYB",
+      "characterLine": {
+        "en": "Easy everyday",
+        "vi": "Dễ dùng hằng ngày"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "good",
+        "characteristics": []
+      },
+      "palette": {
+        "top": "#F7DC8E",
+        "mid": "#F0C45F",
+        "bottom": "#DCA741",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-x3001-400",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "X3001 400",
+        "vi": "X3001 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 1,
+      "code": "X3C",
+      "characterLine": {
+        "en": "Soft daylight color",
+        "vi": "Màu ban ngày dịu"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "pronounced",
+        "skin": "good",
+        "characteristics": [
+          "softHighlights",
+          "gentleColor"
+        ]
+      },
+      "palette": {
+        "top": "#E8D8BD",
+        "mid": "#CFAE82",
+        "bottom": "#9B7653",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-cobalt-400",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Cobalt 400",
+        "vi": "Cobalt 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 2,
+      "code": "COB",
+      "characterLine": {
+        "en": "Cool city color",
+        "vi": "Màu phố lạnh"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": [
+          "coolBlues",
+          "heldHighlights"
+        ]
+      },
+      "palette": {
+        "top": "#A9C9DC",
+        "mid": "#5F91B4",
+        "bottom": "#315875",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-breeze-400",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Breeze 400",
+        "vi": "Breeze 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 3,
+      "code": "BRZ",
+      "characterLine": {
+        "en": "Crisp cool blue",
+        "vi": "Xanh lạnh sắc nét"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "high",
+        "contrast": "medium",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": [
+          "vintageFade"
+        ]
+      },
+      "palette": {
+        "top": "#A4D0EA",
+        "mid": "#6FB2DA",
+        "bottom": "#4B90C0",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-citrus-100",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Citrus 100",
+        "vi": "Citrus 100"
+      },
+      "iso": 100,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 4,
+      "code": "CTR",
+      "characterLine": {
+        "en": "Bright clean whites",
+        "vi": "Trắng sáng, sạch"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "cleanWhites",
+          "goldenHighlights"
+        ]
+      },
+      "palette": {
+        "top": "#E2EC7A",
+        "mid": "#C6D845",
+        "bottom": "#A0B729",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-maple-100",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Maple 100",
+        "vi": "Maple 100"
+      },
+      "iso": 100,
+      "tungsten": false,
+      "group": "retro",
+      "order": 5,
+      "code": "MPL",
+      "characterLine": {
+        "en": "Deep crimson, teal",
+        "vi": "Đỏ thẫm, xanh teal"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "medium",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "lightLeak",
+          "vividReds",
+          "tealShadows"
+        ]
+      },
+      "palette": {
+        "top": "#8F2736",
+        "mid": "#701A2A",
+        "bottom": "#4D101C",
+        "ink": "W"
+      }
+    },
+    {
+      "id": "rr-lamplight-800t",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Lamplight 800T",
+        "vi": "Lamplight 800T"
+      },
+      "iso": 800,
+      "tungsten": true,
+      "group": "night",
+      "order": 6,
+      "code": "LMP",
+      "characterLine": {
+        "en": "Glow, teal shadows",
+        "vi": "Quầng sáng, bóng teal"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "pronounced",
+        "skin": "weak",
+        "characteristics": [
+          "halation",
+          "tealShadows",
+          "tungstenBalance"
+        ]
+      },
+      "palette": {
+        "top": "#34878E",
+        "mid": "#226A71",
+        "bottom": "#134C51",
+        "ink": "W"
+      }
+    },
+    {
+      "id": "rr-chrome-archive-64",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Chrome Archive 64",
+        "vi": "Chrome Archive 64"
+      },
+      "iso": 64,
+      "tungsten": false,
+      "group": "retro",
+      "order": 7,
+      "code": "CHR",
+      "characterLine": {
+        "en": "Dense slide color",
+        "vi": "Màu slide đậm"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "palette": {
+        "top": "#D98A6A",
+        "mid": "#B5482F",
+        "bottom": "#7C2A1C",
+        "ink": "W"
+      }
+    },
+    {
+      "id": "rr-porcelain-160",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Porcelain 160",
+        "vi": "Porcelain 160"
+      },
+      "iso": 160,
+      "tungsten": false,
+      "group": "people",
+      "order": 8,
+      "code": "PRC",
+      "characterLine": {
+        "en": "Clean, creamy skin",
+        "vi": "Da sạch, mịn kem"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "medium",
+        "contrast": "low",
+        "grain": "fine",
+        "skin": "good",
+        "characteristics": [
+          "softHighlights"
+        ]
+      },
+      "palette": {
+        "top": "#F4EEE6",
+        "mid": "#DCCFC0",
+        "bottom": "#B8A99A",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-moss-200",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Moss 200",
+        "vi": "Moss 200"
+      },
+      "iso": 200,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 9,
+      "code": "MOS",
+      "characterLine": {
+        "en": "Olive and earth",
+        "vi": "Xanh olive và đất"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "palette": {
+        "top": "#A9AE74",
+        "mid": "#7C8248",
+        "bottom": "#525A2E",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-souvenir-400",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Souvenir 400",
+        "vi": "Souvenir 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "warm",
+      "order": 10,
+      "code": "SVN",
+      "characterLine": {
+        "en": "Nostalgic snapshot",
+        "vi": "Ảnh chụp hoài niệm"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "low",
+        "contrast": "low",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": [
+          "vintageFade"
+        ]
+      },
+      "palette": {
+        "top": "#E9C79A",
+        "mid": "#CFA06C",
+        "bottom": "#9C7A58",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-prime-slide-100",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Prime Slide 100",
+        "vi": "Prime Slide 100"
+      },
+      "iso": 100,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 11,
+      "code": "PSL",
+      "characterLine": {
+        "en": "Strong primaries",
+        "vi": "Màu cơ bản mạnh"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "cleanWhites"
+        ]
+      },
+      "palette": {
+        "top": "#7FB4E6",
+        "mid": "#2F78C4",
+        "bottom": "#1B4F8F",
+        "ink": "W"
+      }
+    },
+    {
+      "id": "rr-silver-400",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Silver 400",
+        "vi": "Silver 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "retro",
+      "order": 12,
+      "code": "SLV",
+      "characterLine": {
+        "en": "Rich black and white",
+        "vi": "Đen trắng đậm"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "low",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "palette": {
+        "top": "#D9D9D9",
+        "mid": "#9A9A9A",
+        "bottom": "#5A5A5A",
+        "ink": "D"
+      },
+      "monochrome": true
+    },
+    {
+      "id": "rr-violet-200",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Violet 200",
+        "vi": "Violet 200"
+      },
+      "iso": 200,
+      "tungsten": false,
+      "group": "retro",
+      "order": 13,
+      "code": "VLT",
+      "characterLine": {
+        "en": "Purple foliage shift",
+        "vi": "Lá chuyển sang tím"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "palette": {
+        "top": "#C79AD6",
+        "mid": "#8E56A8",
+        "bottom": "#5C2F72",
+        "ink": "W"
+      }
+    },
+    {
+      "id": "rr-bypass-500",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Bypass 500",
+        "vi": "Bypass 500"
+      },
+      "iso": 500,
+      "tungsten": false,
+      "group": "night",
+      "order": 14,
+      "code": "BYP",
+      "characterLine": {
+        "en": "Gritty, silvery contrast",
+        "vi": "Tương phản thô, ánh bạc"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "low",
+        "contrast": "high",
+        "grain": "medium",
+        "skin": "weak",
+        "characteristics": []
+      },
+      "palette": {
+        "top": "#B8C2C8",
+        "mid": "#7E8A92",
+        "bottom": "#4A545B",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "aqua-splash-600",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Aqua Splash 600",
+        "vi": "Aqua Splash 600"
+      },
+      "iso": 600,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 14,
+      "code": "AQS",
+      "characterLine": {
+        "en": "Cyan skies, deep greens, fine visible grain",
+        "vi": "Trời cyan, xanh lá sâu, grain mịn rõ"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": [
+          "cyanSkies",
+          "deepGreens",
+          "coolWater",
+          "fineGrain",
+          "highColorSeparation"
+        ]
+      },
+      "palette": {
+        "top": "#78C9E8",
+        "mid": "#247F83",
+        "bottom": "#123F3C",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-flashback-800",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Flashback 800",
+        "vi": "Flashback 800"
+      },
+      "iso": 800,
+      "tungsten": false,
+      "group": "warm",
+      "order": 15,
+      "code": "FLB",
+      "characterLine": {
+        "en": "Punchy party snapshot",
+        "vi": "Ảnh tiệc rực rỡ"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": []
+      },
+      "palette": {
+        "top": "#F4C04E",
+        "mid": "#E0642F",
+        "bottom": "#A62E22",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "spectrum-100",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Spectrum 100",
+        "vi": "Spectrum 100"
+      },
+      "iso": 100,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 15,
+      "code": "SPC",
+      "characterLine": {
+        "en": "Vivid reds, deep blues, olive greens",
+        "vi": "Đỏ rực, xanh lam sâu, xanh lá ngả olive"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "high",
+        "contrast": "high",
+        "grain": "fine",
+        "skin": "medium",
+        "characteristics": [
+          "vividReds",
+          "deepBlues",
+          "oliveGreens",
+          "fineGrain",
+          "highColorSeparation"
+        ]
+      },
+      "palette": {
+        "top": "#347DB5",
+        "mid": "#C94F3D",
+        "bottom": "#68743B",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-street-400",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Street 400",
+        "vi": "Street 400"
+      },
+      "iso": 400,
+      "tungsten": false,
+      "group": "everyday",
+      "order": 16,
+      "code": "STR",
+      "characterLine": {
+        "en": "Urban cyan-green",
+        "vi": "Xanh lục lam đô thị"
+      },
+      "personality": {
+        "temperature": "cool",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "medium",
+        "characteristics": [
+          "tealShadows"
+        ]
+      },
+      "palette": {
+        "top": "#8FC9C0",
+        "mid": "#4E9A92",
+        "bottom": "#2B6360",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-instant-640",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Instant 640",
+        "vi": "Instant 640"
+      },
+      "iso": 640,
+      "tungsten": false,
+      "group": "retro",
+      "order": 17,
+      "code": "INS",
+      "characterLine": {
+        "en": "Creamy print feel",
+        "vi": "Cảm giác ảnh in mịn kem"
+      },
+      "personality": {
+        "temperature": "warm",
+        "saturation": "low",
+        "contrast": "low",
+        "grain": "pronounced",
+        "skin": "medium",
+        "characteristics": [
+          "pastel"
+        ]
+      },
+      "palette": {
+        "top": "#FAF0DC",
+        "mid": "#EBCFA8",
+        "bottom": "#C9A57C",
+        "ink": "D"
+      }
+    },
+    {
+      "id": "rr-cinema-day-250",
+      "revision": 1,
+      "status": "available",
+      "name": {
+        "en": "Cinema Day 250",
+        "vi": "Cinema Day 250"
+      },
+      "iso": 250,
+      "tungsten": false,
+      "group": "people",
+      "order": 18,
+      "code": "CND",
+      "characterLine": {
+        "en": "Neutral daylight cinema",
+        "vi": "Điện ảnh ngày trung tính"
+      },
+      "personality": {
+        "temperature": "neutral",
+        "saturation": "medium",
+        "contrast": "medium",
+        "grain": "medium",
+        "skin": "good",
+        "characteristics": [
+          "softHighlights"
+        ]
+      },
+      "palette": {
+        "top": "#C9D3D8",
+        "mid": "#7F98AB",
+        "bottom": "#46596A",
+        "ink": "D"
+      }
+    },
+    {
+       "id": "deep-blue-400",
+       "revision": 1,
+       "status": "available",
+       "name": {
+        "en": "Deep Blue 400",
+        "vi": "Xanh Biếc 400"
+       },
+       "iso": 400,
+       "tungsten": false,
+       "group": "everyday",
+       "order": 19,
+       "code": "XBI",
+       "characterLine": {
+        "en": "Cool blue daylight",
+        "vi": "Xanh dương lạnh ban ngày"
+       },
+       "personality": {
+        "characteristics": [
+         "coolBlues",
+         "halation",
+         "colorShift"
+        ],
+        "contrast": "medium",
+        "grain": "medium",
+        "saturation": "medium",
+        "skin": "medium",
+        "temperature": "cool"
+       },
+       "palette": {
+        "bottom": "#1F3247",
+        "ink": "D",
+        "mid": "#4A6E8F",
+        "top": "#7FA8C9"
+       }
+      }
+  ]
+}
