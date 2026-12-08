@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 39,
+  "catalogRevision": 40,
   "locales": [
     "en",
     "vi"
@@ -417,7 +417,7 @@
     },
     {
       "id": "rr-chrome-archive-64",
-      "revision": 2,
+      "revision": 3,
       "status": "available",
       "name": {
         "en": "Chrome Archive 64",
@@ -429,8 +429,8 @@
       "order": 7,
       "code": "CHR",
       "characterLine": {
-        "en": "Dense slide color with brick reds and deep blues",
-        "vi": "Màu slide đậm với đỏ gạch và xanh lam sâu"
+        "en": "Amber highlights, brick reds and deep cyan-blue",
+        "vi": "Highlight vàng amber, đỏ gạch và xanh cyan-blue sâu"
       },
       "personality": {
         "temperature": "warm",
@@ -439,9 +439,10 @@
         "grain": "medium",
         "skin": "medium",
         "characteristics": [
+          "amberHighlights",
           "brickReds",
-          "denseSlideColor",
-          "deepBlues",
+          "deepCyanBlues",
+          "oliveFoliage",
           "firmBlacks"
         ]
       },
