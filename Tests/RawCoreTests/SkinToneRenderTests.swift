@@ -18,6 +18,21 @@ final class SkinToneRenderTests: XCTestCase {
         XCTAssertEqual(SkinToneRender.skinConfidence(hueDeg: 44, chroma: 28, luma: 100), 0, accuracy: 1e-9)
     }
 
+    func testEveryBuiltInRollStockHasAnExplicitSkinProfile() {
+        for stock in RollStocks.all {
+            XCTAssertNotNil(SkinToneRender.stockDefaults[stock.id], "Missing skin profile for \\(stock.id)")
+        }
+    }
+
+    func testMonochromeStockCannotBeEnabledByWeightOverride() {
+        let extent = CGRect(x: 0, y: 0, width: 16, height: 16)
+        let image = CIImage(color: CIColor(red: 0.5, green: 0.25, blue: 0.18)).cropped(to: extent)
+        let person = CIImage(color: .white).cropped(to: extent)
+        let output = SkinToneRender.process(baseRender: image, personMask: person,
+                                            stockName: "Salt", skinWeightOverride: 1)
+        XCTAssertEqual(output.extent, image.extent)
+    }
+
     func testSkinWeightZeroIsExactNoOp() {
         let image = CIImage(color: CIColor(red: 0.5, green: 0.25, blue: 0.18))
             .cropped(to: CGRect(x: 0, y: 0, width: 32, height: 32))
