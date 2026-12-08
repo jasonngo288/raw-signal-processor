@@ -3,6 +3,16 @@ import CoreImage
 @testable import RawCore
 
 final class SkinToneRenderTests: XCTestCase {
+    func testSkinToneRenderIsOptInAndCodable() throws {
+        var settings = RenderSettings(mode: .explicit)
+        XCTAssertNil(settings.skinToneRender, "The new correction must remain opt-in for existing renders")
+
+        settings.skinToneRender = true
+        let data = try JSONEncoder().encode(settings)
+        let decoded = try JSONDecoder().decode(RenderSettings.self, from: data)
+        XCTAssertEqual(decoded.skinToneRender, true)
+    }
+
     func testSkinConfidenceAcceptsSkinLikeLabColour() {
         let confidence = SkinToneRender.skinConfidence(hueDeg: 44, chroma: 28, luma: 62)
         XCTAssertGreaterThan(confidence, 0.95)
