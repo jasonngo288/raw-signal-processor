@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 39,
+  "catalogRevision": 40,
   "stocks": {
     "rr-daybreak-200": {
       "id": "rr-daybreak-200",
@@ -1030,7 +1030,7 @@
     },
     "rr-chrome-archive-64": {
       "id": "rr-chrome-archive-64",
-      "revision": 2,
+      "revision": 3,
       "status": "available",
       "name": {
         "en": "Chrome Archive 64",
@@ -1042,8 +1042,8 @@
       "order": 7,
       "code": "CHR",
       "characterLine": {
-        "en": "Dense slide color with brick reds and deep blues",
-        "vi": "Màu slide đậm với đỏ gạch và xanh lam sâu"
+        "en": "Amber highlights, brick reds and deep cyan-blue",
+        "vi": "Highlight vàng amber, đỏ gạch và xanh cyan-blue sâu"
       },
       "personality": {
         "temperature": "warm",
@@ -1052,16 +1052,17 @@
         "grain": "medium",
         "skin": "medium",
         "characteristics": [
+          "amberHighlights",
           "brickReds",
-          "denseSlideColor",
-          "deepBlues",
+          "deepCyanBlues",
+          "oliveFoliage",
           "firmBlacks"
         ]
       },
       "editorial": {
         "tagline": {
-          "en": "Dense slide color: brick reds and deep blues",
-          "vi": "Màu slide dày: đỏ gạch và xanh lam sâu"
+          "en": "Warm slide colour with amber highlights and deep cyan-blue",
+          "vi": "Màu slide ấm với highlight amber và xanh cyan-blue sâu"
         },
         "whenToUse": {
           "en": [
@@ -1096,19 +1097,21 @@
           ]
         },
         "whyItWorks": {
-          "en": "A denser tonal foundation and fine but visible grain emphasize brick reds, warm yellow and deep blue, creating a documentary slide character rather than Citrus's bright tropical negative feel.",
-          "vi": "Nền tông màu dày cùng grain mịn nhưng hiện diện nhấn mạnh đỏ gạch, vàng ấm và xanh lam sâu, tạo chất slide tư liệu thay vì cảm giác âm bản nhiệt đới sáng của Citrus."
+          "en": "A warm highlight bias, restrained overall saturation and hue-selective red, amber, olive and blue shaping keep the frame dense without turning foliage teal or pushing colour into a digital look.",
+          "vi": "Cân bằng vùng sáng hơi ấm, độ bão hòa tổng thể được tiết chế và xử lý chọn lọc các dải đỏ, amber, olive, xanh lam giúp ảnh có độ dày mà không đẩy cây lá sang teal hay làm màu quá digital."
         },
         "expectedResult": {
           "en": [
-            "Brick reds and warm yellow",
-            "Dense deep blues",
-            "Firm blacks and fine visible grain"
+            "Amber-gold highlights with retained texture",
+            "Brick-red and orange-red accents",
+            "Deep cyan-blue sky and olive foliage",
+            "Firm shadows without crushed highlight detail"
           ],
           "vi": [
-            "Đỏ gạch và vàng ấm",
-            "Xanh lam sâu, dày màu",
-            "Vùng đen chắc và grain mịn nhìn thấy"
+            "Highlight vàng amber giữ được kết cấu",
+            "Điểm nhấn đỏ gạch và đỏ cam",
+            "Bầu trời cyan-blue sâu và tán lá olive",
+            "Vùng tối chắc nhưng không làm mất chi tiết vùng sáng"
           ]
         },
         "avoidWhen": {
@@ -1122,8 +1125,8 @@
           ]
         },
         "usageTip": {
-          "en": "Shoot in strong light and let a red or blue subject carry the frame; it is a slow stock.",
-          "vi": "Chụp dưới ánh sáng mạnh và để chủ thể đỏ hoặc xanh dương làm nên khung hình; đây là cuộn chậm."
+          "en": "Test in direct daylight and open shade; expose to retain bright sky and pale surfaces, then inspect skin, foliage and blue sky together.",
+          "vi": "Test dưới nắng trực tiếp và bóng râm mở; phơi sáng để giữ bầu trời và bề mặt sáng, sau đó kiểm tra da, cây lá và trời xanh cùng lúc."
         }
       },
       "scores": {
