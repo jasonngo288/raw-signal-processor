@@ -64,6 +64,8 @@ public struct RenderSettings: Codable, Equatable, Sendable {
     public var finish: FilmFinish?
     /// 0...1: how much of the look is held back on people (Vision person mask). nil/0 = off.
     public var skinProtection: Float?
+    /// Opt-in Lab-gated skin colour correction after the existing person-level look hold. nil/false = off.
+    public var skinToneRender: Bool?
     /// Exposure offset (EV) applied inside CIRAWFilter's linearSpaceFilter, i.e. scene-linear, together with the CCM.
     /// Normally filled from the per-model calibration table.
     public var linearExposureEV: Float?

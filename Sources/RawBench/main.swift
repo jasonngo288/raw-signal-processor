@@ -75,6 +75,7 @@ func variant(from a: Args) throws -> Variant {
     s.look = a.options["look"]
     s.stock = a.options["stock"]
     if let i = a.options["intensity"], let f = Float(i) { s.lookIntensity = f }
+    s.skinToneRender = a.flags.contains("skin-tone-render")
     if let sigmaText = a.options["grain-sigma50"] {
         guard let sigma = Double(sigmaText), sigma.isFinite, (0...16).contains(sigma) else {
             throw RawCoreError.invalidSettings("--grain-sigma50 needs a finite number in 0...16")
