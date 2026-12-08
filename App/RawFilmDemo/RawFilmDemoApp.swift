@@ -295,6 +295,7 @@ struct CameraScreen: View {
 struct PreviewScreen: View {
     @ObservedObject var model: CameraModel
     let shot: Shot
+    @State private var showingStockDetail = false
 
     var body: some View {
         VStack(spacing: 12) {
@@ -309,6 +310,8 @@ struct PreviewScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             Picker("Look", selection: $model.stock) { ForEach(CameraModel.stockNames, id: \.self) { Text($0) } }
                 .pickerStyle(.menu)
+            Button("View stock details") { showingStockDetail = true }
+                .buttonStyle(.bordered)
             Button { model.develop(shot) } label: {
                 Text("Develop").frame(maxWidth: .infinity).padding()
             }
@@ -318,6 +321,144 @@ struct PreviewScreen: View {
             Text(model.status).font(.footnote).multilineTextAlignment(.center)
         }
         .padding()
+        .sheet(isPresented: $showingStockDetail) {
+            StockDetailView(stockName: model.stock) {
+                showingStockDetail = false
+            }
+        }
+    }
+}
+
+/// Detail sheet for the currently selected RSP stock. It deliberately presents only values
+/// exposed by FilmStock / RollStock; editorial claims and sample photos belong to the host app catalog.
+struct StockDetailView: View {
+    let stockName: String
+    let onUse: () -> Void
+
+    private var stock: FilmStock? { FilmStock.named(stockName) }
+    private var roll: RollStock? { RollStocks.named(stockName) }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    hero
+                    if let stock {
+                        technicalDetails(stock)
+                        finishingDetails(stock)
+                    } else {
+                        ContentUnavailableView("Stock unavailable", systemImage: "film",
+                                               description: Text("This stock ID is not registered in the current RSP build."))
+                    }
+                    Button(action: onUse) {
+                        Text("Use this stock")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(stock == nil)
+                }
+                .padding(20)
+            }
+            .background(Color(uiColor: .systemGroupedBackground))
+            .navigationTitle("Stock details")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done", action: onUse)
+                }
+            }
+        }
+    }
+
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center) {
+                Image(systemName: "film")
+                    .font(.system(size: 22, weight: .semibold))
+                    .frame(width: 48, height: 48)
+                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 14))
+                Spacer()
+                if let roll {
+                    Text("ISO \(roll.iso)\(roll.tungsten ? "T" : "")")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .background(.quaternary, in: Capsule())
+                } else {
+                    Text("RSP FILM LOOK")
+                        .font(.caption.weight(.semibold))
+                        .tracking(1)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .background(.quaternary, in: Capsule())
+                }
+            }
+            Text(displayName)
+                .font(.largeTitle.weight(.bold))
+            Text(stock?.summary ?? "No stock summary is available in this RSP build.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .background(
+            LinearGradient(colors: [Color(uiColor: .secondarySystemGroupedBackground), Color(uiColor: .tertiarySystemGroupedBackground)],
+                           startPoint: .topLeading, endPoint: .bottomTrailing),
+            in: RoundedRectangle(cornerRadius: 22)
+        )
+    }
+
+    private var displayName: String {
+        if let roll { return roll.nameVi }
+        return stockName
+    }
+
+    private func technicalDetails(_ stock: FilmStock) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionTitle("STOCK PROFILE")
+            detailRow("Stock ID", stockName, symbol: "number")
+            detailRow("Look intensity", stock.lookIntensity.formatted(.number.precision(.fractionLength(2))), symbol: "slider.horizontal.3")
+            detailRow("Skin protection", stock.allowsSkinProtection ? "Supported" : "Disabled", symbol: "person.crop.circle")
+            if let develop = stock.develop {
+                detailRow("Develop profile", develop.profile, symbol: "camera.aperture")
+            }
+        }
+        .padding(16)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private func finishingDetails(_ stock: FilmStock) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionTitle("FILM FINISH")
+            let grain = stock.finish.resolvedGrain
+            detailRow("Grain", grain == nil ? "Off" : "Enabled", symbol: "circle.dotted")
+            if let grain {
+                detailRow("Grain size", "\(grain.cellPx.formatted(.number.precision(.fractionLength(1)))) px", symbol: "circle.grid.3x3")
+                detailRow("Grain strength", grain.sigma50.formatted(.number.precision(.fractionLength(2))), symbol: "circle.lefthalf.filled")
+            }
+            detailRow("Halation", stock.finish.halationAmount > 0 ? stock.finish.halationAmount.formatted(.number.precision(.fractionLength(2))) : "Off",
+                      symbol: "sun.max")
+            detailRow("Vignette", stock.finish.vignette > 0 ? stock.finish.vignette.formatted(.number.precision(.fractionLength(2))) : "Off",
+                      symbol: "viewfinder")
+        }
+        .padding(16)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+    }
+
+    private func sectionTitle(_ title: String) -> some View {
+        Text(title).font(.caption.weight(.bold)).tracking(1.2).foregroundStyle(.secondary)
+    }
+
+    private func detailRow(_ title: String, _ value: String, symbol: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol).foregroundStyle(.secondary).frame(width: 20)
+            Text(title).foregroundStyle(.secondary)
+            Spacer(minLength: 8)
+            Text(value).fontWeight(.medium).multilineTextAlignment(.trailing)
+        }
+        .font(.subheadline)
     }
 }
 
